@@ -148,7 +148,7 @@ class Component extends DCLogic {
     if (STEP_OF[i] === 2) return s.labDone || s.labShown;
     return true;
   }
-  maxAllowed() { let m = 0; while (m < NS - 1 && this.gateOK(m)) m++; return m; }
+  maxAllowed() { return NS - 1; } // navegación libre, como en Cinemática y Dinámica
   go(i) {
     if (i < 0 || i >= NS || i > this.maxAllowed()) return;
     this.setState({ scr: i, menuOpen: false, seen: Object.assign({}, this.state.seen, { [i]: true }) });
