@@ -59,17 +59,17 @@ const sumA = (a) => a.reduce((x, y) => x + y, 0);
 const GEVAL = {
   1: (L, v) => { const sm = sumA(L.L), net = v - sm;
     return net === 0 ? { win: true, msg: '¡Muy bien! Las fuerzas se compensan: ΣF = 0.' }
-      : { win: false, msg: (net < 0 ? 'La caja se fue a la izquierda: tu fuerza es menor (' + v + ' N < ' + sm + ' N).' : 'La caja se fue a la derecha: tu fuerza es mayor (' + v + ' N > ' + sm + ' N).') + ' Las fuerzas todavía no son iguales. Inténtalo otra vez.' }; },
+      : { win: false, msg: (net < 0 ? 'La caja se fue a la izquierda: tu fuerza es menor (' + v + ' N < ' + sm + ' N).' : 'La caja se fue a la derecha: tu fuerza es mayor (' + v + ' N > ' + sm + ' N).') + ' Respuesta correcta: ' + sm + ' N. Así tu fuerza iguala a la de la izquierda y ΣF = 0.' }; },
   2: (L, v) => { const lt = L.W * L.dL, rt = L.F * v;
     return Math.abs(lt - rt) < 0.01 ? { win: true, msg: '¡Muy bien! Los momentos se compensan: ' + L.W + ' × ' + fm(L.dL, 0) + ' = ' + L.F + ' × ' + fm(v, 1) + ' → Στ = 0.' }
-      : { win: false, msg: (rt < lt ? 'La viga giró hacia la izquierda (' + fm(rt, 0) + ' N·m < ' + lt + ' N·m). Aleja tu pesa del apoyo.' : 'La viga giró hacia tu lado (' + fm(rt, 0) + ' N·m > ' + lt + ' N·m). Acerca tu pesa al apoyo.') + ' Inténtalo otra vez.' }; },
+      : { win: false, msg: (rt < lt ? 'La viga giró hacia la izquierda (' + fm(rt, 0) + ' N·m < ' + lt + ' N·m). Aleja tu pesa del apoyo.' : 'La viga giró hacia tu lado (' + fm(rt, 0) + ' N·m > ' + lt + ' N·m). Acerca tu pesa al apoyo.') + ' Respuesta correcta: ' + fm(lt / L.F, 1) + ' m del apoyo, porque ' + L.W + ' × ' + fm(L.dL, 0) + ' = ' + L.F + ' × ' + fm(lt / L.F, 1) + '.' }; },
   3: (L, v) => { const lim = Math.atan(L.w / L.h) * 180 / Math.PI, low = 15;
-    if (v >= lim) return { win: false, fall: true, msg: '¡Se cayó! La vertical de su centro de gravedad salió de la base. Inténtalo otra vez con menos inclinación.' };
-    if (v < low) return { win: false, msg: 'Lo inclinaste muy poco. Inclínalo al menos 15° e inténtalo otra vez.' };
+    if (v >= lim) return { win: false, fall: true, msg: '¡Se cayó! La vertical de su centro de gravedad salió de la base. Respuesta correcta: inclina el bloque entre 15° y ' + Math.floor(lim) + '° (sin pasar de ' + fm(lim, 1) + '°, el ángulo donde su centro de gravedad sale de la base).' };
+    if (v < low) return { win: false, msg: 'Lo inclinaste muy poco. Respuesta correcta: inclínalo entre 15° y ' + Math.floor(lim) + '° (menos de ' + fm(lim, 1) + '°) y suéltalo.' };
     return { win: true, msg: '¡Muy bien! La vertical del centro de gravedad seguía dentro de la base, por eso vuelve a su lugar.' }; },
   4: (L, v) => { const need = L.R * v / (4 - v);
     return need <= L.max + 0.001 ? { win: true, msg: '¡Muy bien! Con el apoyo a ' + fm(v, 2) + ' m de la roca necesitas solo ' + fm(need, 0) + ' N. Tu máximo es ' + L.max + ' N.' }
-      : { win: false, msg: 'Necesitas ' + fm(need, 0) + ' N y solo tienes ' + L.max + ' N. Acerca el apoyo a la roca e inténtalo otra vez.' }; }
+      : { win: false, msg: 'Necesitas ' + fm(need, 0) + ' N y solo tienes ' + L.max + ' N. Respuesta correcta: acerca el apoyo a ' + fm(4 * L.max / (L.R + L.max), 2) + ' m de la roca o menos; con ' + fm(4 * L.max / (L.R + L.max), 2) + ' m necesitas justo ' + L.max + ' N.' }; }
 };
 const GVIEW = {
   1: (L, v, ph, res, o, OV) => {
@@ -128,8 +128,8 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     const ck = {};
-    for (const k of Object.keys(CK)) ck[k] = { lvl: 0, val: GINIT[k], phase: 'play', done: false };
-    this.state = { scr: 0, seen: { 0: true }, menuOpen: false, g: ck, labDone: false, labFirst: true,
+    for (const k of Object.keys(CK)) ck[k] = { lvl: 0, val: GINIT[k], phase: 'play', done: false, revealed: false };
+    this.state = { scr: 0, seen: { 0: true }, menuOpen: false, g: ck, labDone: false, labShown: false, labFirst: true,
       phetOpen: false, qi: 0, picks: [null, null, null, null, null], qdone: false, lab: Object.assign({}, LAB_INIT), playing: false };
     this.onKey = (e) => {
       if (e.key === 'Escape' && this.state.phetOpen) { this.setState({ phetOpen: false }); return; }
@@ -144,8 +144,8 @@ class Component extends DCLogic {
   componentWillUnmount() { try { window.removeEventListener('keydown', this.onKey); } catch (e) {} }
   gateOK(i) {
     const s = this.state;
-    if (CK[i]) return s.g[i].done;
-    if (STEP_OF[i] === 2) return s.labDone;
+    if (CK[i]) return s.g[i].done || s.g[i].revealed;
+    if (STEP_OF[i] === 2) return s.labDone || s.labShown;
     return true;
   }
   maxAllowed() { let m = 0; while (m < NS - 1 && this.gateOK(m)) m++; return m; }
@@ -159,7 +159,7 @@ class Component extends DCLogic {
     const g = this.state.g[k];
     if (g.phase !== 'play') return;
     const r = GEVAL[k](GL[k][g.lvl], g.val);
-    this.gupd(k, { phase: r.win ? 'win' : 'fail', done: g.done || (r.win && g.lvl === GL[k].length - 1) });
+    this.gupd(k, { phase: r.win ? 'win' : 'fail', done: g.done || (r.win && g.lvl === GL[k].length - 1), revealed: g.revealed || !r.win });
   }
   gnext(k) {
     const g = this.state.g[k];
@@ -224,7 +224,7 @@ class Component extends DCLogic {
       o.lvlTxt = g.done && win && g.lvl === GL[k].length - 1 ? '¡Juego completado!' : 'Nivel ' + (g.lvl + 1) + ' de 3';
       for (let j = 0; j < 3; j++) o['p' + j] = 'width: 34px; height: 8px; border-radius: 999px; background: ' + (j < g.lvl || (j === g.lvl && win) ? '#15803D' : j === g.lvl ? '#0B2559' : '#C9D6EA');
       o.mission = L.mission;
-      o.fb = play ? 'Mueve el control y toca Probar.' : res.msg + (win ? ' ¡Ganaste una estrella!' : '');
+      o.fb = play ? 'Mueve el control y toca Probar.' : res.msg + (win ? ' ¡Ganaste una estrella!' : ' Ya puedes continuar, o intentarlo otra vez para ganar la estrella.');
       o.fbStyle = 'margin: 0; font-size: 16px; font-weight: 700; line-height: 1.4; text-align: center; color: ' + (play ? '#4A5878' : win ? '#15803D' : '#9F1239');
       o.starStyle = 'display: ' + (win ? 'inline-flex' : 'none');
       o.ok = 'display: ' + (win ? 'inline' : 'none');
@@ -242,7 +242,9 @@ class Component extends DCLogic {
 
     // lab challenge
     V.lab = labVals(s.lab, (p) => this.setLab(p));
-    V.labStatus = s.labDone ? '¡Reto logrado! Στ = 0. La evaluación está desbloqueada.' : 'Evaluación bloqueada: consigue Στ = 0.';
+    V.labStatus = s.labDone ? '¡Reto logrado! Στ = 0. La evaluación está desbloqueada.' : s.labShown ? 'Solución: 30 kg a 2,00 m de la derecha (30 × 2 = 40 × 1,5 → Στ = 0). La evaluación está desbloqueada.' : 'Evaluación bloqueada: consigue Στ = 0 o pulsa «Ver la solución».';
+    V.labShow = () => this.setState({ lab: Object.assign({}, this.state.lab, { m1: 40, d1: 1.5, m2: 30, d2: 2, reto: true }), labShown: true });
+    V.labShowStyle = 'margin-top: 8px; min-height: 44px; padding: 0 18px; border-radius: 10px; border: 2px solid #0B2559; background: #FFFFFF; color: #0B2559; font: 700 16px "Source Sans 3", sans-serif; cursor: pointer; display: ' + (s.labDone || s.labShown ? 'none' : 'inline-flex') + '; align-items: center';
     V.labStatusStyle = 'margin-top: 6px; display: flex; gap: 8px; align-items: center; padding: 10px 12px; border-radius: 10px; font-size: 16px; font-weight: 700; ' + (s.labDone ? 'background: #E6F4EC; color: #14532D' : 'background: #FBF1DB; color: #8A6A12');
     V.labStarStyle = 'display: ' + (s.labDone ? 'inline-flex' : 'none');
 
@@ -270,7 +272,7 @@ class Component extends DCLogic {
     qz.beamStyle = 'transform: rotate(' + tilt + 'deg); transform-box: view-box; transform-origin: 260px 182px;' + EASE;
     qz.panL = 'transform: translateY(' + (-dyp).toFixed(1) + 'px);' + EASE;
     qz.panR = 'transform: translateY(' + dyp.toFixed(1) + 'px);' + EASE;
-    qz.fb = pick === null ? 'Elige una respuesta.' : (pick === cur.a ? '¡Correcto! ' : 'No es correcto. ') + cur.e;
+    qz.fb = pick === null ? 'Elige una respuesta.' : (pick === cur.a ? '¡Correcto! ' : 'No es correcto. La respuesta correcta es: ' + cur.o[cur.a] + '. ') + cur.e;
     qz.fbStyle = FB(pick === null ? '' : pick === cur.a ? 'ok' : 'bad');
     qz.nextWrap = 'margin-top: 18px; visibility: ' + (pick === null ? 'hidden' : 'visible');
     qz.nextTxt = s.qi === 4 ? 'Ver resultado' : 'Siguiente pregunta';
