@@ -443,3 +443,7 @@
 .cin-box sub,.cin-fb sub{font-size:.7em}
 .cin-fline .cin-formula-s{margin:0}
 .cin-box p.cin-fline{margin-top:8px}
+
+.cin-game-if{height:auto;aspect-ratio:795/690;min-height:420px}
+@media (max-width:900px){.cin-game-if{height:auto}}
+.cin-regt td,.cin-regt th{vertical-align:middle}
