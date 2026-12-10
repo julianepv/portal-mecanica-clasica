@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dinámica · La Brújula del Saber</title>
+<meta name="description" content="Portal educativo de Física 12°: Mecánica Clásica (Cinemática, Dinámica y Estática) con videos, simulaciones PhET, laboratorios interactivos y evaluaciones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;600;700&amp;family=Source+Sans+3:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF8F3}
+*{box-sizing:border-box}
+a{color:#1E4FBF}a:hover{color:#0B2559}
+h1,h2,h3{font-family:'Josefin Sans',sans-serif;font-weight:700;margin:0}
+@keyframes sbspin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.sb{position:relative;isolation:isolate;display:inline-flex;padding:1px;border-radius:12px;overflow:hidden;border:0;cursor:pointer;text-decoration:none;box-shadow:0 0 16px rgba(224,165,38,0.35);transition:transform .15s}
+.sb::before{content:"";position:absolute;z-index:0;left:50%;top:50%;width:260%;aspect-ratio:1;transform:translate(-50%,-50%);background:conic-gradient(from 0deg,transparent 0 70%,rgba(224,165,38,0.15) 70%,#E0A526 96%,#FFFFFF 100%);animation:sbspin 4s linear infinite}
+.sb-l{box-shadow:0 0 14px rgba(11,37,89,0.14)}
+.sb-l::before{background:conic-gradient(from 0deg,transparent 0 70%,rgba(11,37,89,0.1) 70%,#1E4FBF 94%,#E0A526 100%)}
+.sb:hover::before{animation-duration:1.4s}
+.sb:active{transform:scale(0.97)}
+.sb>span{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:11px}
+@media (prefers-reduced-motion:reduce){.sb::before{animation:none}}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;border:2px solid #0B2559;border-radius:12px;background:#FFFFFF}
+</style>
+<style>img,video,iframe{max-width:100%}@media (max-width:700px){[role=tablist]{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}[role=tablist] button{flex:none}}</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div style="font-family: 'Source Sans 3', system-ui, sans-serif; color: #0B2559; font-size: 17px; line-height: 1.55; background: #FAF8F3">
+
+<section style="position: relative; overflow: hidden; background: #FFFFFF; border-bottom: 1px solid #E6E0D2">
+  <svg width="360" height="296" viewBox="0 0 560 460" aria-hidden="true" style="position: absolute; left: 0; top: 0; z-index: 0"><circle cx="150" cy="100" r="310" fill="#E0A526"></circle><path d="M24 222 H300" stroke="#0B2559" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><rect x="160" y="138" width="84" height="84" rx="6" fill="#FFFFFF" stroke="#0B2559" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></rect><text x="202" y="190" text-anchor="middle" fill="#0B2559" font-family="Josefin Sans, sans-serif" font-size="30" font-weight="700">m</text><path d="M36 180 H128" stroke="#1E4FBF" stroke-width="9" stroke-linecap="round"></path><path d="M122 162 L152 180 L122 198 Z" fill="#1E4FBF" stroke="#0B2559" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><text x="70" y="166" fill="#0B2559" font-family="Josefin Sans, sans-serif" font-size="26" font-weight="700">F</text><path d="M394 34 C 414 54 418 96 412 128 H376 C 370 96 374 54 394 34 Z" fill="#FFFFFF" stroke="#0B2559" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="394" cy="80" r="10" fill="#1E4FBF" stroke="#0B2559" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></circle><path d="M376 106 L358 134 L376 128 Z M412 106 L430 134 L412 128 Z" fill="#1E4FBF" stroke="#0B2559" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><path d="M382 130 Q394 176 406 130" fill="#FFFFFF" stroke="#0B2559" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><rect x="40" y="290" width="200" height="56" rx="12" fill="#0B2559"></rect><text x="140" y="327" text-anchor="middle" fill="#E0A526" font-family="Josefin Sans, sans-serif" font-size="28" font-weight="700">ΣF = m·a</text><path d="M320 228 Q320 240 332 240 Q320 240 320 252 Q320 240 308 240 Q320 240 320 228 Z" fill="#1E4FBF"></path><path d="M30 261 Q30 270 39 270 Q30 270 30 279 Q30 270 21 270 Q30 270 30 261 Z" fill="#FFFFFF"></path><path d="M470 190 Q470 200 480 200 Q470 200 470 210 Q470 200 460 200 Q470 200 470 190 Z" fill="#0B2559"></path><path d="M290 28 Q290 36 298 36 Q290 36 290 44 Q290 36 282 36 Q290 36 290 28 Z" fill="#FFFFFF"></path><text x="440" y="330" fill="#0B2559" font-family="Source Sans 3, sans-serif" font-size="22" font-weight="700">F₁₂</text><text x="24" y="40" fill="#0B2559" font-family="Source Sans 3, sans-serif" font-size="24" font-weight="700">×</text><text x="330" y="320" fill="#0B2559" font-family="Source Sans 3, sans-serif" font-size="24" font-weight="700">N</text></svg>
+  <header style="position: relative; z-index: 6; margin: 0; padding: 16px max(24px, calc((100% - 1112px) / 2)) 16px 390px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+    <a href="index.html" style="display: flex; align-items: center; gap: 10px; color: #0B2559; text-decoration: none; min-height: 44px">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0B2559" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="#E0A526"></path></svg>
+      <span style="font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 17px; line-height: 1.05; letter-spacing: 0.06em; text-transform: uppercase">La Brújula<br>del Saber</span>
+    </a>
+    <nav aria-label="Principal" style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap">
+      <a href="index.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 8px; border-radius: 999px; background: transparent; color: #0B2559; font-family: 'Josefin Sans', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none">Inicio</a>
+      <div style="position: relative">
+        <button type="button" onClick="{{toggleMenu}}" aria-expanded="{{menuOpen}}" style="display: flex; align-items: center; gap: 6px; min-height: 44px; border: 0; padding: 0 20px; border-radius: 999px; background: #E0A526; color: #0B2559; font-family: 'Josefin Sans', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer">Aprende
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+        </button>
+        <sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+          <div style="position: absolute; top: 50px; left: -12px; min-width: 200px; padding: 6px; background: #FFFFFF; border-radius: 8px; border-top: 3px solid #E0A526; box-shadow: 0 12px 28px rgba(11,37,89,0.18); display: flex; flex-direction: column">
+            <a href="cinematica.html" style="padding: 10px 12px; border-radius: 6px; color: #0B2559; text-decoration: none; font-weight: 700; font-size: 16px">Cinemática</a>
+            <a href="dinamica.html" aria-current="page" style="padding: 10px 12px; border-radius: 6px; background: #FBF1DB; color: #0B2559; text-decoration: none; font-weight: 700; font-size: 16px">Dinámica</a>
+            <a href="estatica.html" style="padding: 10px 12px; border-radius: 6px; color: #0B2559; text-decoration: none; font-weight: 600; font-size: 16px">Estática</a>
+          </div>
+        </sc-if>
+      </div>
+      <button type="button" onClick="{{go4}}" style="border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; min-height: 44px; padding: 0 8px; color: #0B2559; font-family: 'Josefin Sans', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none">Actividad</button>
+    </nav>
+  </header>
+  <div style="position: relative; z-index: 1; max-width: 1160px; margin: 0 auto; padding: 0 24px; display: flex; align-items: flex-end; gap: 32px; flex-wrap: wrap">
+    <div style="flex: 1 1 480px; min-width: 0; padding: 200px 0 40px">
+      <p style="margin: 0 0 10px; font-family: 'Josefin Sans', sans-serif; font-size: 17px; font-weight: 600; letter-spacing: 0.16em; color: #8A6A12">TEMA 2 DE 3 · MECÁNICA CLÁSICA · DINÁMICA</p>
+      <h1 style="margin: 0 0 16px; font-family: 'Josefin Sans', sans-serif; font-size: 60px; line-height: 1; text-transform: uppercase; color: #0B2559"><span style="font-weight: 700">Pon en marcha</span><br><span style="font-weight: 300">tu curiosidad.</span></h1>
+      <p style="margin: 0 0 22px; max-width: 480px; color: #1F2E4D; font-size: 20px">Descubre por qué los objetos se mueven, se detienen o cambian de dirección, y conecta las leyes de Newton con lo que vives cada día.</p>
+      <div style="display: flex; gap: 14px; flex-wrap: wrap; align-items: center">
+        <button type="button" onClick="{{go2}}" class="sb" style="background: #2C4682"><span style="min-height: 52px; padding: 0 28px; background: #0B2559; color: #E0A526; font-family: 'Josefin Sans', sans-serif; font-size: 19px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase">Comienza a explorar →</span></button>
+        <button type="button" onClick="{{go3}}" class="sb sb-l" style="background: #CFC7B4"><span style="min-height: 52px; padding: 0 24px; background: #FFFFFF; color: #0B2559; font-family: 'Josefin Sans', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase">Ir al laboratorio</span></button>
+      </div>
+      <p style="margin: 32px 0 0; font-family: 'Josefin Sans', sans-serif; font-size: 18px; font-weight: 600; letter-spacing: 0.16em; color: #0B2559">FÍSICA PARA DUODÉCIMO GRADO</p>
+    </div>
+    <div style="flex: 1 1 460px; min-width: 0; position: relative; align-self: stretch; display: flex; align-items: flex-end; margin-top: 12px">
+      <div style="width: 100%; height: 420px; border-radius: 58% 42% 0 0 / 46% 34% 0 0; overflow: hidden; background: #0B2559"><img src="assets/din_encabezado.png" alt="Bloque sobre un plano inclinado con sus fuerzas: peso, normal y fricción, la fórmula ΣF = m·a y un cuerpo en movimiento circular" style="width: 100%; height: 100%; object-fit: cover; object-position: 62% center; display: block"></div>
+      <svg width="150" height="110" viewBox="0 0 150 110" aria-hidden="true" style="position: absolute; left: -46px; top: 120px"><path d="M30 80 L44 70 L52 86 L62 62 L72 80 L82 56 L92 72 L104 44" fill="none" stroke="#0B2559" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="26" cy="84" r="16" fill="#E0A526" stroke="#0B2559" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></circle><circle cx="114" cy="34" r="18" fill="#1E4FBF" stroke="#0B2559" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></circle></svg><svg width="220" height="90" viewBox="0 0 220 90" aria-hidden="true" style="position: absolute; left: -60px; bottom: 40px"><path d="M10 45 C 40 0, 70 0, 100 45 S 160 90, 190 45" fill="none" stroke="#0B2559" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 45 C 40 90, 70 90, 100 45 S 160 0, 190 45" fill="none" stroke="#E0A526" stroke-width="3" stroke-linecap="round"></path><circle cx="55" cy="45" r="5" fill="#1E4FBF"></circle><circle cx="145" cy="45" r="5" fill="#1E4FBF"></circle></svg><svg width="60" height="60" viewBox="0 0 60 60" aria-hidden="true" style="position: absolute; left: 10px; top: 40px"><path d="M30 16 Q30 30 44 30 Q30 30 30 44 Q30 30 16 30 Q30 30 30 16 Z" fill="#E0A526"></path></svg><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" style="position: absolute; right: 30px; bottom: 120px"><path d="M20 10 Q20 20 30 20 Q20 20 20 30 Q20 20 10 20 Q20 20 20 10 Z" fill="#FFFFFF"></path></svg><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" style="position: absolute; left: 40px; top: 240px"><path d="M20 10 Q20 20 30 20 Q20 20 20 30 Q20 20 10 20 Q20 20 20 10 Z" fill="#1E4FBF"></path></svg>
+    </div>
+  </div>
+</section>
+
+<nav id="pasos" aria-label="Pasos del tema" style="position: sticky; top: 0; z-index: 4; background: #FFFFFF; border-bottom: 2px solid #0B2559">
+  <div style="max-width: 1160px; margin: 0 auto; padding: 10px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap">
+  <div role="tablist" style="display: flex; gap: 8px; flex-wrap: wrap">
+    <button type="button" role="tab" aria-selected="{{on1}}" onClick="{{go1}}" style="{{st1}}"><span style="{{nm1}}">{{nmt1}}</span>Presentación</button>
+    <button type="button" role="tab" aria-selected="{{on2}}" onClick="{{go2}}" style="{{st2}}"><span style="{{nm2}}">{{nmt2}}</span>Contenido</button>
+    <button type="button" role="tab" aria-selected="{{on3}}" onClick="{{go3}}" style="{{st3}}"><span style="{{nm3}}">{{nmt3}}</span>Práctica o simulación</button>
+    <button type="button" role="tab" aria-selected="{{on4}}" onClick="{{go4}}" style="{{st4}}"><span style="{{nm4}}">{{nmt4}}</span>Evaluación</button>
+  </div>
+  <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap">
+    <div style="display: flex; flex-direction: column; gap: 5px; width: 170px">
+      <span style="font-size: 15px; font-weight: 700; color: #0B2559">Tu avance: {{avance}} %</span>
+      <div role="progressbar" aria-label="Avance del tema" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{avance}}" style="height: 10px; border-radius: 999px; background: #EEF1F8; border: 1.5px solid #0B2559; overflow: hidden"><div style="{{barStyle}}"></div></div>
+    </div>
+    <div role="group" aria-label="Tamaño de la letra" style="display: flex; align-items: center; gap: 6px">
+      <span style="font-size: 15px; font-weight: 700; color: #0B2559">Letra</span>
+      <button type="button" aria-label="Letra más pequeña" onClick="{{fzDown}}" style="width: 44px; height: 44px; border-radius: 10px; border: 2px solid #0B2559; background: #FFFFFF; color: #0B2559; font: 700 15px 'Source Sans 3', sans-serif; cursor: pointer">A−</button>
+      <button type="button" aria-label="Letra más grande" onClick="{{fzUp}}" style="width: 44px; height: 44px; border-radius: 10px; border: 2px solid #0B2559; background: #FFFFFF; color: #0B2559; font: 700 19px 'Source Sans 3', sans-serif; cursor: pointer">A+</button>
+    </div>
+  </div>
+  </div>
+</nav>
+
+<main style="max-width: 1160px; margin: 0 auto; padding: 36px 24px 56px; display: flex; flex-direction: column; gap: 32px; zoom: {{zoomMain}}">
+
+  <div style="{{pv.s1}}">
+  <section aria-labelledby="h1s">
+    <p style="margin: 0 0 4px; font-size: 15px; font-weight: 700; letter-spacing: 0.1em; color: #8A6A12">PASO 1</p>
+    <h2 id="h1s" style="font-size: 34px; margin-bottom: 16px">Presentación</h2>
+<p style="margin: 0 0 14px; font-size: 18px; line-height: 1.6; color: #1F2E4D">La <strong>dinámica</strong> es la segunda rama de la mecánica clásica. Si la cinemática describe cómo se mueve un cuerpo, la dinámica busca la causa: las <strong>fuerzas</strong>. Aquí aprenderás qué es una fuerza, cómo se combinan varias a la vez y cómo cambian el movimiento de un cuerpo según las tres leyes de Newton.</p><div style="display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start"><div style="flex: 2 1 560px; min-width: 0"><div style="display: flex; flex-direction: column; gap: 12px">
+        <div style="position: relative; border-radius: 14px; overflow: hidden; border: 3px solid #E0A526; background: #0B2559">
+          <video id="vid1" controls="" playsinline="" preload="metadata" poster="assets/din_video_portada.jpg" aria-label="Dinámica: las 3 leyes de Newton en 1 minuto" style="width: 100%; aspect-ratio: 16 / 9; display: block; background: #0B2559"><source src="assets/video_dinamica.mp4" type="video/mp4"></video>
+          <span style="position: absolute; left: 14px; top: 14px; padding: 4px 12px; border-radius: 999px; background: #E0A526; color: #0B2559; font-size: 14px; font-weight: 700; pointer-events: none">VIDEO · 1:14</span>
+        </div>
+        <div style="padding: 16px 18px; background: #FFFFFF; border: 2px solid #0B2559; border-radius: 12px">
+          <strong style="font-size: 19px">Dinámica: las 3 leyes de Newton en 1 minuto</strong>
+          <p style="margin: 4px 0 0; font-size: 16px; color: #1F2E4D">Animación de 74 segundos: la inercia en un bus que frena, dos cajas que aceleran distinto con la misma fuerza, dos patinadores que se empujan y el diagrama de cuerpo libre.</p>
+        </div>
+      </div></div><div style="flex: 1 1 320px; min-width: 0"><figure style="margin: 0 0 18px; padding: 12px; background: #FFFFFF; border: 2px solid #0B2559; border-radius: 12px">
+          <img src="assets/din_afiche.png" alt="Afiche Las 3 leyes de Newton con ejemplos cotidianos" style="width: 100%; height: 420px; object-fit: cover; object-position: top; border-radius: 8px; display: block; background: #F4F6FB">
+          <figcaption style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 10px"><span style="font-size: 16px; color: #1F2E4D">Afiche: las 3 leyes de Newton.</span><button type="button" onClick="{{zm.afiche}}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 2px solid #0B2559; background: #FFFFFF; color: #0B2559; font: 700 15px 'Source Sans 3', sans-serif; cursor: pointer">Ampliar <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg></button></figcaption>
+        </figure></div></div>
+  </section>
+  <div style="display: flex; justify-content: flex-end; margin-top: 26px"><button type="button" onClick="{{go2}}" class="sb" style="background: #2C4682"><span style="min-height: 50px; padding: 0 24px; background: #0B2559; color: #E0A526; font: 700 17px 'Source Sans 3', sans-serif">Siguiente paso: Contenido →</span></button></div>
+  </div>
+
+  <div style="{{pv.s2}}">
+  <section aria-labelledby="h2s">
+    <p style="margin: 0 0 4px; font-size: 15px; font-weight: 700; letter-spacing: 0.1em; color: #8A6A12">PASO 2</p>
+    <h2 id="h2s" style="font-size: 34px; margin-bottom: 14px">Contenido</h2>
+    <div id="ideas" role="tablist" aria-label="Temas del contenido" style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 26px">
+        <button type="button" role="tab" aria-selected="{{id0}}" onClick="{{gi0}}" style="{{si0}}">¿Qué es la dinámica?</button>
+        <button type="button" role="tab" aria-selected="{{id1}}" onClick="{{gi1}}" style="{{si1}}">La fuerza</button>
+        <button type="button" role="tab" aria-selected="{{id2}}" onClick="{{gi2}}" style="{{si2}}">Leyes de Newton</button>
+        <button type="button" role="tab" aria-selected="{{id3}}" onClick="{{gi3}}" style="{{si3}}">Diagrama de cuerpo libre</button>
+        <button type="button" role="tab" aria-selected="{{id4}}" onClick="{{gi4}}" style="{{si4}}">Fricción</button>
+        <button type="button" role="tab" aria-selected="{{id5}}" onClick="{{gi5}}" style="{{si5}}">Plano inclinado</button>
+        <button type="button" role="tab" aria-selected="{{id6}}" onClick="{{gi6}}" style="{{si6}}">Movimiento circular</button>
+        <button type="button" role="tab" aria-selected="{{id7}}" onClick="{{gi7}}" style="{{si7}}">En tu día a día</button>
+        <button type="button" role="tab" aria-selected="{{id8}}" onClick="{{gi8}}" style="{{si8}}">Repaso y glosario</button>
+    </div>
+      <div role="tabpanel" aria-label="¿Qué es la dinámica?" style="{{pv.i0}}">
+<h3 style="margin: 6px 0 14px; font-size: 28px">¿Qué es la dinámica?</h3><p style="margin: 0 0 18px; padding: 16px 20px; border-left: 6px solid #E0A526; border-radius: 6px; background: #FBF1DB; font-size: 19px; line-height: 1.55"><strong>Dinámica:</strong> la parte de la mecánica clásica que explica <strong>por qué</strong> se mueven los cuerpos: estudia las <strong>fuerzas</strong> y cómo estas cambian su estado de movimiento.</p><p style="margin: 0 0 14px; font-size: 18px; line-height: 1.6; color: #1F2E4D">Para ubicarla junto a las otras ramas: la <strong>cinemática</strong> describe cómo se mueven los cuerpos; la <strong>dinámica</strong> explica por qué, a partir de las fuerzas; y cuando la fuerza neta es cero y el cuerpo permanece en equilibrio, el estudio corresponde a la <strong>estática</strong>.</p><h4 style="margin: 22px 0 10px; font-size: 22px; font-weight: 700; color: #0B2559">Un poco de historia</h4><p style="margin: 0 0 14px; font-size: 18px; line-height: 1.6; color: #1F2E4D">El fundamento de la dinámica son las leyes del movimiento enunciadas por Isaac Newton (1642-1727), que publicó en 1687 en su obra <em>Philosophiae Naturalis Principia Mathematica</em>. Estas leyes son universales: se cumplen tanto en la Tierra como en el espacio.</p><h4 style="margin: 22px 0 10px; font-size: 22px; font-weight: 700; color: #0B2559">¿Hasta dónde llegan sus leyes?</h4><p style="margin: 0 0 14px; font-size: 18px; line-height: 1.6; color: #1F2E4D">Las leyes de Newton describen con gran precisión el movimiento de los objetos de la vida diaria. Sin embargo, dejan de ser exactas cuando los cuerpos se mueven a velocidades cercanas a la de la luz (donde se aplica la relatividad) o cuando son tan pequeños como los átomos (donde se aplica la mecánica cuántica).</p><div style="margin: 8px 0 20px; padding: 16px 18px; border: 2px dashed #C9A04A; border-radius: 12px; background: #FFFDF6">
+          <p style="margin: 0 0 6px; font-size: 14px; font-weight: 700; letter-spacing: 0.1em; color: #8A6A12">COMPRUEBA LO QUE APRENDISTE</p>
+          <p style="margin: 0 0 10px; font-size: 18px; color: #0B2559">Si quieres saber cuántos metros recorre un auto en 5 s, ¿estudias cinemática o dinámica? ¿Y si quieres saber qué fuerza necesita su motor?</p>
+          <button type="button" onClick="{{tg.c1}}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid #0B2559; background: #FFFFFF; color: #0B2559; font: 700 16px 'Source Sans 3', sans-serif; cursor: pointer">{{rt.c1}}</button>
+          <sc-if value="{{rv.c1}}" hint-placeholder-val="{{ false }}"><p style="margin: 12px 0 0; padding: 12px 14px; border-radius: 10px; background: #E6F4EC; color: #14532D; font-size: 17px"><strong>Respuesta:</strong> lo primero es cinemática, porque solo describe el movimiento; lo segundo es dinámica, porque busca la fuerza que lo causa.</p></sc-if>
+        </div>
+<div style="display: flex; justify-content: flex-end; margin-top: 26px"><button type="button" onClick="{{gi1}}" class="sb" style="background: #2C4682"><span style="min-height: 50px; padding: 0 24px; background: #0B2559; color: #E0A526; font: 700 17px 'Source Sans 3', sans-serif">Siguiente: La fuerza →</span></button></div>
+      </div>
+      <div role="tabpanel" aria-label="La fuerza" style="{{pv.i1}}">
+<h3 style="margin: 6px 0 14px; font-size: 28px">La fuerza</h3><p style="margin: 0 0 18px; padding: 16px 20px; border-left: 6px solid #E0A526; border-radius: 6px; background: #FBF1DB; font-size: 19px; line-height: 1.55"><strong>Fuerza:</strong> un empujón o un tirón que un cuerpo ejerce sobre otro. Es una magnitud <strong>vectorial</strong>: tiene magnitud (tamaño), dirección y sentido; por eso se dibuja como una flecha.</p><p style="margin: 0 0 14px; font-size: 18px; line-height: 1.6; color: #1F2E4D">En el Sistema Internacional, la fuerza se mide en <strong>newtons (N)</strong>, donde 1 N = 1 kg·m/s². Para darse una idea, sostener una manzana pequeña en la mano requiere más o menos 1 N.</p><h4 style="margin: 22px 0 10px; font-size: 22px; font-weight: 700; color: #0B2559">La fuerza neta</h4><p style="margin: 0 0 14px; font-size: 18px; line-height: 1.6; color: #1F2E4D">Cuando sobre un cuerpo actúan varias fuerzas, lo que determina su movimiento es la <strong>fuerza neta (ΣF)</strong>: la suma vectorial de todas las fuerzas externas. Si las fuerzas se equilibran, la fuerza neta es cero; si no se equilibran, el cuerpo acelera en la dirección de la fuerza neta.</p><div style="display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 18px"><code style="display: inline-block; padding: 8px 14px; border-radius: 8px; background: #0B2559; color: #E0A526; font-family: 'JetBrains Mono', monospace; font-size: 17px">ΣF = F₁ + F₂ + F₃ + …</code></div><div style="display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start"><div style="flex: 1 1 300px; min-width: 0"><figure style="margin: 0 0 18px; padding: 12px; background: #FFFFFF; border: 2px solid #0B2559; border-radius: 12px">
+          <img src="assets/din_equilibradas.png" alt="Dos fuerzas de 20 N en sentidos opuestos: la caja no acelera" style="width: 100%; border-radius: 8px; display: block; background: #F4F6FB">
+          <figcaption style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 10px"><span style="font-size: 16px; color: #1F2E4D"><strong>Equilibradas:</strong> ΣF = 0, la caja no acelera.</span><button type="button" onClick="{{zm.eq}}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 2px solid #0B2559; background: #FFFFFF; color: #0B2559; font: 700 15px 'Source Sans 3', sans-serif; cursor: pointer">Ampliar <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg></button></figcaption>
+        </figure></div><div style="flex: 1 1 300px; min-width: 0"><figure style="margin: 0 0 18px; padding: 12px; background: #FFFFFF; border: 2px solid #0B2559; border-radius: 12px">
+          <img src="assets/din_desequilibradas.png" alt="10 N a la izquierda y 30 N a la derecha: fuerza neta de 20 N a la derecha" style="width: 100%; border-radius: 8px; display: block; background: #F4F6FB">
+          <figcaption style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 10px"><span style="font-size: 16px; color: #1F2E4D"><strong>Desequilibradas:</strong> ΣF = 20 N, acelera hacia la derecha.</span><button type="button" onClick="{{zm.deseq}}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 2px solid #0B2559; background: #FFFFFF; color: #0B2559; font: 700 15px 'Source Sans 3', sans-serif; cursor: pointer">Ampliar <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg></button></figcaption>
+        </figure></div></div><h4 style="margin: 22px 0 10px; font-size: 22px; font-weight: 700; color: #0B2559">Tipos de fuerzas</h4><div style="overflow-x: auto; margin: 0 0 18px"><table class="t" style="width: 100%"><thead><tr><th scope="col" style="width: 18%; padding: 12px 14px; background: #0B2559; color: #FFFFFF; text-align: left; font-size: 16px">Fuerza</th><th scope="col" style="width: 20%; padding: 12px 14px; background: #0B2559; color: #FFFFFF; text-align: left; font-size: 16px">Fórmula o símbolo</th><th scope="col" style="width: 62%; padding: 12px 14px; background: #0B2559; color: #FFFFFF; text-align: left; font-size: 16px">Características</th></tr></thead><tbody><tr><th scope="row" style="padding: 12px 14px; border-top: 1px solid #DCE2EE; text-align: left; font-size: 16px; color: #0B2559"><span style="color: #F0386B">●</span> Peso</th><td style="padding: 12px 14px; border-top: 1px solid #DCE2EE; font-size: 16px; color: #1F2E4D">P = m·g</td><td style="padding: 12px 14px; border-top: 1px solid #DCE2EE; font-size: 16px; color: #1F2E4D">Atracción gravitatoria de la Tierra. Siempre apunta verticalmente hacia abajo; en la superficie terrestre g ≈ 9,8 m/s².</td></tr><tr><th scope="row" style="padding: 12px 14px; border-top: 1px solid #DCE2EE; text-align: left; font-size: 16px; color: #0B2559"><span style="color: #3B82C4">●</span> Normal</th><td style="padding: 12px 14px; border-top: 1px solid #DCE2EE; font-size: 16px; color: #1F2E4D">N</td><td style="padding: 12px 14px; border-top: 1px solid #DCE2EE; font-size: 16px; color: #1F2E4D">Fuerza que ejerce una superficie sobre el cuerpo apoyado en ella; es perpendicular a la superficie.</td></tr><tr><th scope="row" style="padding: 12px 14px; border-top: 1px solid #DCE2EE; text-align: left; font-size: 16px; color: #0B2559"><span style="color: #3FA27A">●</span> Fricción</th><td style="padding: 12px 14px; border-top: 1px solid #DCE2EE; font-size: 16px; color: #1F2E4D">f = μ·N</td><td style="padding: 12px 14px; border-top: 1px solid #DCE2EE; font-size: 16px; color: #1F2E4D">Se opone al deslizamiento entre dos superficies en contacto. Puede ser estática o cinética.</td></tr><tr><th scope="row" style="padding: 12px 14px; border-top: 1px solid #DCE2EE; text-align: left; font-size: 16px; color: #0B2559"><span style="color: #8A6BC9">●</span> Tensión</th><td style="padding: 12px 14px; border-top: 1px solid #DCE2EE; font-size: 16px; color: #1F2E4D">T</td><td style="padding: 12px 14px; border-top: 1px solid #DCE2EE; font-size: 16px; color: #1F2E4D">Fuerza que transmite una cuerda o cable tenso; actúa a lo largo de la cuerda y siempre tira del cuerpo.</td></tr><tr><th scope="row" style="padding: 12px 14px; border-top: 1px solid #DCE2EE; text-align: left; font-size: 16px; color: #0B2559"><span style="color: #FF7A1A">●</span> Elástica</th><td style="padding: 12px 14px; border-top: 1px solid #DCE2EE; font-size: 16px; color: #1F2E4D">F = −k·x</td><td style="padding: 12px 14px; border-top: 1px solid #DCE2EE; font-size: 16px; color: #1F2E4D">Fuerza de un resorte deformado (ley de Hooke); se opone a la deformación.</td></tr><tr><th scope="row" style="padding: 12px 14px; border-top: 1px solid #DCE2EE; text-align: left; font-size: 16px; color: #0B2559"><span style="color: #0EA5C6">●</span> Centrípeta</th><td style="padding: 12px 14px; border-top: 1px solid #DCE2EE; font-size: 16px; color: #1F2E4D">Fc = m·v²/r</td><td style="padding: 12px 14px; border-top: 1px solid #DCE2EE; font-size: 16px; color: #1F2E4D">Fuerza neta que mantiene un cuerpo en trayectoria circular; apunta hacia el centro.</td></tr></tbody></table></div><figure style="margin: 0 0 18px; padding: 12px; background: #FFFFFF; border: 2px solid #0B2559; border-radius: 12px">
+          <img src="assets/din_infografia.png" alt="Infografía Las fuerzas en acción: tipos de fuerzas, diagrama de cuerpo libre, cinco pasos y coeficientes de fricción" style="width: 100%; height: 520px; object-fit: cover; object-position: top; border-radius: 8px; display: block; background: #F4F6FB">
+          <figcaption style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 10px"><span style="font-size: 16px; color: #1F2E4D">Infografía «Las fuerzas en acción».</span><button type="button" onClick="{{zm.info}}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 2px solid #0B2559; background: #FFFFFF; color: #0B2559; font: 700 15px 'Source Sans 3', sans-serif; cursor: pointer">Ampliar <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg></button></figcaption>
+        </figure><h4 style="margin: 22px 0 10px; font-size: 22px; font-weight: 700; color: #0B2559">Masa y peso: no son lo mismo</h4><p style="margin: 0 0 14px; font-size: 18px; line-height: 1.6; color: #1F2E4D">La <strong>masa (m)</strong> mide la cantidad de materia de un cuerpo y su inercia; se mide en kilogramos y es la misma en cualquier lugar. El <strong>peso (P)</strong> es la fuerza con que la Tierra (u otro astro) atrae al cuerpo; se mide en newtons y depende del lugar.</p><div style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 18px"><div style="flex: 1 1 200px; padding: 16px 18px; border-radius: 12px; background: #E0A526; color: #0B2559"><span style="font-size: 14px; font-weight: 700; letter-spacing: 0.1em">MASA</span><strong style="display: block; font-size: 34px">60 kg</strong><span style="font-size: 15px">en la Tierra y en la Luna</span></div><div style="flex: 1 1 200px; padding: 16px 18px; border-radius: 12px; background: #0B2559; color: #FFFFFF"><span style="font-size: 14px; font-weight: 700; letter-spacing: 0.1em; color: #E0A526">PESO EN LA TIERRA</span><strong style="display: block; font-size: 34px">588 N</strong><span style="font-size: 15px">60 × 9,8</span></div><div style="flex: 1 1 200px; padding: 16px 18px; border-radius: 12px; background: #0B2559; color: #FFFFFF"><span style="font-size: 14px; font-weight: 700; letter-spacing: 0.1em; color: #E0A526">PESO EN LA LUNA</span><strong style="display: block; font-size: 34px">≈ 96 N</strong><span style="font-size: 15px">60 × 1,6</span></div></div><div style="margin: 8px 0 20px; padding: 16px 18px; border: 2px dashed #C9A04A; border-radius: 12px; background: #FFFDF6">
+          <p style="margin: 0 0 6px; font-size: 14px; font-weight: 700; letter-spacing: 0.1em; color: #8A6A12">COMPRUEBA LO QUE APRENDISTE</p>
+          <p style="margin: 0 0 10px; font-size: 18px; color: #0B2559">Sobre una caja actúan 30 N hacia la derecha y 10 N hacia la izquierda. ¿Cuánto vale la fuerza neta y hacia dónde apunta?</p>
+          <button type="button" onClick="{{tg.c2}}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid #0B2559; background: #FFFFFF; color: #0B2559; font: 700 16px 'Source Sans 3', sans-serif; cursor: pointer">{{rt.c2}}</button>
+          <sc-if value="{{rv.c2}}" hint-placeholder-val="{{ false }}"><p style="margin: 12px 0 0; padding: 12px 14px; border-radius: 10px; background: #E6F4EC; color: #14532D; font-size: 17px"><strong>Respuesta:</strong> ΣF = 30 − 10 = 20 N hacia la derecha, así que la caja acelera hacia la derecha.</p></sc-if>
+        </div>
+<div style="display: flex; justify-content: flex-end; margin-top: 26px"><button type="button" onClick="{{gi2}}" class="sb" style="background: #2C4682"><span style="min-height: 50px; padding: 0 24px; background: #0B2559; color: #E0A526; font: 700 17px 'Source Sans 3', sans-serif">Siguiente: Leyes de Newton →</span></button></div>
+      </div>
+      <div role="tabpanel" aria-label="Leyes de Newton" style="{{pv.i2}}">
+<h3 style="margin: 6px 0 14px; font-size: 28px">Las leyes de Newton</h3><article style="margin-bottom: 16px; padding: 22px; background: #FFFFFF; border: 2px solid #0B2559; border-radius: 12px">
+          <div style="display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px"><span style="font-family: 'Josefin Sans', sans-serif; font-size: 44px; font-weight: 700; line-height: 1; color: #E0A526">1.ª</span><strong style="font-family: 'Josefin Sans', sans-serif; font-size: 24px; text-transform: uppercase; letter-spacing: 0.04em">Ley de la inercia</strong></div>
+          <p style="margin: 0 0 10px; font-size: 18px; font-weight: 700; color: #0B2559">Todo cuerpo permanece en reposo o en movimiento rectilíneo uniforme mientras la fuerza neta que actúa sobre él sea cero.</p>
+          <code style="display: inline-block; margin-bottom: 12px; padding: 8px 14px; border-radius: 8px; background: #0B2559; color: #E0A526; font-family: 'JetBrains Mono', monospace; font-size: 17px">Si ΣF = 0 → v = constante</code>
+          <p style="margin: 0 0 12px; font-size: 17px; line-height: 1.6; color: #1F2E4D">La inercia es la tendencia de los cuerpos a mantener su estado de movimiento; cuanto mayor es la masa, mayor es la inercia. Un cuerpo no necesita una fuerza para seguir moviéndose, sino para cambiar su movimiento. Fuerza neta cero no significa ausencia de movimiento: un cuerpo puede moverse con velocidad constante sin que ninguna fuerza neta actúe sobre él.</p>
+          <p style="margin: 0; padding: 12px 14px; border-radius: 10px; background: #EEF1F8; font-size: 16px"><strong>En tu día:</strong> cuando un bus frena de golpe, los pasajeros se van hacia adelante: el bus se detiene, pero su cuerpo tiende a seguir moviéndose. El cinturón de seguridad es la fuerza que los detiene.</p>
+        </article><article style="margin-bottom: 16px; padding: 22px; background: #FFFFFF; border: 2px solid #0B2559; border-radius: 12px">
+          <div style="display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px"><span style="font-family: 'Josefin Sans', sans-serif; font-size: 44px; font-weight: 700; line-height: 1; color: #E0A526">2.ª</span><strong style="font-family: 'Josefin Sans', sans-serif; font-size: 24px; text-transform: uppercase; letter-spacing: 0.04em">Ley fundamental de la dinámica</strong></div>
+          <p style="margin: 0 0 10px; font-size: 18px; font-weight: 700; color: #0B2559">La aceleración de un cuerpo es directamente proporcional a la fuerza neta, tiene su misma dirección y es inversamente proporcional a su masa.</p>
+          <code style="display: inline-block; margin-bottom: 12px; padding: 8px 14px; border-radius: 8px; background: #0B2559; color: #E0A526; font-family: 'JetBrains Mono', monospace; font-size: 17px">ΣF = m · a   ·   a = ΣF / m</code>
+          <p style="margin: 0 0 12px; font-size: 17px; line-height: 1.6; color: #1F2E4D">Una misma fuerza produce más aceleración en un cuerpo liviano que en uno pesado. Si la fuerza se duplica, la aceleración también; si la masa se duplica, la aceleración se reduce a la mitad. Esta ley conecta la dinámica con la cinemática: conocidas las fuerzas, se calcula la aceleración y, con ella, cómo se mueve el cuerpo.</p>
+          <p style="margin: 0; padding: 12px 14px; border-radius: 10px; background: #EEF1F8; font-size: 16px"><strong>En tu día:</strong> al empujar con la misma fuerza un carrito de supermercado vacío y uno lleno, el vacío acelera mucho más.</p>
+        </article><article style="margin-bottom: 16px; padding: 22px; background: #FFFFFF; border: 2px solid #0B2559; border-radius: 12px">
+          <div style="display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px"><span style="font-family: 'Josefin Sans', sans-serif; font-size: 44px; font-weight: 700; line-height: 1; color: #E0A526">3.ª</span><strong style="font-family: 'Josefin Sans', sans-serif; font-size: 24px; text-transform: uppercase; letter-spacing: 0.04em">Ley de acción y reacción</strong></div>
+          <p style="margin: 0 0 10px; font-size: 18px; font-weight: 700; color: #0B2559">Si un cuerpo A ejerce una fuerza sobre un cuerpo B, entonces B ejerce sobre A una fuerza de igual magnitud y sentido contrario.</p>
+          <code style="display: inline-block; margin-bottom: 12px; padding: 8px 14px; border-radius: 8px; background: #0B2559; color: #E0A526; font-family: 'JetBrains Mono', monospace; font-size: 17px">F₁₂ = −F₂₁</code>
+          <p style="margin: 0 0 12px; font-size: 17px; line-height: 1.6; color: #1F2E4D">Estas dos fuerzas forman un par acción-reacción y actúan sobre cuerpos distintos, por lo que nunca se anulan entre sí. La tercera ley representa una simetría básica de la naturaleza.</p>
+          <p style="margin: 0; padding: 12px 14px; border-radius: 10px; background: #EEF1F8; font-size: 16px"><strong>En tu día:</strong> al caminar empujas el suelo hacia atrás y el suelo te empuja hacia adelante; al nadar empujas el agua y el agua te impulsa; un cohete expulsa gases hacia abajo y los gases lo empujan hacia arriba.</p>
+        </article><div style="margin: 0 0 16px; padding: 14px 18px; border-radius: 12px; background: #FDECEF; border: 2px solid #E0436B"><p style="margin: 0 0 4px; font-size: 14px; font-weight: 700; letter-spacing: 0.1em; color: #A3123A">ERRORES COMUNES</p><div style="font-size: 17px; line-height: 1.55; color: #1F2E4D"><p style="margin: 0 0 6px">«La acción y la reacción se anulan». <strong>Falso:</strong> actúan sobre cuerpos distintos, así que nunca se suman sobre el mismo objeto.</p><p style="margin: 0">«Si algo se mueve, hay una fuerza empujándolo». <strong>Falso:</strong> con fuerza neta cero, un cuerpo puede moverse con velocidad constante.</p></div></div><h4 style="margin: 22px 0 10px; font-size: 22px; font-weight: 700; color: #0B2559">Resumen de las tres leyes</h4><div style="overflow-x: auto; margin: 0 0 18px"><table class="t" style="width: 100%"><thead><tr><th scope="col" style="width: 10%; padding: 12px 14px; background: #0B2559; color: #FFFFFF; text-align: left; font-size: 16px">Ley</th><th scope="col" style="width: 24%; padding: 12px 14px; background: #0B2559; color: #FFFFFF; text-align: left; font-size: 16px">Nombre</th><th scope="col" style="width: 24%; padding: 12px 14px; background: #0B2559; color: #FFFFFF; text-align: left; font-size: 16px">Expresión</th><th scope="col" style="width: 42%; padding: 12px 14px; background: #0B2559; color: #FFFFFF; text-align: left; font-size: 16px">Ejemplo cotidiano</th></tr></thead><tbody><tr><th scope="row" style="padding: 12px 14px; border-top: 1px solid #DCE2EE; text-align: left; font-size: 16px; color: #0B2559">1.ª</th><td style="padding: 12px 14px; border-top: 1px solid #DCE2EE; font-size: 16px; color: #1F2E4D">Inercia</td><td style="padding: 12px 14px; border-top: 1px solid #DCE2EE; font-size: 16px; color: #1F2E4D">ΣF = 0 → v constante</td><td style="padding: 12px 14px; border-top: 1px solid #DCE2EE; font-size: 16px; color: #1F2E4D">Los pasajeros se van hacia adelante cuando el bus frena.</td></tr><tr><th scope="row" style="padding: 12px 14px; border-top: 1px solid #DCE2EE; text-align: left; font-size: 16px; color: #0B2559">2.ª</th><td style="padding: 12px 14px; border-top: 1px solid #DCE2EE; font-size: 16px; color: #1F2E4D">Fuerza y aceleración</td><td style="padding: 12px 14px; border-top: 1px solid #DCE2EE; font-size: 16px; color: #1F2E4D">ΣF = m·a</td><td style="padding: 12px 14px; border-top: 1px solid #DCE2EE; font-size: 16px; color: #1F2E4D">Un carrito vacío acelera más que uno lleno con la misma fuerza.</td></tr><tr><th scope="row" style="padding: 12px 14px; border-top: 1px solid #DCE2EE; text-align: left; font-size: 16px; color: #0B2559">3.ª</th><td style="padding: 12px 14px; border-top: 1px solid #DCE2EE; font-size: 16px; color: #1F2E4D">Acción y reacción</td><td style="padding: 12px 14px; border-top: 1px solid #DCE2EE; font-size: 16px; color: #1F2E4D">F₁₂ = −F₂₁</td><td style="padding: 12px 14px; border-top: 1px solid #DCE2EE; font-size: 16px; color: #1F2E4D">Al nadar, el agua te empuja hacia adelante.</td></tr></tbody></table></div><div style="margin: 8px 0 20px; padding: 16px 18px; border: 2px dashed #C9A04A; border-radius: 12px; background: #FFFDF6">
+          <p style="margin: 0 0 6px; font-size: 14px; font-weight: 700; letter-spacing: 0.1em; color: #8A6A12">COMPRUEBA LO QUE APRENDISTE</p>
+          <p style="margin: 0 0 10px; font-size: 18px; color: #0B2559">Empujas una caja de 10 kg con una fuerza neta de 20 N. ¿Cuál es su aceleración? ¿Qué pasa si la masa fuera de 20 kg?</p>
+          <button type="button" onClick="{{tg.c3}}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid #0B2559; background: #FFFFFF; color: #0B2559; font: 700 16px 'Source Sans 3', sans-serif; cursor: pointer">{{rt.c3}}</button>
+          <sc-if value="{{rv.c3}}" hint-placeholder-val="{{ false }}"><p style="margin: 12px 0 0; padding: 12px 14px; border-radius: 10px; background: #E6F4EC; color: #14532D; font-size: 17px"><strong>Respuesta:</strong> a = 20 / 10 = 2 m/s². Con 20 kg, la aceleración sería la mitad: 1 m/s².</p></sc-if>
+        </div>
+<div style="display: flex; justify-content: flex-end; margin-top: 26px"><button type="button" onClick="{{gi3}}" class="sb" style="background: #2C4682"><span style="min-height: 50px; padding: 0 24px; background: #0B2559; color: #E0A526; font: 700 17px 'Source Sans 3', sans-serif">Siguiente: Diagrama de cuerpo libre →</span></button></div>
+      </div>
+      <div role="tabpanel" aria-label="Diagrama de cuerpo libre" style="{{pv.i3}}">
+<h3 style="margin: 6px 0 14px; font-size: 28px">Diagrama de cuerpo libre (DCL)</h3><p style="margin: 0 0 18px; padding: 16px 20px; border-left: 6px solid #E0A526; border-radius: 6px; background: #FBF1DB; font-size: 19px; line-height: 1.55">El <strong>diagrama de cuerpo libre</strong> es la herramienta más importante para resolver problemas de dinámica: se aísla el cuerpo que se estudia y se dibujan, como flechas, todas las fuerzas que actúan sobre él.</p><h4 style="margin: 22px 0 10px; font-size: 22px; font-weight: 700; color: #0B2559">Cómo dibujarlo</h4><ol style="margin: 0 0 16px; padding-left: 24px; font-size: 18px; line-height: 1.6; color: #1F2E4D"><li style="margin-bottom: 8px"><strong>Dibuja el objeto.</strong> No necesita ser artístico; si se trata como partícula, se representa como un punto en el origen de un sistema de ejes x e y.</li><li style="margin-bottom: 8px"><strong>Dibuja todas las fuerzas</strong> que actúan sobre el objeto como flechas: peso, normal, fricción, tensión, fuerza aplicada o fuerza elástica. No se dibuja la fuerza neta, ni las fuerzas que el objeto ejerce sobre otros cuerpos.</li><li style="margin-bottom: 8px"><strong>Descompón las fuerzas</strong> en sus componentes x e y cuando sea necesario.</li><li style="margin-bottom: 8px"><strong>Haz un diagrama separado para cada cuerpo</strong> si el problema incluye dos o más objetos.</li></ol><p style="margin: 0 0 14px; font-size: 18px; line-height: 1.6; color: #1F2E4D">La aceleración no forma parte del diagrama, pero se puede indicar a un lado con otro color para recordar su dirección.</p><h4 style="margin: 22px 0 10px; font-size: 22px; font-weight: 700; color: #0B2559">Y luego, resuelve en 5 pasos</h4><ol style="margin: 0 0 16px; padding-left: 24px; font-size: 18px; line-height: 1.6; color: #1F2E4D"><li style="margin-bottom: 8px">Lee e identifica el cuerpo y los datos.</li><li style="margin-bottom: 8px">Dibuja el diagrama de cuerpo libre.</li><li style="margin-bottom: 8px">Elige los ejes: uno en la dirección de la aceleración.</li><li style="margin-bottom: 8px">Aplica ΣFx = m·ax y ΣFy = m·ay.</li><li style="margin-bottom: 8px">Despeja y revisa unidades, signos y si el resultado es razonable.</li></ol><div style="margin: 8px 0 20px; padding: 18px 20px; background: #FFFFFF; border: 2px solid #0B2559; border-radius: 12px">
+          <p style="margin: 0 0 4px; font-size: 14px; font-weight: 700; letter-spacing: 0.1em; color: #8A6A12">EJEMPLO RESUELTO</p>
+          <p style="margin: 0 0 8px; font-size: 20px; font-weight: 700; color: #0B2559">Empujar una caja con fricción</p>
+          <p style="margin: 0 0 12px; font-size: 18px; color: #1F2E4D"><strong>Situación:</strong> un estudiante empuja horizontalmente una caja de 20 kg con una fuerza de 100 N. El coeficiente de fricción cinética entre la caja y el piso es 0,30. ¿Cuál es la aceleración de la caja?</p>
+          <button type="button" onClick="{{tg.e4}}" class="sb sb-l" style="background: #CFC7B4"><span style="min-height: 44px; padding: 0 18px; background: #FFFFFF; color: #0B2559; font: 700 16px 'Source Sans 3', sans-serif">{{rs.e4}}</span></button>
+          <sc-if value="{{rv.e4}}" hint-placeholder-val="{{ false }}"><p style="margin: 12px 0 0; padding: 12px 14px; border-radius: 10px; background: #EEF1F8; font-size: 17px; line-height: 1.6"><strong>Solución:</strong> en el eje vertical no hay aceleración, así que N = m·g = 20 × 9,8 = 196 N. La fricción cinética es fk = μk·N = 0,30 × 196 = 58,8 N. En el eje horizontal: ΣF = 100 − 58,8 = 41,2 N, y a = ΣF / m = 41,2 / 20 ≈ 2,06 m/s².</p></sc-if>
+        </div>
+<div style="display: flex; justify-content: flex-end; margin-top: 26px"><button type="button" onClick="{{gi4}}" class="sb" style="background: #2C4682"><span style="min-height: 50px; padding: 0 24px; background: #0B2559; color: #E0A526; font: 700 17px 'Source Sans 3', sans-serif">Siguiente: Fricción →</span></button></div>
+      </div>
+      <div role="tabpanel" aria-label="Fricción" style="{{pv.i4}}">
+<h3 style="margin: 6px 0 14px; font-size: 28px">La fuerza de fricción</h3><p style="margin: 0 0 18px; padding: 16px 20px; border-left: 6px solid #E0A526; border-radius: 6px; background: #FBF1DB; font-size: 19px; line-height: 1.55">La <strong>fricción o rozamiento</strong> es una fuerza que se opone al deslizamiento entre dos superficies en contacto. Se debe a las irregularidades microscópicas de las superficies; depende de los materiales y de la fuerza normal, pero casi no depende del área de contacto.</p><div style="display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start"><div style="flex: 1 1 300px; min-width: 0"><div style="padding: 18px; background: #FFFFFF; border: 2px solid #0B2559; border-radius: 12px"><strong style="font-size: 20px">Fricción estática (fs)</strong><p style="margin: 6px 0 10px; font-size: 17px; color: #1F2E4D">Actúa cuando las superficies <strong>no se deslizan</strong>. Su valor se ajusta a la fuerza aplicada hasta un máximo.</p><code style="padding: 8px 14px; border-radius: 8px; background: #0B2559; color: #E0A526; font-family: 'JetBrains Mono', monospace; font-size: 17px">fs ≤ μs·N</code></div></div><div style="flex: 1 1 300px; min-width: 0"><div style="padding: 18px; background: #FFFFFF; border: 2px solid #0B2559; border-radius: 12px"><strong style="font-size: 20px">Fricción cinética (fk)</strong><p style="margin: 6px 0 10px; font-size: 17px; color: #1F2E4D">Actúa cuando las superficies <strong>ya se deslizan</strong>. Su valor es aproximadamente constante.</p><code style="padding: 8px 14px; border-radius: 8px; background: #0B2559; color: #E0A526; font-family: 'JetBrains Mono', monospace; font-size: 17px">fk = μk·N</code></div></div></div><p style="margin: 0 0 14px; font-size: 18px; line-height: 1.6; color: #1F2E4D"><br>Los coeficientes μs y μk no tienen unidades y se determinan experimentalmente. Por lo general, la fricción estática es mayor que la cinética; por eso cuesta más empezar a mover un mueble que mantenerlo en movimiento.</p><h4 style="margin: 22px 0 10px; font-size: 22px; font-weight: 700; color: #0B2559">¿Cuánto «agarra» cada superficie?</h4><div style="overflow-x: auto; margin: 0 0 18px"><table class="t" style="width: 100%"><thead><tr><th scope="col" style="width: 50%; padding: 12px 14px; background: #0B2559; color: #FFFFFF; text-align: left; font-size: 16px">Superficies en contacto</th><th scope="col" style="width: 25%; padding: 12px 14px; background: #0B2559; color: #FFFFFF; text-align: left; font-size: 16px">μs (estática)</th><th scope="col" style="width: 25%; padding: 12px 14px; background: #0B2559; color: #FFFFFF; text-align: left; font-size: 16px">μk (cinética)</th></tr></thead><tbody><tr><th scope="row" style="padding: 12px 14px; border-top: 1px solid #DCE2EE; text-align: left; font-size: 16px; color: #0B2559">Goma sobre hormigón seco</th><td style="padding: 12px 14px; border-top: 1px solid #DCE2EE; font-size: 16px; color: #1F2E4D">1,0</td><td style="padding: 12px 14px; border-top: 1px solid #DCE2EE; font-size: 16px; color: #1F2E4D">0,7</td></tr><tr><th scope="row" style="padding: 12px 14px; border-top: 1px solid #DCE2EE; text-align: left; font-size: 16px; color: #0B2559">Goma sobre hormigón húmedo</th><td style="padding: 12px 14px; border-top: 1px solid #DCE2EE; font-size: 16px; color: #1F2E4D">0,5 – 0,7</td><td style="padding: 12px 14px; border-top: 1px solid #DCE2EE; font-size: 16px; color: #1F2E4D">0,3 – 0,5</td></tr><tr><th scope="row" style="padding: 12px 14px; border-top: 1px solid #DCE2EE; text-align: left; font-size: 16px; color: #0B2559">Madera sobre madera</th><td style="padding: 12px 14px; border-top: 1px solid #DCE2EE; font-size: 16px; color: #1F2E4D">0,5</td><td style="padding: 12px 14px; border-top: 1px solid #DCE2EE; font-size: 16px; color: #1F2E4D">0,3</td></tr><tr><th scope="row" style="padding: 12px 14px; border-top: 1px solid #DCE2EE; text-align: left; font-size: 16px; color: #0B2559">Acero sobre acero (en seco)</th><td style="padding: 12px 14px; border-top: 1px solid #DCE2EE; font-size: 16px; color: #1F2E4D">0,6</td><td style="padding: 12px 14px; border-top: 1px solid #DCE2EE; font-size: 16px; color: #1F2E4D">0,3</td></tr><tr><th scope="row" style="padding: 12px 14px; border-top: 1px solid #DCE2EE; text-align: left; font-size: 16px; color: #0B2559">Zapatos sobre hielo</th><td style="padding: 12px 14px; border-top: 1px solid #DCE2EE; font-size: 16px; color: #1F2E4D">0,1</td><td style="padding: 12px 14px; border-top: 1px solid #DCE2EE; font-size: 16px; color: #1F2E4D">0,05</td></tr><tr><th scope="row" style="padding: 12px 14px; border-top: 1px solid #DCE2EE; text-align: left; font-size: 16px; color: #0B2559">Teflón sobre acero</th><td style="padding: 12px 14px; border-top: 1px solid #DCE2EE; font-size: 16px; color: #1F2E4D">0,04</td><td style="padding: 12px 14px; border-top: 1px solid #DCE2EE; font-size: 16px; color: #1F2E4D">0,04</td></tr></tbody></table></div><p style="margin: 0 0 14px; font-size: 18px; line-height: 1.6; color: #1F2E4D"><em>Valores aproximados (OpenStax, 2021).</em></p><div style="margin: 8px 0 20px; padding: 16px 18px; border: 2px dashed #C9A04A; border-radius: 12px; background: #FFFDF6">
+          <p style="margin: 0 0 6px; font-size: 14px; font-weight: 700; letter-spacing: 0.1em; color: #8A6A12">COMPRUEBA LO QUE APRENDISTE</p>
+          <p style="margin: 0 0 10px; font-size: 18px; color: #0B2559">¿Por qué es más fácil mantener en movimiento un mueble pesado que empezar a moverlo?</p>
+          <button type="button" onClick="{{tg.c5}}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid #0B2559; background: #FFFFFF; color: #0B2559; font: 700 16px 'Source Sans 3', sans-serif; cursor: pointer">{{rt.c5}}</button>
+          <sc-if value="{{rv.c5}}" hint-placeholder-val="{{ false }}"><p style="margin: 12px 0 0; padding: 12px 14px; border-radius: 10px; background: #E6F4EC; color: #14532D; font-size: 17px"><strong>Respuesta:</strong> porque al principio hay que vencer la fricción estática máxima (μs·N), que es mayor que la fricción cinética (μk·N) que actúa cuando el mueble ya se desliza.</p></sc-if>
+        </div>
+<div style="display: flex; justify-content: flex-end; margin-top: 26px"><button type="button" onClick="{{gi5}}" class="sb" style="background: #2C4682"><span style="min-height: 50px; padding: 0 24px; background: #0B2559; color: #E0A526; font: 700 17px 'Source Sans 3', sans-serif">Siguiente: Plano inclinado →</span></button></div>
+      </div>
+      <div role="tabpanel" aria-label="Plano inclinado" style="{{pv.i5}}">
+<h3 style="margin: 6px 0 14px; font-size: 28px">El plano inclinado</h3><p style="margin: 0 0 14px; font-size: 18px; line-height: 1.6; color: #1F2E4D">Cuando un cuerpo está sobre una rampa que forma un ángulo θ con la horizontal, conviene colocar el eje x paralelo al plano y el eje y perpendicular a él. Así, el peso se descompone en dos partes: una que tira del cuerpo hacia abajo por la rampa y otra que lo presiona contra ella.</p><div style="display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 18px"><code style="display: inline-block; padding: 8px 14px; border-radius: 8px; background: #0B2559; color: #E0A526; font-family: 'JetBrains Mono', monospace; font-size: 17px">P∥ = m·g·sen θ</code><code style="display: inline-block; padding: 8px 14px; border-radius: 8px; background: #0B2559; color: #E0A526; font-family: 'JetBrains Mono', monospace; font-size: 17px">P⊥ = m·g·cos θ</code><code style="display: inline-block; padding: 8px 14px; border-radius: 8px; background: #0B2559; color: #E0A526; font-family: 'JetBrains Mono', monospace; font-size: 17px">N = m·g·cos θ</code></div><p style="margin: 0 0 14px; font-size: 18px; line-height: 1.6; color: #1F2E4D">Si el cuerpo desliza hacia abajo con fricción cinética, la segunda ley en el eje x da su aceleración:</p><div style="display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 18px"><code style="display: inline-block; padding: 8px 14px; border-radius: 8px; background: #FBF1DB; color: #0B2559; font-family: 'JetBrains Mono', monospace; font-size: 17px">a = g (sen θ − μk cos θ)</code></div><figure style="margin: 0 0 18px; padding: 12px; background: #FFFFFF; border: 2px solid #0B2559; border-radius: 12px">
+          <img src="assets/din_plano.png" alt="Diagrama de cuerpo libre de un bloque sobre un plano inclinado" style="width: 100%; border-radius: 8px; display: block; background: #F4F6FB">
+          <figcaption style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 10px"><span style="font-size: 16px; color: #1F2E4D">Diagrama de cuerpo libre de un bloque sobre un plano inclinado.</span><button type="button" onClick="{{zm.plano}}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 2px solid #0B2559; background: #FFFFFF; color: #0B2559; font: 700 15px 'Source Sans 3', sans-serif; cursor: pointer">Ampliar <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg></button></figcaption>
+        </figure><div style="margin: 8px 0 20px; padding: 18px 20px; background: #FFFFFF; border: 2px solid #0B2559; border-radius: 12px">
+          <p style="margin: 0 0 4px; font-size: 14px; font-weight: 700; letter-spacing: 0.1em; color: #8A6A12">EJEMPLO RESUELTO</p>
+          <p style="margin: 0 0 8px; font-size: 20px; font-weight: 700; color: #0B2559">Bloque que desliza por un plano inclinado</p>
+          <p style="margin: 0 0 12px; font-size: 18px; color: #1F2E4D"><strong>Situación:</strong> un bloque de 5 kg desliza por una rampa inclinada 30°. El coeficiente de fricción cinética es 0,20. Calcula la fuerza normal y la aceleración del bloque.</p>
+          <button type="button" onClick="{{tg.e6}}" class="sb sb-l" style="background: #CFC7B4"><span style="min-height: 44px; padding: 0 18px; background: #FFFFFF; color: #0B2559; font: 700 16px 'Source Sans 3', sans-serif">{{rs.e6}}</span></button>
+          <sc-if value="{{rv.e6}}" hint-placeholder-val="{{ false }}"><p style="margin: 12px 0 0; padding: 12px 14px; border-radius: 10px; background: #EEF1F8; font-size: 17px; line-height: 1.6"><strong>Solución:</strong> N = m·g·cos 30° = 5 × 9,8 × 0,866 ≈ 42,4 N. a = g (sen 30° − μk cos 30°) = 9,8 × (0,500 − 0,20 × 0,866) = 9,8 × 0,327 ≈ 3,20 m/s², dirigida hacia abajo por la rampa.</p></sc-if>
+        </div>
+<div style="display: flex; justify-content: flex-end; margin-top: 26px"><button type="button" onClick="{{gi6}}" class="sb" style="background: #2C4682"><span style="min-height: 50px; padding: 0 24px; background: #0B2559; color: #E0A526; font: 700 17px 'Source Sans 3', sans-serif">Siguiente: Movimiento circular →</span></button></div>
+      </div>
+      <div role="tabpanel" aria-label="Movimiento circular" style="{{pv.i6}}">
+<h3 style="margin: 6px 0 14px; font-size: 28px">Dinámica del movimiento circular</h3><p style="margin: 0 0 18px; padding: 16px 20px; border-left: 6px solid #E0A526; border-radius: 6px; background: #FBF1DB; font-size: 19px; line-height: 1.55"><strong>Fuerza centrípeta:</strong> fuerza neta dirigida hacia el centro de la curva que obliga a un cuerpo a seguir una trayectoria circular, aunque su rapidez sea constante.</p><p style="margin: 0 0 14px; font-size: 18px; line-height: 1.6; color: #1F2E4D">Aunque la rapidez no cambie, la <strong>dirección de la velocidad cambia en cada instante</strong>; cambiar la dirección también es acelerar, y por la segunda ley toda aceleración necesita una fuerza neta. Su aceleración y su fuerza son:</p><div style="display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 18px"><code style="display: inline-block; padding: 8px 14px; border-radius: 8px; background: #0B2559; color: #E0A526; font-family: 'JetBrains Mono', monospace; font-size: 17px">ac = v² / r</code><code style="display: inline-block; padding: 8px 14px; border-radius: 8px; background: #0B2559; color: #E0A526; font-family: 'JetBrains Mono', monospace; font-size: 17px">Fc = m·v² / r</code></div><div style="display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start"><div style="flex: 1 1 440px; min-width: 0"><p style="margin: 0 0 14px; font-size: 18px; line-height: 1.6; color: #1F2E4D">La fuerza centrípeta <strong>no es un tipo nuevo de fuerza</strong>: la proporciona alguna de las fuerzas que ya conocemos. En un auto que toma una curva plana, la aporta la <strong>fricción</strong> entre las llantas y el pavimento; en una pelota que gira atada a una cuerda, la <strong>tensión</strong>; y en la Luna que gira alrededor de la Tierra, la <strong>gravedad</strong>.</p><p style="margin: 0 0 14px; font-size: 18px; line-height: 1.6; color: #1F2E4D">Si esa fuerza desaparece, por ejemplo cuando el pavimento está mojado y la fricción no alcanza, el auto tiende a seguir en línea recta y se sale de la curva. Lo mismo ocurre si se rompe la cuerda de una pelota que gira: sale disparada en línea recta, tangente al círculo.</p></div><div style="flex: 1 1 380px; min-width: 0"><figure style="margin: 0 0 18px; padding: 12px; background: #FFFFFF; border: 2px solid #0B2559; border-radius: 12px">
+          <img src="assets/din_circular.gif" alt="Animación: una pelota gira atada a una cuerda y, al romperse la cuerda, sale en línea recta" style="width: 100%; border-radius: 8px; display: block; background: #F4F6FB">
+          <figcaption style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 10px"><span style="font-size: 16px; color: #1F2E4D">GIF «Toda curva necesita una fuerza».</span><button type="button" onClick="{{zm.gif}}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 2px solid #0B2559; background: #FFFFFF; color: #0B2559; font: 700 15px 'Source Sans 3', sans-serif; cursor: pointer">Ampliar <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg></button></figcaption>
+        </figure></div></div><div style="margin: 8px 0 20px; padding: 18px 20px; background: #FFFFFF; border: 2px solid #0B2559; border-radius: 12px">
+          <p style="margin: 0 0 4px; font-size: 14px; font-weight: 700; letter-spacing: 0.1em; color: #8A6A12">EJEMPLO RESUELTO</p>
+          <p style="margin: 0 0 8px; font-size: 20px; font-weight: 700; color: #0B2559">Un auto en una curva</p>
+          <p style="margin: 0 0 12px; font-size: 18px; color: #1F2E4D"><strong>Situación:</strong> un auto de 900 kg toma una curva plana de 500 m de radio a 25 m/s (90 km/h). ¿Qué fuerza centrípeta necesita y cuál es el coeficiente mínimo de fricción estática para que no derrape?</p>
+          <button type="button" onClick="{{tg.e7}}" class="sb sb-l" style="background: #CFC7B4"><span style="min-height: 44px; padding: 0 18px; background: #FFFFFF; color: #0B2559; font: 700 16px 'Source Sans 3', sans-serif">{{rs.e7}}</span></button>
+          <sc-if value="{{rv.e7}}" hint-placeholder-val="{{ false }}"><p style="margin: 12px 0 0; padding: 12px 14px; border-radius: 10px; background: #EEF1F8; font-size: 17px; line-height: 1.6"><strong>Solución:</strong> Fc = m·v² / r = 900 × 25² / 500 = 1125 N. Esta fuerza la proporciona la fricción estática, que como máximo vale μs·m·g. Igualando: μs·m·g = m·v² / r, de donde μs = v² / (r·g) = 625 / (500 × 9,8) ≈ 0,13. Como la goma sobre hormigón seco tiene μs ≈ 1,0, el auto toma la curva sin problema.</p></sc-if>
+        </div><div style="margin: 8px 0 20px; padding: 16px 18px; border: 2px dashed #C9A04A; border-radius: 12px; background: #FFFDF6">
+          <p style="margin: 0 0 6px; font-size: 14px; font-weight: 700; letter-spacing: 0.1em; color: #8A6A12">COMPRUEBA LO QUE APRENDISTE</p>
+          <p style="margin: 0 0 10px; font-size: 18px; color: #0B2559">Si un auto toma la misma curva al doble de velocidad, ¿cuántas veces mayor debe ser la fuerza centrípeta?</p>
+          <button type="button" onClick="{{tg.c8}}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid #0B2559; background: #FFFFFF; color: #0B2559; font: 700 16px 'Source Sans 3', sans-serif; cursor: pointer">{{rt.c8}}</button>
+          <sc-if value="{{rv.c8}}" hint-placeholder-val="{{ false }}"><p style="margin: 12px 0 0; padding: 12px 14px; border-radius: 10px; background: #E6F4EC; color: #14532D; font-size: 17px"><strong>Respuesta:</strong> cuatro veces mayor, porque la fuerza centrípeta depende de v²: (2v)² = 4v².</p></sc-if>
+        </div>
+<div style="display: flex; justify-content: flex-end; margin-top: 26px"><button type="button" onClick="{{gi7}}" class="sb" style="background: #2C4682"><span style="min-height: 50px; padding: 0 24px; background: #0B2559; color: #E0A526; font: 700 17px 'Source Sans 3', sans-serif">Siguiente: En tu día a día →</span></button></div>
+      </div>
+      <div role="tabpanel" aria-label="En tu día a día" style="{{pv.i7}}">
+<h3 style="margin: 6px 0 14px; font-size: 28px">La dinámica en tu día a día</h3><div style="display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 18px"><div style="flex: 1 1 240px; min-width: 0; padding: 18px; background: #FFFFFF; border: 2px solid #0B2559; border-radius: 12px"><strong style="display: block; font-size: 19px; margin-bottom: 6px">En el transporte</strong><span style="font-size: 17px; color: #1F2E4D">El cinturón de seguridad y las bolsas de aire aplican una fuerza durante más tiempo para detener al pasajero de forma segura (1.ª y 2.ª ley).</span></div><div style="flex: 1 1 240px; min-width: 0; padding: 18px; background: #FFFFFF; border: 2px solid #0B2559; border-radius: 12px"><strong style="display: block; font-size: 19px; margin-bottom: 6px">En los deportes</strong><span style="font-size: 17px; color: #1F2E4D">En el béisbol, el bate empuja la pelota y la pelota empuja al bate con una fuerza igual y opuesta; por eso el bateador siente el golpe en las manos (3.ª ley).</span></div><div style="flex: 1 1 240px; min-width: 0; padding: 18px; background: #FFFFFF; border: 2px solid #0B2559; border-radius: 12px"><strong style="display: block; font-size: 19px; margin-bottom: 6px">En la calle</strong><span style="font-size: 17px; color: #1F2E4D">Los frenos ABS evitan que las llantas patinen para aprovechar la fricción estática, que es mayor que la cinética, y así frenar en menos distancia.</span></div><div style="flex: 1 1 240px; min-width: 0; padding: 18px; background: #FFFFFF; border: 2px solid #0B2559; border-radius: 12px"><strong style="display: block; font-size: 19px; margin-bottom: 6px">En el espacio</strong><span style="font-size: 17px; color: #1F2E4D">Los cohetes despegan expulsando gases hacia abajo; no necesitan «apoyarse» en el aire, porque los propios gases los empujan (3.ª ley).</span></div></div><div style="margin: 0 0 16px; padding: 14px 18px; border-radius: 12px; background: #FBF1DB; border: 2px solid #E0A526"><p style="margin: 0 0 4px; font-size: 14px; font-weight: 700; letter-spacing: 0.1em; color: #8A6A12">¿SABÍAS QUE…?</p><div style="font-size: 17px; line-height: 1.55; color: #1F2E4D">Las leyes de Newton son tan precisas para velocidades cotidianas que se siguen usando para calcular las trayectorias de satélites y sondas espaciales.</div></div>
+<div style="display: flex; justify-content: flex-end; margin-top: 26px"><button type="button" onClick="{{gi8}}" class="sb" style="background: #2C4682"><span style="min-height: 50px; padding: 0 24px; background: #0B2559; color: #E0A526; font: 700 17px 'Source Sans 3', sans-serif">Siguiente: Repaso y glosario →</span></button></div>
+      </div>
+      <div role="tabpanel" aria-label="Repaso y glosario" style="{{pv.i8}}">
+<h3 style="margin: 6px 0 14px; font-size: 28px">Ideas clave</h3><ul style="margin: 0 0 16px; padding-left: 22px; font-size: 18px; line-height: 1.6; color: #1F2E4D"><li style="margin-bottom: 8px">La dinámica explica las causas del movimiento: las fuerzas.</li><li style="margin-bottom: 8px">Si la fuerza neta es cero, la velocidad no cambia (1.ª ley).</li><li style="margin-bottom: 8px">La fuerza neta produce una aceleración: ΣF = m·a (2.ª ley).</li><li style="margin-bottom: 8px">Las fuerzas aparecen en pares iguales y opuestos que actúan sobre cuerpos distintos (3.ª ley).</li><li style="margin-bottom: 8px">El diagrama de cuerpo libre es el punto de partida para resolver cualquier problema.</li><li style="margin-bottom: 8px">La fricción se opone al deslizamiento; la estática suele ser mayor que la cinética.</li><li style="margin-bottom: 8px">Todo movimiento circular necesita una fuerza neta hacia el centro: la fuerza centrípeta.</li><li style="margin-bottom: 8px">La masa (kg) no cambia de lugar a lugar; el peso (N) sí.</li></ul><h4 style="margin: 22px 0 10px; font-size: 22px; font-weight: 700; color: #0B2559">Glosario</h4><div style="overflow-x: auto; margin: 0 0 18px"><table class="t" style="width: 100%"><thead><tr><th scope="col" style="width: 30%; padding: 12px 14px; background: #0B2559; color: #FFFFFF; text-align: left; font-size: 16px">Término</th><th scope="col" style="width: 70%; padding: 12px 14px; background: #0B2559; color: #FFFFFF; text-align: left; font-size: 16px">Definición</th></tr></thead><tbody><tr><th scope="row" style="padding: 12px 14px; border-top: 1px solid #DCE2EE; text-align: left; font-size: 16px; color: #0B2559">Fuerza</th><td style="padding: 12px 14px; border-top: 1px solid #DCE2EE; font-size: 16px; color: #1F2E4D">Interacción que puede cambiar el estado de movimiento de un cuerpo; se mide en newtons (N).</td></tr><tr><th scope="row" style="padding: 12px 14px; border-top: 1px solid #DCE2EE; text-align: left; font-size: 16px; color: #0B2559">Fuerza neta</th><td style="padding: 12px 14px; border-top: 1px solid #DCE2EE; font-size: 16px; color: #1F2E4D">Suma vectorial de todas las fuerzas externas que actúan sobre un cuerpo.</td></tr><tr><th scope="row" style="padding: 12px 14px; border-top: 1px solid #DCE2EE; text-align: left; font-size: 16px; color: #0B2559">Inercia</th><td style="padding: 12px 14px; border-top: 1px solid #DCE2EE; font-size: 16px; color: #1F2E4D">Tendencia de un cuerpo a mantener su estado de reposo o de movimiento rectilíneo uniforme.</td></tr><tr><th scope="row" style="padding: 12px 14px; border-top: 1px solid #DCE2EE; text-align: left; font-size: 16px; color: #0B2559">Masa</th><td style="padding: 12px 14px; border-top: 1px solid #DCE2EE; font-size: 16px; color: #1F2E4D">Cantidad de materia y medida de la inercia de un cuerpo; se mide en kilogramos (kg).</td></tr><tr><th scope="row" style="padding: 12px 14px; border-top: 1px solid #DCE2EE; text-align: left; font-size: 16px; color: #0B2559">Peso</th><td style="padding: 12px 14px; border-top: 1px solid #DCE2EE; font-size: 16px; color: #1F2E4D">Fuerza con que la Tierra atrae a un cuerpo: P = m·g.</td></tr><tr><th scope="row" style="padding: 12px 14px; border-top: 1px solid #DCE2EE; text-align: left; font-size: 16px; color: #0B2559">Newton (N)</th><td style="padding: 12px 14px; border-top: 1px solid #DCE2EE; font-size: 16px; color: #1F2E4D">Fuerza que produce una aceleración de 1 m/s² en una masa de 1 kg.</td></tr><tr><th scope="row" style="padding: 12px 14px; border-top: 1px solid #DCE2EE; text-align: left; font-size: 16px; color: #0B2559">Fuerza normal</th><td style="padding: 12px 14px; border-top: 1px solid #DCE2EE; font-size: 16px; color: #1F2E4D">Fuerza perpendicular que ejerce una superficie sobre un cuerpo apoyado en ella.</td></tr><tr><th scope="row" style="padding: 12px 14px; border-top: 1px solid #DCE2EE; text-align: left; font-size: 16px; color: #0B2559">Coeficiente de fricción</th><td style="padding: 12px 14px; border-top: 1px solid #DCE2EE; font-size: 16px; color: #1F2E4D">Número sin unidades que indica qué tanto «agarran» dos superficies en contacto.</td></tr><tr><th scope="row" style="padding: 12px 14px; border-top: 1px solid #DCE2EE; text-align: left; font-size: 16px; color: #0B2559">Fuerza centrípeta</th><td style="padding: 12px 14px; border-top: 1px solid #DCE2EE; font-size: 16px; color: #1F2E4D">Fuerza neta dirigida hacia el centro que mantiene un movimiento circular.</td></tr></tbody></table></div><p style="margin: 0 0 14px; font-size: 18px; line-height: 1.6; color: #1F2E4D"><strong>Referencias:</strong> LibreTexts (s.f.). <em>4.3: Leyes de Newton</em>. · Ling, S. J., Sanny, J. y Moebs, W. (2021). <em>Física universitaria</em> (Vol. 1). OpenStax. · PhET Interactive Simulations (s.f.). <em>Fuerzas y movimiento: fundamentos</em>.</p>
+<div style="display: flex; justify-content: flex-end; margin-top: 26px"><button type="button" onClick="{{go3}}" class="sb" style="background: #2C4682"><span style="min-height: 50px; padding: 0 24px; background: #0B2559; color: #E0A526; font: 700 17px 'Source Sans 3', sans-serif">Siguiente paso: Práctica →</span></button></div>
+      </div>
+  </section>
+  </div>
+
+  <div style="{{pv.s3}}">
+  <section aria-labelledby="h3s">
+    <p style="margin: 0 0 4px; font-size: 15px; font-weight: 700; letter-spacing: 0.1em; color: #8A6A12">PASO 3</p>
+    <h2 id="h3s" style="font-size: 34px; margin-bottom: 16px">Práctica o simulación</h2>
+<section aria-labelledby="simh" style="margin-bottom: 24px; padding: 24px; border-radius: 14px; background: #0B2559">
+  <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px">
+    <div>
+      <span style="padding: 4px 12px; border-radius: 999px; background: #E0A526; color: #0B2559; font-size: 14px; font-weight: 700; letter-spacing: 0.06em">SIMULACIÓN PhET · UNIVERSIDAD DE COLORADO</span>
+      <h3 id="simh" style="margin: 10px 0 0; font-size: 30px; color: #FFFFFF">Fuerzas y movimiento: fundamentos</h3>
+    </div>
+    <span style="font-size: 16px; color: #D5DCEC">Gratis · en español · funciona en computadora y tableta</span>
+  </div>
+  <div style="display: flex; gap: 24px; flex-wrap: wrap; align-items: stretch">
+    <div style="flex: 3 1 560px; min-width: 0; border-radius: 14px; overflow: hidden; border: 3px solid #E0A526; background: #FFFFFF">
+      <iframe src="https://phet.colorado.edu/sims/html/forces-and-motion-basics/latest/forces-and-motion-basics_all.html?locale=es" title="Simulación PhET: Fuerzas y movimiento: fundamentos" loading="lazy" allowfullscreen allow="fullscreen" style="display: block; width: 100%; height: 600px; min-height: 480px; border: 0; background: #FFFFFF"></iframe>
+    </div>
+    <div style="flex: 2 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+      <p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.1em; color: #E0A526">QUÉ HACER</p>
+      <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px"><li style="display: flex; gap: 12px; align-items: flex-start"><span style="flex: none; display: inline-flex; width: 32px; height: 32px; align-items: center; justify-content: center; border-radius: 50%; background: #E0A526; color: #0B2559; font-weight: 700; font-size: 16px">1</span><span style="font-size: 18px; line-height: 1.5; color: #FFFFFF">Usa la simulación que está aquí mismo en la página; también puedes ampliarla con el botón de pantalla completa.</span></li><li style="display: flex; gap: 12px; align-items: flex-start"><span style="flex: none; display: inline-flex; width: 32px; height: 32px; align-items: center; justify-content: center; border-radius: 50%; background: #E0A526; color: #0B2559; font-weight: 700; font-size: 16px">2</span><span style="font-size: 18px; line-height: 1.5; color: #FFFFFF">En «Movimiento», aplica la misma fuerza a la caja y al refrigerador y compara cómo aceleran.</span></li><li style="display: flex; gap: 12px; align-items: flex-start"><span style="flex: none; display: inline-flex; width: 32px; height: 32px; align-items: center; justify-content: center; border-radius: 50%; background: #E0A526; color: #0B2559; font-weight: 700; font-size: 16px">3</span><span style="font-size: 18px; line-height: 1.5; color: #FFFFFF">En «Fricción», busca la fuerza mínima que pone en movimiento cada objeto.</span></li><li style="display: flex; gap: 12px; align-items: flex-start"><span style="flex: none; display: inline-flex; width: 32px; height: 32px; align-items: center; justify-content: center; border-radius: 50%; background: #E0A526; color: #0B2559; font-weight: 700; font-size: 16px">4</span><span style="font-size: 18px; line-height: 1.5; color: #FFFFFF">Anota tus resultados en la tabla y relaciónalos con la segunda ley.</span></li></ol>
+      <p style="margin: auto 0 0; padding: 14px 16px; border-radius: 10px; background: #13306E; border-left: 5px solid #E0A526; font-size: 18px; font-weight: 700; color: #E0A526">¿Qué ley de Newton estás comprobando?</p>
+    </div>
+  </div>
+</section><div style="display: flex; gap: 20px; flex-wrap: wrap"><div style="flex: 1 1 320px; min-width: 0; padding: 22px; background: #FFFFFF; border: 2px solid #0B2559; border-radius: 12px">
+        <p style="margin: 0 0 10px; font-size: 14px; font-weight: 700; letter-spacing: 0.1em; color: #8A6A12">ANOTA TUS RESULTADOS</p>
+        <table class="t" style="width: 100%"><thead><tr><th scope="col" style="width: 40%; padding: 10px 12px; background: #0B2559; color: #FFFFFF; text-align: left; font-size: 16px">Objeto</th><th scope="col" style="width: 60%; padding: 10px 12px; background: #0B2559; color: #FFFFFF; text-align: left; font-size: 16px">Fuerza mínima (N)</th></tr></thead>
+        <tbody><tr><th scope="row" style="padding: 10px 12px; border-top: 1px solid #DCE2EE; text-align: left; font-size: 16px">Caja</th><td style="padding: 10px 12px; border-top: 1px solid #DCE2EE"><br></td></tr><tr><th scope="row" style="padding: 10px 12px; border-top: 1px solid #DCE2EE; text-align: left; font-size: 16px">Refrigerador</th><td style="padding: 10px 12px; border-top: 1px solid #DCE2EE"><br></td></tr></tbody></table>
+        <p style="margin: 12px 0 0; font-size: 16px; color: #1F2E4D">¿Cuál acelera más con la misma fuerza? ¿Por qué?</p>
+      </div></div><section aria-labelledby="labh" style="margin-bottom: 28px; padding: 26px; border-radius: 14px; background: #FFFFFF; border: 2px solid #0B2559">
+      <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 6px">
+        <span style="padding: 4px 12px; border-radius: 999px; background: #E0A526; color: #0B2559; font-size: 14px; font-weight: 700; letter-spacing: 0.06em">LABORATORIO INTERACTIVO · AQUÍ MISMO</span>
+      </div>
+      <h3 id="labh" style="margin: 6px 0 6px; font-size: 30px; color: #0B2559">Empuja la caja</h3>
+      <p style="margin: 0 0 18px; font-size: 18px; color: #1F2E4D">Cambia la fuerza, la masa y la fricción del piso. Verás si la caja se mueve o no, qué aceleración tiene según la segunda ley de Newton (F = m·a), y cómo cambian las flechas de las fuerzas.</p>
+      <div style="display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start">
+        <div style="flex: 1 1 290px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 18px; border-radius: 12px; background: #EEF1F8">
+          <p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.1em; color: #8A6A12">MUEVE LOS CONTROLES</p>
+          <div style="display: flex; flex-direction: column; gap: 4px"><label for="d-F" style="display: flex; justify-content: space-between; gap: 10px; font-size: 17px; font-weight: 700; color: #0B2559"><span>Fuerza aplicada (F)</span><span style="font-family: 'JetBrains Mono', monospace; color: #1E4FBF">{{lab.FT}} N</span></label><input id="d-F" type="range" min="0" max="100" step="5" value="{{lab.F}}" onChange="{{lab.s_F}}" style="width: 100%; height: 30px; accent-color: #1E4FBF; cursor: pointer"></div><div style="display: flex; flex-direction: column; gap: 4px"><label for="d-m" style="display: flex; justify-content: space-between; gap: 10px; font-size: 17px; font-weight: 700; color: #0B2559"><span>Masa de la caja (m)</span><span style="font-family: 'JetBrains Mono', monospace; color: #1E4FBF">{{lab.mT}} kg</span></label><input id="d-m" type="range" min="1" max="20" step="1" value="{{lab.m}}" onChange="{{lab.s_m}}" style="width: 100%; height: 30px; accent-color: #1E4FBF; cursor: pointer"></div><div style="display: flex; flex-direction: column; gap: 4px"><label for="d-mu" style="display: flex; justify-content: space-between; gap: 10px; font-size: 17px; font-weight: 700; color: #0B2559"><span>Coeficiente de fricción (μ)</span><span style="font-family: 'JetBrains Mono', monospace; color: #1E4FBF">{{lab.muT}} </span></label><input id="d-mu" type="range" min="0" max="0.6" step="0.05" value="{{lab.mu}}" onChange="{{lab.s_mu}}" style="width: 100%; height: 30px; accent-color: #1E4FBF; cursor: pointer"></div>
+        </div>
+        <div style="flex: 2 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+          <div style="position: relative"><svg viewBox="0 0 600 230" role="img" aria-label="Caja sobre el piso con las fuerzas aplicada, de fricción, peso y normal" style="width: 100%; height: auto; border-radius: 12px; background: #F3F6FC; border: 2px solid #0B2559">
+            <rect x="0" y="176" width="600" height="54" fill="#0B2559"></rect>
+            <path d="M0 176 H600" stroke="#E0A526" stroke-width="3"></path>
+            <g transform="translate({{lab.bx}} 0)">
+              <rect x="0" y="{{lab.by}}" width="{{lab.bw}}" height="{{lab.bh}}" rx="6" fill="#1E4FBF" stroke="#0B2559" stroke-width="3"></rect>
+              <line x1="{{lab.bw}}" y1="{{lab.fy}}" x2="{{lab.fx2}}" y2="{{lab.fy}}" stroke="#E0A526" stroke-width="6" stroke-linecap="round" opacity="{{lab.fOp}}"></line>
+              <polygon points="{{lab.fHead}}" fill="#E0A526" opacity="{{lab.fOp}}"></polygon>
+              <line x1="0" y1="170" x2="{{lab.rx2}}" y2="170" stroke="#C2410C" stroke-width="5" stroke-linecap="round" opacity="{{lab.rOp}}"></line>
+              <polygon points="{{lab.rHead}}" fill="#C2410C" opacity="{{lab.rOp}}"></polygon>
+              <line x1="{{lab.bcx}}" y1="{{lab.by}}" x2="{{lab.bcx}}" y2="{{lab.ny2}}" stroke="#3B82C4" stroke-width="4" stroke-linecap="round"></line>
+              <polygon points="{{lab.nHead}}" fill="#3B82C4"></polygon>
+            </g>
+          </svg><span aria-hidden="true" style="{{lab.tLblS}}">{{lab.tLbl}}</span><span aria-hidden="true" style="{{lab.pisoLblS}}">{{lab.pisoLbl}}</span><span aria-hidden="true" style="{{lab.mLblS}}">{{lab.mLbl}}</span><span aria-hidden="true" style="{{lab.fLblS}}">{{lab.fLbl}}</span><span aria-hidden="true" style="{{lab.rLblS}}">{{lab.rLbl}}</span><span aria-hidden="true" style="{{lab.nLblS}}">{{lab.nLbl}}</span></div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap"><div style="flex: 1 1 150px; padding: 10px 14px; border-radius: 10px; background: #0B2559"><p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; color: #D5DCEC">FRICCIÓN MÁX.</p><p style="margin: 2px 0 0; font-size: 24px; font-weight: 700; color: #E0A526; font-family: 'JetBrains Mono', monospace">{{lab.frmT}} N</p></div><div style="flex: 1 1 150px; padding: 10px 14px; border-radius: 10px; background: #0B2559"><p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; color: #D5DCEC">FUERZA NETA</p><p style="margin: 2px 0 0; font-size: 24px; font-weight: 700; color: #E0A526; font-family: 'JetBrains Mono', monospace">{{lab.netT}} N</p></div><div style="flex: 1 1 150px; padding: 10px 14px; border-radius: 10px; background: #0B2559"><p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; color: #D5DCEC">ACELERACIÓN</p><p style="margin: 2px 0 0; font-size: 24px; font-weight: 700; color: #E0A526; font-family: 'JetBrains Mono', monospace">{{lab.acT}} m/s²</p></div></div>
+          <p aria-live="polite" style="margin: 0; padding: 12px 16px; border-radius: 10px; background: #FBF1DB; border-left: 5px solid #E0A526; font-size: 17px; color: #0B2559; font-family: 'JetBrains Mono', monospace">{{lab.formula}}</p>
+          <p aria-live="polite" style="{{lab.msgStyle}}">{{lab.msg}}</p>
+        </div>
+      </div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 18px; padding-top: 16px; border-top: 1px solid #DCE2EE">
+        <button type="button" onClick="{{labPlay}}" class="sb" style="background: #2C4682"><span style="min-height: 50px; padding: 0 24px; background: #0B2559; color: #E0A526; font: 700 17px 'Source Sans 3', sans-serif">{{labPlayTxt}}</span></button><button type="button" onClick="{{lab.reset}}" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 2px solid #0B2559; background: #FFFFFF; color: #0B2559; font: 700 16px 'Source Sans 3', sans-serif; cursor: pointer">↺ Reiniciar</button>
+        <span style="font-size: 16px; font-weight: 700; color: #0B2559; margin-left: 6px">Prueba estos casos:</span>
+        <button type="button" onClick="{{lab.p1}}" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 2px solid #0B2559; background: #FFFFFF; color: #0B2559; font: 700 16px 'Source Sans 3', sans-serif; cursor: pointer">Sobre hielo (μ = 0)</button><button type="button" onClick="{{lab.p2}}" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 2px solid #0B2559; background: #FFFFFF; color: #0B2559; font: 700 16px 'Source Sans 3', sans-serif; cursor: pointer">Caja muy pesada</button><button type="button" onClick="{{lab.p3}}" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 2px solid #0B2559; background: #FFFFFF; color: #0B2559; font: 700 16px 'Source Sans 3', sans-serif; cursor: pointer">Empujón fuerte</button>
+      </div>
+    </section><h3 style="font-size: 22px; margin: 28px 0 12px">Recursos del tema</h3><div style="display: flex; gap: 12px; flex-wrap: wrap"><button type="button" onClick="{{go1}}" style="flex: 1 1 240px; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: #FFFFFF; border: 2px solid #0B2559; border-radius: 12px; color: #0B2559; text-align: left; cursor: pointer; font-family: 'Source Sans 3', sans-serif"><span style="flex: none; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 8px; background: #0B2559; color: #E0A526; font-weight: 700; font-size: 18px">V</span><span><strong style="display: block; font-size: 17px">Video: 3 leyes en 1 minuto</strong><span style="font-size: 15px; color: #1F2E4D">Ver en Presentación</span></span></button><button type="button" onClick="{{zm.afiche}}" style="flex: 1 1 240px; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: #FFFFFF; border: 2px solid #0B2559; border-radius: 12px; color: #0B2559; text-align: left; cursor: pointer; font-family: 'Source Sans 3', sans-serif"><span style="flex: none; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 8px; background: #0B2559; color: #E0A526; font-weight: 700; font-size: 18px">A</span><span><strong style="display: block; font-size: 17px">Afiche de las 3 leyes</strong><span style="font-size: 15px; color: #1F2E4D">Ampliar</span></span></button><button type="button" onClick="{{zm.info}}" style="flex: 1 1 240px; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: #FFFFFF; border: 2px solid #0B2559; border-radius: 12px; color: #0B2559; text-align: left; cursor: pointer; font-family: 'Source Sans 3', sans-serif"><span style="flex: none; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 8px; background: #0B2559; color: #E0A526; font-weight: 700; font-size: 18px">I</span><span><strong style="display: block; font-size: 17px">Infografía de fuerzas</strong><span style="font-size: 15px; color: #1F2E4D">Ampliar</span></span></button><button type="button" onClick="{{zm.gif}}" style="flex: 1 1 240px; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: #FFFFFF; border: 2px solid #0B2559; border-radius: 12px; color: #0B2559; text-align: left; cursor: pointer; font-family: 'Source Sans 3', sans-serif"><span style="flex: none; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 8px; background: #0B2559; color: #E0A526; font-weight: 700; font-size: 18px">G</span><span><strong style="display: block; font-size: 17px">GIF movimiento circular</strong><span style="font-size: 15px; color: #1F2E4D">Ampliar</span></span></button></div>
+  </section>
+  <div style="display: flex; justify-content: flex-end; margin-top: 26px"><button type="button" onClick="{{go4}}" class="sb" style="background: #2C4682"><span style="min-height: 50px; padding: 0 24px; background: #0B2559; color: #E0A526; font: 700 17px 'Source Sans 3', sans-serif">Siguiente paso: Evaluación →</span></button></div>
+  </div>
+
+  <div style="{{pv.s4}}">
+  <section id="evaluacion" aria-labelledby="h4s" style="padding: 28px; background: #FFFFFF; border: 2px solid #0B2559; border-top: 4px solid #E0A526; border-radius: 10px">
+    <div style="display: flex; align-items: end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 20px">
+      <div><p style="margin: 0 0 4px; font-size: 15px; font-weight: 700; letter-spacing: 0.1em; color: #8A6A12">PASO 4</p><h2 id="h4s" style="font-size: 34px">Evaluación</h2></div>
+      <span style="padding: 8px 14px; border-radius: 6px; background: #EEF1F8; font-weight: 700; font-size: 16px">Puntaje: {{score}} de 3</span>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 22px">
+      <div>
+        <p style="margin: 0 0 10px; font-size: 18px; font-weight: 700">1. Sobre una caja actúan 30 N hacia la derecha y 10 N hacia la izquierda. ¿Cuánto vale la fuerza neta?</p>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{q0}}" as="op" hint-placeholder-count="4"><button type="button" onClick="{{op.pick}}" style="{{op.style}}">{{op.label}}</button></sc-for></div>
+        <sc-if value="{{f0.show}}" hint-placeholder-val="{{ false }}"><p style="{{f0.style}}">{{f0.text}}</p></sc-if>
+      </div>
+      <div>
+        <p style="margin: 0 0 10px; font-size: 18px; font-weight: 700">2. Empujas una caja de 10 kg con una fuerza neta de 20 N. ¿Cuál es su aceleración?</p>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{q1}}" as="op" hint-placeholder-count="4"><button type="button" onClick="{{op.pick}}" style="{{op.style}}">{{op.label}}</button></sc-for></div>
+        <sc-if value="{{f1.show}}" hint-placeholder-val="{{ false }}"><p style="{{f1.style}}">{{f1.text}}</p></sc-if>
+      </div>
+      <div>
+        <p style="margin: 0 0 10px; font-size: 18px; font-weight: 700">3. Un auto toma la misma curva al doble de velocidad. ¿Cuánto mayor debe ser la fuerza centrípeta?</p>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{q2}}" as="op" hint-placeholder-count="4"><button type="button" onClick="{{op.pick}}" style="{{op.style}}">{{op.label}}</button></sc-for></div>
+        <sc-if value="{{f2.show}}" hint-placeholder-val="{{ false }}"><p style="{{f2.style}}">{{f2.text}}</p></sc-if>
+      </div>
+    </div>
+
+    <sc-if value="{{won}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; align-items: center; gap: 16px; margin-top: 22px; padding: 18px; border-radius: 10px; background: #0B2559; color: #FFFFFF">
+        <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#E0A526" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"></circle><path d="M8.5 14l-1.5 8 5-3 5 3-1.5-8"></path></svg>
+        <div><strong style="display: block; font-family: 'Josefin Sans', sans-serif; font-size: 22px">¡Aprobaste Dinámica!</strong><span style="color: #D5DCEC; font-size: 16px">Ya puedes continuar con el tema 3: Estática.</span></div>
+      </div>
+    </sc-if>
+    <sc-if value="{{retry}}" hint-placeholder-val="{{ false }}">
+      <p style="margin: 22px 0 0; padding: 12px 14px; border-radius: 8px; background: #FBF1DB; color: #6B4E00; font-size: 16px">Necesitas 2 de 3 para aprobar. Repasa las ideas clave e inténtalo otra vez.</p>
+    </sc-if>
+    <div style="display: flex; justify-content: flex-end; margin-top: 18px">
+      <button type="button" onClick="{{reset}}" class="sb sb-l" style="background: #CFC7B4"><span style="min-height: 48px; padding: 0 22px; background: #FFFFFF; color: #0B2559; font: 600 16px 'Source Sans 3', sans-serif">Intentar de nuevo</span></button>
+    </div>
+  </section>
+  </div>
+
+  <nav aria-label="Navegación entre temas" style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap">
+    <a href="cinematica.html" class="sb sb-l" style="background: #CFC7B4"><span style="min-height: 50px; padding: 0 24px; background: #FFFFFF; color: #0B2559; font-weight: 600">← Tema anterior: Cinemática</span></a>
+    <a href="estatica.html" class="sb" style="background: #2C4682"><span style="min-height: 50px; padding: 0 26px; background: #0B2559; color: #FFFFFF; font-weight: 700">Siguiente tema: Estática →</span></a>
+  </nav>
+</main>
+
+<footer style="background: #0B2559; color: #D5DCEC; border-top: 3px solid #E0A526">
+  <div style="max-width: 1160px; margin: 0 auto; padding: 22px 24px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 15px">
+    <span><strong style="color: #FFFFFF">La Brújula del Saber</strong> · Física 12° · Dinámica</span>
+    <span>Fuentes: Ling, Sanny y Moebs (2021), Física universitaria vol. 1, OpenStax · PhET Interactive Simulations · Afiche, infografía y video: elaboración propia</span>
+  </div>
+</footer>
+
+<sc-if value="{{zoomOn}}" hint-placeholder-val="{{ false }}">
+  <div role="dialog" aria-modal="true" aria-label="{{zoomAlt}}" style="position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; background: rgba(11,37,89,0.88)">
+    <img src="{{zoomSrc}}" alt="{{zoomAlt}}" style="max-width: 100%; max-height: calc(100vh - 120px); object-fit: contain; border-radius: 10px; background: #FFFFFF">
+    <button type="button" onClick="{{closeZoom}}" style="min-height: 48px; padding: 0 26px; border-radius: 999px; border: 0; background: #E0A526; color: #0B2559; font: 700 17px 'Source Sans 3', sans-serif; cursor: pointer">Cerrar ✕</button>
+  </div>
+</sc-if>
+
+</div>
+</template>
+<script src="js/morphdom-umd.min.js"></script>
+<script src="js/dc-lite.js"></script>
+<script>
+const QUIZ = [
+  { opts: ['40 N a la izquierda', '20 N a la derecha', '20 N a la izquierda', '0 N'], ok: 1, exp: 'ΣF = 30 − 10 = 20 N hacia la derecha, así que la caja acelera hacia la derecha.' },
+  { opts: ['0,5 m/s²', '2 m/s²', '10 m/s²', '200 m/s²'], ok: 1, exp: 'a = ΣF ÷ m = 20 ÷ 10 = 2 m/s². Con 20 kg sería la mitad: 1 m/s².' },
+  { opts: ['El doble', 'Cuatro veces mayor', 'La misma', 'La mitad'], ok: 1, exp: 'La fuerza centrípeta depende de v²: (2v)² = 4v², así que necesita cuatro veces más fuerza.' }
+];
+const BTN = 'min-height: 44px; padding: 0 18px; border-radius: 6px; font: 600 16px "Source Sans 3", sans-serif; cursor: pointer; ';
+const TOGGLES = ["c1", "c2", "c3", "e4", "c5", "e6", "e7", "c8"];
+const ZOOM = {"eq": ["assets/din_equilibradas.png", "Dos fuerzas de 20 N en sentidos opuestos: la caja no acelera"], "deseq": ["assets/din_desequilibradas.png", "10 N a la izquierda y 30 N a la derecha: fuerza neta de 20 N a la derecha"], "info": ["assets/din_infografia.png", "Infografía Las fuerzas en acción: tipos de fuerzas, diagrama de cuerpo libre, cinco pasos y coeficientes de fricción"], "plano": ["assets/din_plano.png", "Diagrama de cuerpo libre de un bloque sobre un plano inclinado"], "gif": ["assets/din_circular.gif", "Animación: una pelota gira atada a una cuerda y, al romperse la cuerda, sale en línea recta"], "afiche": ["assets/din_afiche.png", "Afiche Las 3 leyes de Newton con ejemplos cotidianos"]};
+const NIDEAS = 9;
+const FZ = [1, 1.1, 1.2];
+
+const fm = (n, d) => { const k = Math.pow(10, d); let r = Math.round(n * k) / k; if (Object.is(r, -0) || Math.abs(r) < 0.5 / k) r = 0; return r.toFixed(d).replace('.', ',').replace('-', '−'); };
+const AT = (x, y, W, Hh, ax, color, size, extra) => 'position: absolute; left: ' + (x / W * 100).toFixed(2) + '%; top: ' + (y / Hh * 100).toFixed(2) + '%; transform: translate(' + ax + ', -50%); font: 700 ' + (size || 14) + 'px "Source Sans 3", sans-serif; color: ' + color + '; white-space: nowrap; pointer-events: none; ' + (extra || '');
+const CORNER = 'position: absolute; left: 16px; top: 12px; font: 500 20px "JetBrains Mono", monospace; color: #0B2559; pointer-events: none';
+const MSG = (tone) => 'margin: 0; padding: 10px 14px; border-radius: 8px; font-size: 17px; font-weight: 700; ' + (tone === 'ok' ? 'background: #E6F4EC; color: #14532D' : tone === 'warn' ? 'background: #FBEAE8; color: #7F1D1D' : 'background: #EEF1F8; color: #0B2559');
+
+const LAB_INIT = { F: 40, m: 5, mu: 0.2, t: 0 };
+const LAB_DT = 0.05;
+const dyn = (l) => { const g = 9.8, frm = l.mu * l.m * g; const moves = l.F > frm; const fr = moves ? frm : l.F; const net = moves ? l.F - frm : 0; return { g, frm, moves, fr, net, a: net / l.m }; };
+const dpx = (l) => { const d = dyn(l); return Math.min(360, 0.5 * d.a * l.t * l.t * 12); };
+function LAB_TICK(l) { const d = dyn(l); if (!d.moves || l.t >= 4 || dpx(l) >= 360) return null; return Object.assign({}, l, { t: Math.round((l.t + LAB_DT) * 100) / 100 }); }
+function LAB_START(l) { return Object.assign({}, l, { t: 0 }); }
+function labVals(l, set) {
+  const d = dyn(l);
+  const bw = 54 + l.m * 2, bh = 44 + l.m * 1.2, by = 176 - bh, bx = 70 + dpx(l);
+  const fy = by + bh / 2;
+  const fLen = l.F * 1.3, fx2 = bw + Math.max(0, fLen - 12);
+  const rLen = d.fr * 1.3, rx2 = -Math.max(0, rLen - 10);
+  const nLen = Math.min(90, d.g * l.m * 0.45);
+  const ny2 = by - nLen + 10;
+  let msg, tone;
+  if (l.F === 0) { msg = 'Sin fuerza aplicada la caja sigue en reposo (primera ley de Newton).'; tone = ''; }
+  else if (!d.moves) { msg = 'La fricción estática iguala tu fuerza (' + fm(l.F, 0) + ' N): ΣF = 0 y la caja no se mueve. Necesitas más de ' + fm(d.frm, 1) + ' N.'; tone = 'warn'; }
+  else { msg = '¡Se mueve! La fuerza neta es ' + fm(d.net, 1) + ' N, así que acelera ' + fm(d.a, 2) + ' m/s² hacia la derecha.'; tone = 'ok'; }
+  const formula = d.moves
+    ? 'a = (F − μ·m·g) / m = (' + fm(l.F, 0) + ' − ' + fm(l.mu, 2) + '·' + fm(l.m, 0) + '·9,8) / ' + fm(l.m, 0) + ' = ' + fm(d.a, 2) + ' m/s²'
+    : 'F = ' + fm(l.F, 0) + ' N ≤ μ·m·g = ' + fm(l.mu, 2) + '·' + fm(l.m, 0) + '·9,8 = ' + fm(d.frm, 1) + ' N  →  a = 0';
+  const s = (k) => (e) => set({ [k]: +e.target.value, t: 0 }, false);
+  return {
+    F: l.F, m: l.m, mu: l.mu, FT: fm(l.F, 0), mT: fm(l.m, 0), muT: fm(l.mu, 2), tT: fm(l.t, 1),
+    s_F: s('F'), s_m: s('m'), s_mu: s('mu'),
+    tLbl: 't = ' + fm(l.t, 1) + ' s', mLbl: fm(l.m, 0) + ' kg', fLbl: 'F = ' + fm(l.F, 0) + ' N', rLbl: 'fricción ' + fm(d.fr, 1) + ' N', pisoLbl: 'Piso con fricción μ = ' + fm(l.mu, 2), tLblS: CORNER,
+    pisoLblS: 'position: absolute; left: 16px; bottom: 12px; font: 700 14px "Source Sans 3", sans-serif; color: #FFFFFF; pointer-events: none',
+    mLblS: AT(bx + bw / 2, by + bh / 2, 600, 230, '-50%', '#FFFFFF', 15),
+    fLblS: AT(bx + bw + 8, fy - 16, 600, 230, '0', '#0B2559', 14, 'opacity: ' + (l.F > 0 ? 1 : 0)),
+    rLblS: AT(bx - 4, 158, 600, 230, '-100%', '#9A3412', 14, 'opacity: ' + (d.fr > 0.05 ? 1 : 0)),
+    nLbl: 'N = ' + fm(d.g * l.m, 0) + ' N', nLblS: AT(bx + bw / 2 + 12, by - nLen + 8, 600, 230, '0', '#1E4FBF', 14),
+    frmT: fm(d.frm, 1), netT: fm(d.net, 1), acT: fm(d.a, 2), frT: fm(d.fr, 1),
+    bx: bx.toFixed(1), by: by.toFixed(1), bw: bw.toFixed(1), bh: bh.toFixed(1), bcx: (bw / 2).toFixed(1), bty: (by + bh / 2 + 5).toFixed(1),
+    fy: fy.toFixed(1), fx2: fx2.toFixed(1), fOp: l.F > 0 ? 1 : 0, fHead: (bw + fLen) + ',' + fy + ' ' + (bw + fLen - 14) + ',' + (fy - 8) + ' ' + (bw + fLen - 14) + ',' + (fy + 8),
+    fLx: (bw + 8).toFixed(1), fLy: (fy - 12).toFixed(1),
+    rx2: rx2.toFixed(1), rOp: d.fr > 0.05 ? 1 : 0, rHead: (-rLen) + ',170 ' + (-rLen + 12) + ',163 ' + (-rLen + 12) + ',177', rLx: (-4).toFixed(1),
+    ny2: ny2.toFixed(1), nHead: (bw / 2) + ',' + (by - nLen) + ' ' + (bw / 2 - 7) + ',' + (by - nLen + 12) + ' ' + (bw / 2 + 7) + ',' + (by - nLen + 12),
+    nLx: (bw / 2 + 10).toFixed(1), nLy: (by - nLen + 14).toFixed(1),
+    formula, msg, msgStyle: MSG(tone),
+    p1: () => set({ F: 20, m: 5, mu: 0, t: 0 }, true), p2: () => set({ F: 50, m: 20, mu: 0.4, t: 0 }, false), p3: () => set({ F: 100, m: 5, mu: 0.2, t: 0 }, true),
+    reset: () => set({ t: 0 }, false)
+  };
+}
+
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    let st = 1;
+    try { if (window.location.hash === '#evaluacion') st = 4; } catch (e) {}
+    this.state = { menuOpen: false, picks: [null, null, null], step: st, idea: 0, open: {}, zoom: null,
+      visited: { [st]: true }, seen: { 0: true }, fz: 0, lab: Object.assign({}, LAB_INIT), playing: false };
+  }
+  componentWillUnmount() { if (this.timer) clearInterval(this.timer); }
+  stopLab() { if (this.timer) { clearInterval(this.timer); this.timer = null; } if (this.state.playing) this.setState({ playing: false }); }
+  setLab(patch, autoplay) {
+    this.stopLab();
+    this.setState({ lab: Object.assign({}, this.state.lab, patch) }, () => { if (autoplay) this.playLab(); });
+  }
+  playLab() {
+    if (!LAB_TICK) return;
+    this.stopLab();
+    this.setState({ playing: true, lab: LAB_START(this.state.lab) }, () => {
+      this.timer = setInterval(() => {
+        const n = LAB_TICK(this.state.lab);
+        if (!n) { clearInterval(this.timer); this.timer = null; this.setState({ playing: false }); }
+        else this.setState({ lab: n });
+      }, 50);
+    });
+  }
+  scrollTo(id) {
+    try { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+  }
+  goStep(i) { this.setState({ step: i, menuOpen: false, visited: Object.assign({}, this.state.visited, { [i]: true }) }, () => this.scrollTo('pasos')); }
+  goIdea(k) { this.setState({ step: 2, idea: k, visited: Object.assign({}, this.state.visited, { 2: true }), seen: Object.assign({}, this.state.seen, { [k]: true }) }, () => this.scrollTo('pasos')); }
+  pick(q, i) {
+    if (this.state.picks[q] !== null) return;
+    const picks = this.state.picks.slice(); picks[q] = i; this.setState({ picks });
+  }
+  renderVals() {
+    const s = this.state;
+    const picks = s.picks;
+    const score = picks.filter((p, q) => p === QUIZ[q].ok).length;
+    const done = picks.every((p) => p !== null);
+    const opts = (q) => QUIZ[q].opts.map((label, i) => {
+      const answered = picks[q] !== null;
+      let st = 'border: 2px solid #0B2559; background: #FFFFFF; color: #0B2559';
+      if (answered && i === QUIZ[q].ok) st = 'border: 2px solid #1E7A4F; background: #E6F4EC; color: #14532D';
+      else if (answered && i === picks[q]) st = 'border: 2px solid #B3261E; background: #FBEAE8; color: #7F1D1D';
+      return { label, pick: () => this.pick(q, i), style: BTN + st };
+    });
+    const fb = (q) => {
+      const right = picks[q] === QUIZ[q].ok;
+      return { show: picks[q] !== null, text: (right ? '¡Correcto! ' : 'Casi. ') + QUIZ[q].exp,
+        style: 'margin: 10px 0 0; padding: 10px 14px; border-radius: 8px; font-size: 16px; ' + (right ? 'background: #E6F4EC; color: #14532D' : 'background: #FBEAE8; color: #7F1D1D') };
+    };
+    const tabBase = 'display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; border-radius: 999px; border: 2px solid #0B2559; font: 700 17px "Source Sans 3", sans-serif; cursor: pointer; ';
+    const subBase = 'min-height: 44px; padding: 0 16px; border-radius: 10px; border: 2px solid #0B2559; font: 700 16px "Source Sans 3", sans-serif; cursor: pointer; ';
+    const V = { pv: {}, rv: {}, tg: {}, rt: {}, rs: {}, zm: {} };
+    [1, 2, 3, 4].forEach((i) => {
+      const on = s.step === i;
+      V['on' + i] = on;
+      V['go' + i] = () => this.goStep(i);
+      V['st' + i] = tabBase + (on ? 'background: #0B2559; color: #FFFFFF; box-shadow: 0 5px 0 -1px #E0A526' : 'background: #FFFFFF; color: #0B2559');
+      V['nmt' + i] = (!on && s.visited[i]) ? '✓' : String(i);
+      V['nm' + i] = 'display: inline-flex; width: 26px; height: 26px; align-items: center; justify-content: center; border-radius: 50%; font-size: 14px; ' + (on ? 'background: #E0A526; color: #0B2559' : s.visited[i] ? 'background: #E6F4EC; color: #14532D; font-size: 16px' : 'background: #EEF1F8; color: #0B2559');
+      V.pv['s' + i] = on ? 'display: block' : 'display: none';
+    });
+    for (let k = 0; k < NIDEAS; k++) {
+      const on = s.idea === k;
+      V['id' + k] = on;
+      V['gi' + k] = () => this.goIdea(k);
+      V['si' + k] = subBase + (on ? 'background: #E0A526; color: #0B2559' : 'background: #FFFFFF; color: #0B2559');
+      V.pv['i' + k] = on ? 'display: block' : 'display: none';
+    }
+    TOGGLES.forEach((k) => {
+      const open = !!s.open[k];
+      V.rv[k] = open;
+      V.rt[k] = open ? 'Ocultar respuesta' : 'Ver respuesta';
+      V.rs[k] = open ? 'Ocultar solución' : 'Ver solución';
+      V.tg[k] = () => this.setState({ open: Object.assign({}, s.open, { [k]: !open }) });
+    });
+    Object.keys(ZOOM).forEach((k) => { V.zm[k] = () => this.setState({ zoom: k }); });
+    const z = s.zoom ? ZOOM[s.zoom] : null;
+    const nv = [1, 2, 3, 4].filter((i) => s.visited[i]).length;
+    const ns = Object.keys(s.seen).length;
+    const avance = Math.round(100 * (nv + ns + (done ? 1 : 0)) / (4 + NIDEAS + 1));
+    return Object.assign(V, {
+      avance,
+      barStyle: 'height: 100%; width: ' + avance + '%; background: #E0A526; transition: width 0.4s ease',
+      zoomMain: FZ[s.fz],
+      fzUp: () => this.setState({ fz: Math.min(FZ.length - 1, s.fz + 1) }),
+      fzDown: () => this.setState({ fz: Math.max(0, s.fz - 1) }),
+      lab: labVals(s.lab, (p, auto) => this.setLab(p, auto)),
+      labPlay: () => { if (this.timer) this.stopLab(); else this.playLab(); },
+      labPlayTxt: s.playing ? '❚❚ Pausar' : '▶ Reproducir',
+      menuOpen: s.menuOpen,
+      toggleMenu: () => this.setState({ menuOpen: !s.menuOpen }),
+      q0: opts(0), q1: opts(1), q2: opts(2),
+      f0: fb(0), f1: fb(1), f2: fb(2),
+      score,
+      won: done && score >= 2,
+      retry: done && score < 2,
+      reset: () => this.setState({ picks: [null, null, null] }),
+      zoomOn: !!z, zoomSrc: z ? z[0] : '', zoomAlt: z ? z[1] : '',
+      closeZoom: () => this.setState({ zoom: null })
+    });
+  }
+}
+dcMount(Component, 'tpl', 'app');
+</script>
+</body>
+</html>

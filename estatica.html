@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estática · La Brújula del Saber</title>
+<meta name="description" content="Portal educativo de Física 12°: Mecánica Clásica (Cinemática, Dinámica y Estática) con videos, simulaciones PhET, laboratorios interactivos y evaluaciones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;600;700&amp;family=Source+Sans+3:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estatica.css">
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div class="e1">
+
+<section class="e2">
+  <svg class="e3" width="360" height="296" viewBox="0 0 560 460" aria-hidden="true"><circle cx="150" cy="100" r="310" fill="#E0A526"></circle><path d="M150 230 V70 M110 236 H190 M60 80 H240" fill="none" stroke="#0B2559" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><path d="M72 80 L50 140 M72 80 L94 140 M228 80 L206 140 M228 80 L250 140" stroke="#0B2559" stroke-width="2.5"></path><path d="M40 140 H104 Q72 168 40 140 Z M196 140 H260 Q228 168 196 140 Z" fill="#1E4FBF" stroke="#0B2559" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><rect x="56" y="110" width="32" height="30" rx="4" fill="#FFFFFF" stroke="#0B2559" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></rect><rect x="212" y="110" width="32" height="30" rx="4" fill="#FFFFFF" stroke="#0B2559" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></rect><circle cx="150" cy="70" r="9" fill="#FFFFFF" stroke="#0B2559" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></circle><path d="M330 40 V250 M330 60 H470 M330 60 L300 110 H330 M470 60 V120" fill="none" stroke="#0B2559" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><rect x="452" y="120" width="36" height="30" rx="4" fill="#FFFFFF" stroke="#0B2559" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></rect><rect x="290" y="110" width="40" height="34" rx="4" fill="#1E4FBF" stroke="#0B2559" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></rect><rect x="40" y="290" width="200" height="56" rx="12" fill="#0B2559"></rect><text x="140" y="327" text-anchor="middle" fill="#E0A526" font-family="Josefin Sans, sans-serif" font-size="28" font-weight="700">Στ = 0</text><path d="M400 208 Q400 220 412 220 Q400 220 400 232 Q400 220 388 220 Q400 220 400 208 Z" fill="#1E4FBF"></path><path d="M30 221 Q30 230 39 230 Q30 230 30 239 Q30 230 21 230 Q30 230 30 221 Z" fill="#FFFFFF"></path><path d="M470 190 Q470 200 480 200 Q470 200 470 210 Q470 200 460 200 Q470 200 470 190 Z" fill="#0B2559"></path><path d="M260 22 Q260 30 268 30 Q260 30 260 38 Q260 30 252 30 Q260 30 260 22 Z" fill="#FFFFFF"></path><text x="440" y="330" fill="#0B2559" font-family="Source Sans 3, sans-serif" font-size="22" font-weight="700">ΣF</text><text x="24" y="40" fill="#0B2559" font-family="Source Sans 3, sans-serif" font-size="24" font-weight="700">×</text><text x="330" y="320" fill="#0B2559" font-family="Source Sans 3, sans-serif" font-size="24" font-weight="700">d</text></svg>
+  <header class="e4">
+    <a class="e5" href="index.html">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0B2559" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="#E0A526"></path></svg>
+      <span class="e6">La Brújula<br>del Saber</span>
+    </a>
+    <nav class="e7" aria-label="Principal">
+      <a class="e8" href="index.html">Inicio</a>
+      <div class="e9">
+        <button class="e10" type="button" onClick="{{toggleMenu}}" aria-expanded="{{menuOpen}}">Aprende
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+        </button>
+        <sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+          <div class="e11">
+            <a class="e12" href="cinematica.html">Cinemática</a>
+            <a class="e13" href="dinamica.html">Dinámica</a>
+            <a class="e14" href="estatica.html" aria-current="page">Estática</a>
+          </div>
+        </sc-if>
+      </div>
+      <button class="e15" type="button" onClick="{{go4}}">Actividad</button>
+    </nav>
+  </header>
+  <div class="e16">
+    <div class="e17">
+      <p class="e18">TEMA 3 DE 3 · MECÁNICA CLÁSICA · ESTÁTICA</p>
+      <h1 class="e19"><span class="e20">Fuerzas en</span><br><span class="e21">perfecto equilibrio.</span></h1>
+      <p class="e22">Descubre por qué un puente, una grúa o un balancín se quedan en su lugar: cuando las fuerzas y los giros se compensan, todo queda en equilibrio.</p>
+      <div class="e23">
+        <button type="button" onClick="{{go2}}" class="sb e24"><span class="e25">Comienza a explorar →</span></button>
+        <button type="button" onClick="{{go3}}" class="sb sb-l e26"><span class="e27">Ir al laboratorio</span></button>
+      </div>
+      <p class="e28">FÍSICA PARA DUODÉCIMO GRADO</p>
+    </div>
+    <div class="e29">
+      <div class="e30"><img class="e31" src="assets/est_encabezado.png" alt="Balancín en equilibrio con dos masas, sus pesos, la fuerza normal del apoyo y las condiciones ΣF = 0 y Στ = 0"></div>
+      <svg class="e32" width="150" height="110" viewBox="0 0 150 110" aria-hidden="true"><path d="M30 80 L44 70 L52 86 L62 62 L72 80 L82 56 L92 72 L104 44" fill="none" stroke="#0B2559" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="26" cy="84" r="16" fill="#E0A526" stroke="#0B2559" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></circle><circle cx="114" cy="34" r="18" fill="#1E4FBF" stroke="#0B2559" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></circle></svg><svg class="e33" width="220" height="90" viewBox="0 0 220 90" aria-hidden="true"><path d="M10 45 C 40 0, 70 0, 100 45 S 160 90, 190 45" fill="none" stroke="#0B2559" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 45 C 40 90, 70 90, 100 45 S 160 0, 190 45" fill="none" stroke="#E0A526" stroke-width="3" stroke-linecap="round"></path><circle cx="55" cy="45" r="5" fill="#1E4FBF"></circle><circle cx="145" cy="45" r="5" fill="#1E4FBF"></circle></svg><svg class="e34" width="60" height="60" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 16 Q30 30 44 30 Q30 30 30 44 Q30 30 16 30 Q30 30 30 16 Z" fill="#E0A526"></path></svg><svg class="e35" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 10 Q20 20 30 20 Q20 20 20 30 Q20 20 10 20 Q20 20 20 10 Z" fill="#FFFFFF"></path></svg><svg class="e36" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 10 Q20 20 30 20 Q20 20 20 30 Q20 20 10 20 Q20 20 20 10 Z" fill="#1E4FBF"></path></svg>
+    </div>
+  </div>
+</section>
+
+<nav class="e37" id="pasos" aria-label="Pasos del tema">
+  <div class="e38">
+  <div class="e39" role="tablist">
+    <button type="button" role="tab" aria-selected="{{on1}}" onClick="{{go1}}" style="{{st1}}"><span style="{{nm1}}">{{nmt1}}</span>Presentación</button>
+    <button type="button" role="tab" aria-selected="{{on2}}" onClick="{{go2}}" style="{{st2}}"><span style="{{nm2}}">{{nmt2}}</span>Contenido</button>
+    <button type="button" role="tab" aria-selected="{{on3}}" onClick="{{go3}}" style="{{st3}}"><span style="{{nm3}}">{{nmt3}}</span>Práctica o simulación</button>
+    <button type="button" role="tab" aria-selected="{{on4}}" onClick="{{go4}}" style="{{st4}}"><span style="{{nm4}}">{{nmt4}}</span>Evaluación</button>
+  </div>
+  <div class="e40">
+    <div class="e41">
+      <span class="e42">Tu avance: {{avance}} %</span>
+      <div class="e43" role="progressbar" aria-label="Avance del tema" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{avance}}"><div style="{{barStyle}}"></div></div>
+    </div>
+    <div class="e44" role="group" aria-label="Tamaño de la letra">
+      <span class="e42">Letra</span>
+      <button class="e45" type="button" aria-label="Letra más pequeña" onClick="{{fzDown}}">A−</button>
+      <button class="e46" type="button" aria-label="Letra más grande" onClick="{{fzUp}}">A+</button>
+    </div>
+  </div>
+  </div>
+</nav>
+
+<main style="max-width: 1160px; margin: 0 auto; padding: 36px 24px 56px; display: flex; flex-direction: column; gap: 32px; zoom: {{zoomMain}}">
+
+  <div style="{{pv.s1}}">
+  <section aria-labelledby="h1s">
+    <p class="e47">PASO 1</p>
+    <h2 class="e48" id="h1s">Presentación</h2>
+<p class="e49">La <strong>estática</strong> es la tercera rama de la mecánica clásica. Estudia los cuerpos que están en reposo porque todas las fuerzas y todos los giros que actúan sobre ellos se compensan. Gracias a ella, los ingenieros calculan cuánto peso aguanta una estructura antes de construirla.</p><div class="e50"><div class="e51"><div class="e52">
+        <p class="e53">LA IDEA DE TODO EL TEMA</p>
+        <h3 class="e54">Las dos condiciones del equilibrio</h3>
+        <div class="e55">
+          <div class="e56"><span class="e57">1.ª CONDICIÓN</span><p class="e58">La suma de fuerzas es cero: el cuerpo <strong>no se traslada</strong>.</p><code class="e59">ΣF = 0</code></div>
+          <div class="e56"><span class="e57">2.ª CONDICIÓN</span><p class="e58">La suma de torques es cero: el cuerpo <strong>no gira</strong>.</p><code class="e59">Στ = 0</code></div>
+        </div>
+      </div></div><div class="e60"><figure class="e61">
+          <img class="e62" src="assets/est_encabezado.png" alt="Balancín en equilibrio con dos masas, sus pesos y la fuerza normal del apoyo">
+          <figcaption class="e63"><span class="e64">Un balancín en equilibrio: el más pesado se sienta más cerca del apoyo.</span><button class="e65" type="button" onClick="{{zm.enc}}">Ampliar <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg></button></figcaption>
+        </figure><figure class="e61">
+          <img class="e62" src="assets/est_tipos.png" alt="Tres tipos de equilibrio: estable, inestable e indiferente">
+          <figcaption class="e63"><span class="e64">Tipos de equilibrio: estable, inestable e indiferente.</span><button class="e65" type="button" onClick="{{zm.tipos0}}">Ampliar <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg></button></figcaption>
+        </figure></div></div>
+  </section>
+  <div class="e66"><button type="button" onClick="{{go2}}" class="sb e24"><span class="e67">Siguiente paso: Contenido →</span></button></div>
+  </div>
+
+  <div style="{{pv.s2}}">
+  <section aria-labelledby="h2s">
+    <p class="e47">PASO 2</p>
+    <h2 class="e68" id="h2s">Contenido</h2>
+    <div class="e69" id="ideas" role="tablist" aria-label="Temas del contenido">
+        <button type="button" role="tab" aria-selected="{{id0}}" onClick="{{gi0}}" style="{{si0}}">¿Qué es la estática?</button>
+        <button type="button" role="tab" aria-selected="{{id1}}" onClick="{{gi1}}" style="{{si1}}">Primera condición</button>
+        <button type="button" role="tab" aria-selected="{{id2}}" onClick="{{gi2}}" style="{{si2}}">Torque</button>
+        <button type="button" role="tab" aria-selected="{{id3}}" onClick="{{gi3}}" style="{{si3}}">Segunda condición</button>
+        <button type="button" role="tab" aria-selected="{{id4}}" onClick="{{gi4}}" style="{{si4}}">Centro de gravedad</button>
+        <button type="button" role="tab" aria-selected="{{id5}}" onClick="{{gi5}}" style="{{si5}}">Tipos de equilibrio</button>
+        <button type="button" role="tab" aria-selected="{{id6}}" onClick="{{gi6}}" style="{{si6}}">Palancas</button>
+        <button type="button" role="tab" aria-selected="{{id7}}" onClick="{{gi7}}" style="{{si7}}">En tu día a día</button>
+        <button type="button" role="tab" aria-selected="{{id8}}" onClick="{{gi8}}" style="{{si8}}">Repaso y glosario</button>
+    </div>
+      <div role="tabpanel" aria-label="¿Qué es la estática?" style="{{pv.i0}}">
+<h3 class="e70">¿Qué es la estática?</h3><p class="e71"><strong>Estática:</strong> la rama de la mecánica clásica que estudia los cuerpos en <strong>equilibrio</strong>, es decir, aquellos en los que todas las fuerzas y todos los torques que actúan sobre ellos se compensan, de modo que permanecen en reposo.</p><p class="e49">Un cuerpo está en <strong>equilibrio</strong> cuando no tiene aceleración: ni se traslada de forma acelerada ni gira cada vez más rápido. Si además está en reposo en nuestro sistema de referencia, decimos que está en <strong>equilibrio estático</strong>. Si se mueve con velocidad constante, está en <strong>equilibrio dinámico</strong>.</p><div class="e72"><table class="t e73"><thead><tr><th class="e74" scope="col">Aspecto</th><th class="e75" scope="col">Cinemática</th><th class="e75" scope="col">Dinámica</th><th class="e75" scope="col">Estática</th></tr></thead><tbody><tr><th class="e76" scope="row">Pregunta que responde</th><td class="e77">¿Cómo se mueve?</td><td class="e77">¿Por qué se mueve?</td><td class="e77">¿Por qué no se mueve?</td></tr><tr><th class="e76" scope="row">Qué estudia</th><td class="e77">Posición, velocidad y aceleración</td><td class="e77">Las fuerzas que causan el movimiento</td><td class="e77">Los cuerpos en equilibrio</td></tr><tr><th class="e76" scope="row">Idea clave</th><td class="e77">Describe sin buscar causas</td><td class="e77">ΣF = m·a</td><td class="e77">ΣF = 0 y Στ = 0</td></tr><tr><th class="e76" scope="row">Ejemplo</th><td class="e77">Un auto recorre 100 m en 5 s.</td><td class="e77">El motor acelera al auto.</td><td class="e77">Un puente que no se mueve.</td></tr></tbody></table></div><p class="e49">La estática es, en el fondo, un caso especial de la dinámica: si la aceleración es cero, la segunda ley de Newton (ΣF = m·a) se convierte en ΣF = 0. A eso se suma una condición nueva para los cuerpos que pueden girar: que los torques también se compensen.</p><div class="e78">
+          <p class="e79">COMPRUEBA LO QUE APRENDISTE</p>
+          <p class="e80">Un auto avanza en línea recta a 60 km/h constantes. ¿Está en equilibrio? ¿Es equilibrio estático?</p>
+          <button class="e81" type="button" onClick="{{tg.c1}}">{{rt.c1}}</button>
+          <sc-if value="{{rv.c1}}" hint-placeholder-val="{{ false }}"><p class="e82"><strong>Respuesta:</strong> sí está en equilibrio, porque no acelera (ΣF = 0). Pero no es estático, porque se mueve: es equilibrio dinámico.</p></sc-if>
+        </div>
+<div class="e66"><button type="button" onClick="{{gi1}}" class="sb e24"><span class="e67">Siguiente: Primera condición →</span></button></div>
+      </div>
+      <div role="tabpanel" aria-label="Primera condición" style="{{pv.i1}}">
+<h3 class="e70">Primera condición de equilibrio: ΣF = 0</h3><p class="e71"><strong>Primera condición:</strong> para que un cuerpo no se traslade, la suma de todas las fuerzas externas que actúan sobre él debe ser cero. Es el <strong>equilibrio de traslación</strong>.</p><div class="e83"><code class="e84">ΣF = 0</code><code class="e84">ΣFx = 0</code><code class="e84">ΣFy = 0</code></div><p class="e49">En la práctica se trabaja por ejes: todas las fuerzas hacia la derecha deben compensar a las de la izquierda (ΣFx = 0), y todas las de arriba, a las de abajo (ΣFy = 0). Antes de escribir las ecuaciones se dibuja el <strong>diagrama de cuerpo libre</strong>, igual que en dinámica.</p><h4 class="e85">Un ejemplo sencillo</h4><p class="e49">Un cuadro cuelga quieto de una cuerda. Sobre él actúan dos fuerzas: su peso hacia abajo y la tensión de la cuerda hacia arriba. Como está en equilibrio, la tensión es exactamente igual al peso: T = P.</p><div class="e86">
+          <p class="e87">EJEMPLO RESUELTO</p>
+          <p class="e88">Un semáforo colgado de dos cables</p>
+          <p class="e89"><strong>Situación:</strong> un semáforo de 200 N cuelga en el centro de dos cables iguales que forman 30° con la horizontal. ¿Cuánta tensión soporta cada cable?</p>
+          <button type="button" onClick="{{tg.e2}}" class="sb sb-l e26"><span class="e90">{{rs.e2}}</span></button>
+          <sc-if value="{{rv.e2}}" hint-placeholder-val="{{ false }}"><p class="e91"><strong>Solución:</strong> en el eje x las componentes horizontales de las tensiones se anulan. En el eje y: T sen 30° + T sen 30° = 200 N, es decir, 2 × T × 0,5 = 200 N, de donde T = 200 N. Cada cable soporta tanto como el peso completo del semáforo, porque está muy inclinado.</p></sc-if>
+        </div><div class="e78">
+          <p class="e79">COMPRUEBA LO QUE APRENDISTE</p>
+          <p class="e80">Una lámpara de 2 kg cuelga quieta de una sola cuerda. ¿Cuál es la tensión de la cuerda?</p>
+          <button class="e81" type="button" onClick="{{tg.c3}}">{{rt.c3}}</button>
+          <sc-if value="{{rv.c3}}" hint-placeholder-val="{{ false }}"><p class="e82"><strong>Respuesta:</strong> T = P = m·g = 2 × 9,8 = 19,6 N.</p></sc-if>
+        </div>
+<div class="e66"><button type="button" onClick="{{gi2}}" class="sb e24"><span class="e67">Siguiente: Torque →</span></button></div>
+      </div>
+      <div role="tabpanel" aria-label="Torque" style="{{pv.i2}}">
+<h3 class="e70">Torque o momento de una fuerza</h3><p class="e71"><strong>Torque (τ):</strong> mide la capacidad de una fuerza para hacer <strong>girar</strong> un cuerpo alrededor de un punto llamado eje o pivote. Depende de la fuerza y de su distancia al eje.</p><div class="e83"><code class="e84">τ = F · d</code><code class="e84">τ = F · r · sen θ</code></div><p class="e49">Aquí <strong>d</strong> es el <strong>brazo de palanca</strong>: la distancia perpendicular desde el eje hasta la línea de acción de la fuerza. Si la fuerza no es perpendicular, se usa τ = F · r · sen θ, donde θ es el ángulo entre la fuerza y la línea que va del eje al punto de aplicación. El torque se mide en <strong>newton·metro (N·m)</strong>.</p><div class="e50"><div class="e60"><figure class="e61">
+          <img class="e62" src="assets/est_torque.png" alt="Llave que gira un perno: con un brazo largo se produce más torque que con uno corto">
+          <figcaption class="e63"><span class="e64">Con la misma fuerza, un brazo más largo produce más torque.</span><button class="e65" type="button" onClick="{{zm.torque}}">Ampliar <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg></button></figcaption>
+        </figure></div><div class="e92"><h4 class="e85">Signo del torque</h4><p class="e49">Por convención, un torque que hace girar en <strong>sentido antihorario</strong> es positivo, y uno en <strong>sentido horario</strong> es negativo.</p><h4 class="e85">¿Por qué la manija está lejos de las bisagras?</h4><p class="e49">Porque así el brazo de palanca es grande y con poca fuerza logras mucho torque. Si empujas la puerta cerca de las bisagras, cuesta muchísimo abrirla. Y si empujas hacia las bisagras (θ = 0°), el torque es cero: la puerta no gira.</p></div></div><div class="e86">
+          <p class="e87">EJEMPLO RESUELTO</p>
+          <p class="e88">Apretar un perno</p>
+          <p class="e89"><strong>Situación:</strong> con una llave de 0,20 m aplicas una fuerza perpendicular de 150 N en el extremo. ¿Qué torque produces? ¿Qué fuerza necesitarías si tomaras la llave a 0,10 m del perno?</p>
+          <button type="button" onClick="{{tg.e4}}" class="sb sb-l e26"><span class="e90">{{rs.e4}}</span></button>
+          <sc-if value="{{rv.e4}}" hint-placeholder-val="{{ false }}"><p class="e91"><strong>Solución:</strong> τ = F · d = 150 × 0,20 = 30 N·m. Para lograr el mismo torque a 0,10 m: F = 30 / 0,10 = 300 N, el doble. Por eso las llaves largas facilitan el trabajo.</p></sc-if>
+        </div><div class="e78">
+          <p class="e79">COMPRUEBA LO QUE APRENDISTE</p>
+          <p class="e80">Empujas una puerta con 40 N, perpendicular a ella, a 0,8 m de las bisagras. ¿Qué torque produces? ¿Y si empujas a 0,1 m?</p>
+          <button class="e81" type="button" onClick="{{tg.c5}}">{{rt.c5}}</button>
+          <sc-if value="{{rv.c5}}" hint-placeholder-val="{{ false }}"><p class="e82"><strong>Respuesta:</strong> τ = 40 × 0,8 = 32 N·m. A 0,1 m: τ = 40 × 0,1 = 4 N·m, ocho veces menos.</p></sc-if>
+        </div>
+<div class="e66"><button type="button" onClick="{{gi3}}" class="sb e24"><span class="e67">Siguiente: Segunda condición →</span></button></div>
+      </div>
+      <div role="tabpanel" aria-label="Segunda condición" style="{{pv.i3}}">
+<h3 class="e70">Segunda condición de equilibrio: Στ = 0</h3><p class="e71"><strong>Segunda condición:</strong> para que un cuerpo no gire, la suma de todos los torques respecto a cualquier eje debe ser cero. Es el <strong>equilibrio de rotación</strong>. Un cuerpo está en equilibrio estático solo si cumple <strong>las dos condiciones a la vez</strong>.</p><div class="e83"><code class="e84">Στ = 0</code><code class="e84">τ antihorarios = τ horarios</code></div><div class="e50"><div class="e92"><p class="e49">El ejemplo más claro es el <strong>balancín</strong>. Para que quede horizontal, el torque que produce cada niño debe ser igual: el peso por la distancia al apoyo.</p><div class="e83"><code class="e93">P₁ · d₁ = P₂ · d₂</code></div><p class="e49">Por eso el niño más pesado debe sentarse <strong>más cerca</strong> del apoyo, y el más liviano, más lejos.</p></div><div class="e60"><figure class="e61">
+          <img class="e62" src="assets/est_encabezado.png" alt="Balancín en equilibrio con dos masas a distintas distancias del apoyo">
+          <figcaption class="e63"><span class="e64">P₁ · d₁ = P₂ · d₂: los torques se compensan.</span><button class="e65" type="button" onClick="{{zm.enc2}}">Ampliar <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg></button></figcaption>
+        </figure></div></div><h4 class="e85">Cómo resolver un problema de estática</h4><ol class="e94"><li class="e95">Identifica el cuerpo que vas a analizar.</li><li class="e95">Dibuja su diagrama de cuerpo libre, con todas las fuerzas y dónde actúan.</li><li class="e95">Elige un eje de giro. Conviene elegirlo donde actúa una fuerza desconocida: su torque es cero y desaparece de la ecuación.</li><li class="e95">Escribe ΣFx = 0, ΣFy = 0 y Στ = 0.</li><li class="e95">Resuelve y revisa que el resultado tenga sentido.</li></ol><div class="e86">
+          <p class="e87">EJEMPLO RESUELTO</p>
+          <p class="e88">Una persona sobre un tablón</p>
+          <p class="e89"><strong>Situación:</strong> un tablón de 4 m (de peso despreciable) se apoya en dos caballetes, A y B, en sus extremos. Una persona de 600 N se para a 1 m de A. ¿Cuánto empuja cada caballete?</p>
+          <button type="button" onClick="{{tg.e6}}" class="sb sb-l e26"><span class="e90">{{rs.e6}}</span></button>
+          <sc-if value="{{rv.e6}}" hint-placeholder-val="{{ false }}"><p class="e91"><strong>Solución:</strong> tomamos el eje en A. Στ = 0: R_B × 4 = 600 × 1, así que R_B = 150 N. ΣFy = 0: R_A + R_B = 600, de donde R_A = 450 N. El caballete más cercano a la persona soporta más peso.</p></sc-if>
+        </div><div class="e78">
+          <p class="e79">COMPRUEBA LO QUE APRENDISTE</p>
+          <p class="e80">En un balancín, un niño de 40 kg está a 1,5 m del apoyo. ¿Qué masa debe tener un niño sentado a 2 m al otro lado para equilibrarlo?</p>
+          <button class="e81" type="button" onClick="{{tg.c7}}">{{rt.c7}}</button>
+          <sc-if value="{{rv.c7}}" hint-placeholder-val="{{ false }}"><p class="e82"><strong>Respuesta:</strong> 40 × 1,5 = m × 2, así que m = 60 ÷ 2 = 30 kg.</p></sc-if>
+        </div>
+<div class="e66"><button type="button" onClick="{{gi4}}" class="sb e24"><span class="e67">Siguiente: Centro de gravedad →</span></button></div>
+      </div>
+      <div role="tabpanel" aria-label="Centro de gravedad" style="{{pv.i4}}">
+<h3 class="e70">Centro de gravedad</h3><p class="e71"><strong>Centro de gravedad (CG):</strong> el punto donde se puede considerar aplicado todo el peso de un cuerpo. En un objeto uniforme y simétrico, como una regla o una pelota, está en su centro geométrico.</p><p class="e49">El centro de gravedad decide si un objeto se mantiene en pie o se vuelca. Mientras la línea vertical que baja desde el CG caiga <strong>dentro de la base de apoyo</strong>, el peso produce un torque que lo devuelve a su lugar. Si esa línea cae <strong>fuera de la base</strong>, el torque del peso lo hace volcar.</p><figure class="e61">
+          <img class="e62" src="assets/est_cg.png" alt="Dos cajas inclinadas: en una la línea del centro de gravedad cae dentro de la base y vuelve; en la otra cae fuera y vuelca">
+          <figcaption class="e63"><span class="e64">Si la línea del CG cae dentro de la base, vuelve; si cae fuera, vuelca.</span><button class="e65" type="button" onClick="{{zm.cg}}">Ampliar <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg></button></figcaption>
+        </figure><ul class="e96"><li class="e95">Un objeto es <strong>más estable</strong> cuanto más baja está su CG y cuanto más ancha es su base.</li><li class="e95">Por eso los autos de carrera son bajos y anchos, y por eso abres los pies cuando viajas de pie en un bus.</li><li class="e95">La Torre de Pisa está inclinada unos 4°, pero no se cae: la línea de su centro de gravedad todavía cae dentro de su base.</li></ul><div class="e78">
+          <p class="e79">COMPRUEBA LO QUE APRENDISTE</p>
+          <p class="e80">Cargas una mochila muy pesada en la espalda. ¿Por qué te inclinas hacia adelante sin pensarlo?</p>
+          <button class="e81" type="button" onClick="{{tg.c8}}">{{rt.c8}}</button>
+          <sc-if value="{{rv.c8}}" hint-placeholder-val="{{ false }}"><p class="e82"><strong>Respuesta:</strong> porque la mochila mueve el centro de gravedad de tu cuerpo hacia atrás. Al inclinarte, lo vuelves a colocar sobre tus pies, que son tu base de apoyo, y así no te caes.</p></sc-if>
+        </div>
+<div class="e66"><button type="button" onClick="{{gi5}}" class="sb e24"><span class="e67">Siguiente: Tipos de equilibrio →</span></button></div>
+      </div>
+      <div role="tabpanel" aria-label="Tipos de equilibrio" style="{{pv.i5}}">
+<h3 class="e70">Tipos de equilibrio</h3><figure class="e61">
+          <img class="e62" src="assets/est_tipos.png" alt="Tres tipos de equilibrio: una pelota en un hoyo, en la cima de una loma y en el piso plano">
+          <figcaption class="e63"><span class="e64">Estable, inestable e indiferente.</span><button class="e65" type="button" onClick="{{zm.tipos}}">Ampliar <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg></button></figcaption>
+        </figure><div class="e72"><table class="t e73"><thead><tr><th class="e97" scope="col">Tipo</th><th class="e98" scope="col">Qué pasa si lo mueves un poco</th><th class="e98" scope="col">Qué le pasa al centro de gravedad</th><th class="e98" scope="col">Ejemplo</th></tr></thead><tbody><tr><th class="e76" scope="row">Estable</th><td class="e77">Vuelve a su posición</td><td class="e77">Sube al moverlo</td><td class="e77">Una pelota en el fondo de un tazón; un péndulo colgando</td></tr><tr><th class="e76" scope="row">Inestable</th><td class="e77">Se aleja y no regresa</td><td class="e77">Baja al moverlo</td><td class="e77">Una pelota en la cima de una loma; un lápiz de punta</td></tr><tr><th class="e76" scope="row">Indiferente</th><td class="e77">Se queda en la nueva posición</td><td class="e77">Se mantiene a la misma altura</td><td class="e77">Una pelota en el piso plano; un cono acostado</td></tr></tbody></table></div><div class="e99"><p class="e87">¿SABÍAS QUE…?</p><div class="e100">Los equilibristas usan una pértiga larga porque aumenta su inercia de rotación: cualquier inclinación ocurre más despacio y les da tiempo de corregirla.</div></div><div class="e78">
+          <p class="e79">COMPRUEBA LO QUE APRENDISTE</p>
+          <p class="e80">Un cono de helado vacío puede apoyarse en su base, en su punta o acostado. ¿Qué tipo de equilibrio tiene en cada caso?</p>
+          <button class="e81" type="button" onClick="{{tg.c9}}">{{rt.c9}}</button>
+          <sc-if value="{{rv.c9}}" hint-placeholder-val="{{ false }}"><p class="e82"><strong>Respuesta:</strong> apoyado en su base: estable. Sobre su punta: inestable. Acostado: indiferente, porque al rodar su centro de gravedad no sube ni baja.</p></sc-if>
+        </div>
+<div class="e66"><button type="button" onClick="{{gi6}}" class="sb e24"><span class="e67">Siguiente: Palancas →</span></button></div>
+      </div>
+      <div role="tabpanel" aria-label="Palancas" style="{{pv.i6}}">
+<h3 class="e70">Palancas y máquinas simples</h3><p class="e71"><strong>Palanca:</strong> una barra rígida que gira alrededor de un punto de apoyo (fulcro). Permite equilibrar o mover una carga (resistencia, R) con una fuerza (F) más pequeña o más cómoda. Funciona gracias a la segunda condición de equilibrio.</p><div class="e83"><code class="e84">F · d(F) = R · d(R)</code></div><p class="e49">Donde d(F) es la distancia de la fuerza al apoyo y d(R), la distancia de la carga al apoyo. Cuanto más lejos del apoyo apliques la fuerza, menos fuerza necesitas. Arquímedes lo resumió así: «Dadme un punto de apoyo y moveré el mundo».</p><figure class="e61">
+          <img class="e62" src="assets/est_palancas.png" alt="Los tres géneros de palancas según la posición del apoyo, la carga y la fuerza">
+          <figcaption class="e63"><span class="e64">Los tres géneros de palancas.</span><button class="e65" type="button" onClick="{{zm.palancas}}">Ampliar <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg></button></figcaption>
+        </figure><div class="e72"><table class="t e73"><thead><tr><th class="e97" scope="col">Género</th><th class="e101" scope="col">Qué está en medio</th><th class="e102" scope="col">Ventaja</th><th class="e102" scope="col">Ejemplos</th></tr></thead><tbody><tr><th class="e76" scope="row">1.er género</th><td class="e77">El apoyo</td><td class="e77">Puede ahorrar fuerza o no, según las distancias</td><td class="e77">Balancín, tijeras, alicate</td></tr><tr><th class="e76" scope="row">2.º género</th><td class="e77">La carga</td><td class="e77">Siempre ahorra fuerza</td><td class="e77">Carretilla, cascanueces, abrebotellas</td></tr><tr><th class="e76" scope="row">3.er género</th><td class="e77">La fuerza</td><td class="e77">No ahorra fuerza, pero da rapidez y precisión</td><td class="e77">Pinzas, caña de pescar, tu antebrazo</td></tr></tbody></table></div><div class="e86">
+          <p class="e87">EJEMPLO RESUELTO</p>
+          <p class="e88">La carretilla</p>
+          <p class="e89"><strong>Situación:</strong> llevas en una carretilla una carga de 600 N situada a 0,5 m de la rueda (el apoyo). Tus manos sujetan los mangos a 1,5 m de la rueda. ¿Qué fuerza debes hacer?</p>
+          <button type="button" onClick="{{tg.e10}}" class="sb sb-l e26"><span class="e90">{{rs.e10}}</span></button>
+          <sc-if value="{{rv.e10}}" hint-placeholder-val="{{ false }}"><p class="e91"><strong>Solución:</strong> F · 1,5 = 600 · 0,5, así que F = 300 / 1,5 = 200 N. Levantas 600 N haciendo solo 200 N.</p></sc-if>
+        </div><div class="e78">
+          <p class="e79">COMPRUEBA LO QUE APRENDISTE</p>
+          <p class="e80">Tu antebrazo es una palanca: el codo es el apoyo, el bíceps tira a unos 4 cm del codo y la mano está a unos 32 cm. ¿De qué género es y por qué el bíceps hace tanta fuerza?</p>
+          <button class="e81" type="button" onClick="{{tg.c11}}">{{rt.c11}}</button>
+          <sc-if value="{{rv.c11}}" hint-placeholder-val="{{ false }}"><p class="e82"><strong>Respuesta:</strong> es de 3.er género, porque la fuerza (el bíceps) está entre el apoyo y la carga. Como el bíceps está mucho más cerca del codo que la mano, debe hacer unas 8 veces más fuerza que el peso que sostienes, pero a cambio la mano se mueve rápido y con precisión.</p></sc-if>
+        </div>
+<div class="e66"><button type="button" onClick="{{gi7}}" class="sb e24"><span class="e67">Siguiente: En tu día a día →</span></button></div>
+      </div>
+      <div role="tabpanel" aria-label="En tu día a día" style="{{pv.i7}}">
+<h3 class="e70">La estática en tu día a día</h3><div class="e103"><div class="e104"><strong class="e105">Puentes y edificios</strong><span class="e106">Los ingenieros calculan que en cada viga y columna se cumplan ΣF = 0 y Στ = 0, para que la estructura soporte su propio peso, el tráfico y el viento.</span></div><div class="e104"><strong class="e105">Grúas</strong><span class="e106">Las grúas torre llevan un contrapeso en el brazo corto: su torque compensa el de la carga que levantan en el brazo largo.</span></div><div class="e104"><strong class="e105">Tu cuerpo</strong><span class="e106">Al cargar algo pesado con una mano, inclinas el cuerpo hacia el otro lado para mantener tu centro de gravedad sobre los pies.</span></div><div class="e104"><strong class="e105">Herramientas</strong><span class="e106">Tijeras, alicates, destornilladores, llaves y abrebotellas usan palancas y torque para que hagas menos fuerza.</span></div></div><div class="e99"><p class="e87">¿SABÍAS QUE…?</p><div class="e100">Al abrir una botella con un abrebotellas usas una palanca de 2.º género: la tapa (la carga) está entre el apoyo y tu mano, por eso con un poco de fuerza vences la presión de la tapa.</div></div>
+<div class="e66"><button type="button" onClick="{{gi8}}" class="sb e24"><span class="e67">Siguiente: Repaso y glosario →</span></button></div>
+      </div>
+      <div role="tabpanel" aria-label="Repaso y glosario" style="{{pv.i8}}">
+<h3 class="e70">Ideas clave</h3><ul class="e96"><li class="e95">La estática estudia los cuerpos en equilibrio: las fuerzas y los torques se compensan.</li><li class="e95">Primera condición: ΣF = 0, el cuerpo no se traslada.</li><li class="e95">Segunda condición: Στ = 0, el cuerpo no gira. El equilibrio estático exige las dos a la vez.</li><li class="e95">El torque es τ = F · d: depende de la fuerza y del brazo de palanca.</li><li class="e95">En un balancín o una palanca: F · d(F) = R · d(R).</li><li class="e95">Un objeto no se vuelca mientras la línea de su centro de gravedad caiga dentro de su base.</li><li class="e95">El equilibrio puede ser estable, inestable o indiferente.</li></ul><h4 class="e85">Glosario</h4><div class="e72"><table class="t e73"><thead><tr><th class="e107" scope="col">Término</th><th class="e108" scope="col">Definición</th></tr></thead><tbody><tr><th class="e76" scope="row">Equilibrio</th><td class="e77">Estado de un cuerpo cuya aceleración lineal y angular es cero.</td></tr><tr><th class="e76" scope="row">Equilibrio estático</th><td class="e77">Equilibrio de un cuerpo que permanece en reposo.</td></tr><tr><th class="e76" scope="row">Torque (τ)</th><td class="e77">Capacidad de una fuerza para hacer girar un cuerpo; se mide en N·m.</td></tr><tr><th class="e76" scope="row">Brazo de palanca</th><td class="e77">Distancia perpendicular del eje a la línea de acción de la fuerza.</td></tr><tr><th class="e76" scope="row">Eje o pivote</th><td class="e77">Punto alrededor del cual gira o podría girar un cuerpo.</td></tr><tr><th class="e76" scope="row">Centro de gravedad</th><td class="e77">Punto donde se considera aplicado todo el peso de un cuerpo.</td></tr><tr><th class="e76" scope="row">Base de apoyo</th><td class="e77">Superficie sobre la que se sostiene un cuerpo.</td></tr><tr><th class="e76" scope="row">Palanca</th><td class="e77">Barra rígida que gira sobre un apoyo para equilibrar o mover una carga.</td></tr><tr><th class="e76" scope="row">Fulcro</th><td class="e77">Punto de apoyo de una palanca.</td></tr></tbody></table></div><p class="e49"><strong>Referencias:</strong> Ling, S. J., Sanny, J. y Moebs, W. (2021). <em>Física universitaria</em> (Vol. 1), cap. 12: Equilibrio estático y elasticidad. OpenStax. · PhET Interactive Simulations (s.f.). <em>Ley de equilibrio</em>. Universidad de Colorado Boulder.</p>
+<div class="e66"><button type="button" onClick="{{go3}}" class="sb e24"><span class="e67">Siguiente paso: Práctica →</span></button></div>
+      </div>
+  </section>
+  </div>
+
+  <div style="{{pv.s3}}">
+  <section aria-labelledby="h3s">
+    <p class="e47">PASO 3</p>
+    <h2 class="e48" id="h3s">Práctica o simulación</h2>
+<section class="e109" aria-labelledby="simh">
+  <div class="e110">
+    <div>
+      <span class="e111">SIMULACIÓN PhET · UNIVERSIDAD DE COLORADO</span>
+      <h3 class="e112" id="simh">Ley de equilibrio</h3>
+    </div>
+    <span class="e113">Gratis · en español · funciona en computadora y tableta</span>
+  </div>
+  <div class="e114">
+    <div class="e115">
+      <iframe src="https://phet.colorado.edu/sims/html/balancing-act/latest/balancing-act_all.html?locale=es" title="Simulación PhET: Ley de equilibrio" loading="lazy" allowfullscreen allow="fullscreen" style="display: block; width: 100%; height: 600px; min-height: 480px; border: 0; background: #FFFFFF"></iframe>
+    </div>
+    <div class="e125">
+      <p class="e126">QUÉ HACER</p>
+      <ol class="e127"><li class="e128"><span class="e129">1</span><span class="e130">Usa la simulación que está aquí mismo en la página; también puedes ampliarla con el botón de pantalla completa.</span></li><li class="e128"><span class="e129">2</span><span class="e130">En «Balancear», pon 1 ladrillo a 1 m del apoyo y busca dónde poner 2 ladrillos al otro lado para que quede horizontal.</span></li><li class="e128"><span class="e129">3</span><span class="e130">Quita los soportes, prueba otras combinaciones y anota tus resultados en la tabla.</span></li><li class="e128"><span class="e129">4</span><span class="e130">Al final, entra a «Juego» y encuentra masas desconocidas.</span></li></ol>
+      <p class="e131">¿Qué relación encuentras entre la masa y la distancia?</p>
+    </div>
+  </div>
+</section><div class="e132"><div class="e133">
+        <p class="e134">ANOTA TUS RESULTADOS</p>
+        <table class="t e73"><thead><tr><th class="e135" scope="col">Lado izquierdo</th><th class="e135" scope="col">Lado derecho</th></tr></thead>
+        <tbody><tr><th class="e136" scope="row">1 ladrillo a 1 m</th><td class="e137">2 ladrillos a ___ m</td></tr><tr><th class="e136" scope="row">2 ladrillos a 1 m</th><td class="e137">1 ladrillo a ___ m</td></tr><tr><th class="e136" scope="row">3 ladrillos a 0,5 m</th><td class="e137">1 ladrillo a ___ m</td></tr></tbody></table>
+        <p class="e138">Comprueba tus respuestas con P₁ · d₁ = P₂ · d₂.</p>
+      </div></div><section class="e139" aria-labelledby="labh">
+      <div class="e140">
+        <span class="e111">LABORATORIO INTERACTIVO · AQUÍ MISMO</span>
+      </div>
+      <h3 class="e141" id="labh">Equilibra el balancín</h3>
+      <p class="e142">Cambia las masas y sus distancias al apoyo. El balancín se inclina hacia el lado con más torque (τ = m·g·d). Tu meta: lograr que Στ = 0 para que quede en equilibrio.</p>
+      <div class="e50">
+        <div class="e143">
+          <p class="e144">MUEVE LOS CONTROLES</p>
+          <div class="e145"><label class="e146" for="e-m1"><span>Masa izquierda (m₁)</span><span class="e147">{{lab.m1T}} kg</span></label><input class="e148" id="e-m1" type="range" min="10" max="80" step="5" value="{{lab.m1}}" onChange="{{lab.s_m1}}"></div><div class="e145"><label class="e146" for="e-d1"><span>Distancia izquierda (d₁)</span><span class="e147">{{lab.d1T}} m</span></label><input class="e148" id="e-d1" type="range" min="0.5" max="2.5" step="0.25" value="{{lab.d1}}" onChange="{{lab.s_d1}}"></div><div class="e145"><label class="e146" for="e-m2"><span>Masa derecha (m₂)</span><span class="e147">{{lab.m2T}} kg</span></label><input class="e148" id="e-m2" type="range" min="10" max="80" step="5" value="{{lab.m2}}" onChange="{{lab.s_m2}}"></div><div class="e145"><label class="e146" for="e-d2"><span>Distancia derecha (d₂)</span><span class="e147">{{lab.d2T}} m</span></label><input class="e148" id="e-d2" type="range" min="0.5" max="2.5" step="0.25" value="{{lab.d2}}" onChange="{{lab.s_d2}}"></div>
+        </div>
+        <div class="e149">
+          <div class="e9"><svg class="e150" viewBox="0 0 600 270" role="img" aria-label="Balancín con dos masas que se inclina según los torques">
+            <rect x="0" y="246" width="600" height="24" fill="#0B2559"></rect>
+            <polygon points="300,196 266,246 334,246" fill="#E0A526" stroke="#0B2559" stroke-width="3" stroke-linejoin="round"></polygon>
+            <g style="{{lab.plankStyle}}">
+              <rect x="30" y="184" width="540" height="12" rx="5" fill="#8A6A12" stroke="#0B2559" stroke-width="2"></rect>
+              <line x1="50" y1="188" x2="50" y2="196" stroke="#0B2559" stroke-width="2"></line><line x1="100" y1="188" x2="100" y2="196" stroke="#0B2559" stroke-width="2"></line><line x1="150" y1="188" x2="150" y2="196" stroke="#0B2559" stroke-width="2"></line><line x1="200" y1="188" x2="200" y2="196" stroke="#0B2559" stroke-width="2"></line><line x1="250" y1="188" x2="250" y2="196" stroke="#0B2559" stroke-width="2"></line><line x1="350" y1="188" x2="350" y2="196" stroke="#0B2559" stroke-width="2"></line><line x1="400" y1="188" x2="400" y2="196" stroke="#0B2559" stroke-width="2"></line><line x1="450" y1="188" x2="450" y2="196" stroke="#0B2559" stroke-width="2"></line><line x1="500" y1="188" x2="500" y2="196" stroke="#0B2559" stroke-width="2"></line><line x1="550" y1="188" x2="550" y2="196" stroke="#0B2559" stroke-width="2"></line><text x="200" y="214" text-anchor="middle" font-size="12" fill="#0B2559" font-family="Source Sans 3, sans-serif" font-weight="700">1 m</text><text x="400" y="214" text-anchor="middle" font-size="12" fill="#0B2559" font-family="Source Sans 3, sans-serif" font-weight="700">1 m</text><text x="100" y="214" text-anchor="middle" font-size="12" fill="#0B2559" font-family="Source Sans 3, sans-serif" font-weight="700">2 m</text><text x="500" y="214" text-anchor="middle" font-size="12" fill="#0B2559" font-family="Source Sans 3, sans-serif" font-weight="700">2 m</text>
+              <rect x="{{lab.x1}}" y="{{lab.y1}}" width="{{lab.w1}}" height="{{lab.w1}}" rx="6" fill="#1E4FBF" stroke="#0B2559" stroke-width="3"></rect>
+              <rect x="{{lab.x2}}" y="{{lab.y2}}" width="{{lab.w2}}" height="{{lab.w2}}" rx="6" fill="#F0386B" stroke="#0B2559" stroke-width="3"></rect>
+            </g>
+            <circle cx="300" cy="190" r="7" fill="#FFFFFF" stroke="#0B2559" stroke-width="3"></circle>
+          </svg><span aria-hidden="true" style="{{lab.sumLblS}}">{{lab.sumLbl}}</span><span aria-hidden="true" style="{{lab.m1LblS}}">{{lab.m1Lbl}}</span><span aria-hidden="true" style="{{lab.m2LblS}}">{{lab.m2Lbl}}</span></div>
+          <div class="e151"><div class="e152"><p class="e153">TORQUE IZQUIERDO τ₁</p><p class="e154">{{lab.tq1T}} N·m</p></div><div class="e152"><p class="e153">TORQUE DERECHO τ₂</p><p class="e154">{{lab.tq2T}} N·m</p></div><div class="e152"><p class="e153">NORMAL DEL APOYO</p><p class="e154">{{lab.nT}} N</p></div></div>
+          <p class="e155" aria-live="polite">{{lab.formula}}</p>
+          <p aria-live="polite" style="{{lab.msgStyle}}">{{lab.msg}}</p>
+        </div>
+      </div>
+      <div class="e156">
+        
+        <span class="e157">Prueba estos casos:</span>
+        <button class="e158" type="button" onClick="{{lab.p1}}">Iguales</button><button class="e158" type="button" onClick="{{lab.p2}}">Adulto y niño</button><button class="e158" type="button" onClick="{{lab.p3}}">Reto: equilíbralo tú</button>
+      </div>
+    </section><h3 class="e159">Recursos del tema</h3><div class="e160"><button class="e161" type="button" onClick="{{zm.torque}}"><span class="e162">T</span><span><strong class="e163">Torque con una llave</strong><span class="e164">Ampliar</span></span></button><button class="e161" type="button" onClick="{{zm.cg}}"><span class="e162">C</span><span><strong class="e163">Centro de gravedad</strong><span class="e164">Ampliar</span></span></button><button class="e161" type="button" onClick="{{zm.tipos}}"><span class="e162">E</span><span><strong class="e163">Tipos de equilibrio</strong><span class="e164">Ampliar</span></span></button><button class="e161" type="button" onClick="{{zm.palancas}}"><span class="e162">P</span><span><strong class="e163">Los tres géneros de palancas</strong><span class="e164">Ampliar</span></span></button></div>
+  </section>
+  <div class="e66"><button type="button" onClick="{{go4}}" class="sb e24"><span class="e67">Siguiente paso: Evaluación →</span></button></div>
+  </div>
+
+  <div style="{{pv.s4}}">
+  <section class="e165" id="evaluacion" aria-labelledby="h4s">
+    <div class="e166">
+      <div><p class="e47">PASO 4</p><h2 class="e167" id="h4s">Evaluación</h2></div>
+      <span class="e168">Puntaje: {{score}} de 3</span>
+    </div>
+
+    <div class="e169">
+      <div>
+        <p class="e170">1. En un balancín, una niña de 30 kg se sienta a 2 m del apoyo. ¿A qué distancia del apoyo debe sentarse un niño de 40 kg para equilibrarlo?</p>
+        <div class="e39"><sc-for list="{{q0}}" as="op" hint-placeholder-count="4"><button type="button" onClick="{{op.pick}}" style="{{op.style}}">{{op.label}}</button></sc-for></div>
+        <sc-if value="{{f0.show}}" hint-placeholder-val="{{ false }}"><p style="{{f0.style}}">{{f0.text}}</p></sc-if>
+      </div>
+      <div>
+        <p class="e170">2. ¿Qué condiciones debe cumplir un cuerpo para estar en equilibrio estático?</p>
+        <div class="e39"><sc-for list="{{q1}}" as="op" hint-placeholder-count="4"><button type="button" onClick="{{op.pick}}" style="{{op.style}}">{{op.label}}</button></sc-for></div>
+        <sc-if value="{{f1.show}}" hint-placeholder-val="{{ false }}"><p style="{{f1.style}}">{{f1.text}}</p></sc-if>
+      </div>
+      <div>
+        <p class="e170">3. Empujas una puerta con 40 N, perpendicular a ella, a 0,8 m de las bisagras. ¿Qué torque produces?</p>
+        <div class="e39"><sc-for list="{{q2}}" as="op" hint-placeholder-count="4"><button type="button" onClick="{{op.pick}}" style="{{op.style}}">{{op.label}}</button></sc-for></div>
+        <sc-if value="{{f2.show}}" hint-placeholder-val="{{ false }}"><p style="{{f2.style}}">{{f2.text}}</p></sc-if>
+      </div>
+    </div>
+
+    <sc-if value="{{won}}" hint-placeholder-val="{{ false }}">
+      <div class="e171">
+        <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#E0A526" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"></circle><path d="M8.5 14l-1.5 8 5-3 5 3-1.5-8"></path></svg>
+        <div><strong class="e172">¡Aprobaste Estática!</strong><span class="e173">Completaste los tres temas de Mecánica Clásica.</span></div>
+      </div>
+    </sc-if>
+    <sc-if value="{{retry}}" hint-placeholder-val="{{ false }}">
+      <p class="e174">Necesitas 2 de 3 para aprobar. Repasa las ideas clave e inténtalo otra vez.</p>
+    </sc-if>
+    <div class="e175">
+      <button type="button" onClick="{{reset}}" class="sb sb-l e26"><span class="e176">Intentar de nuevo</span></button>
+    </div>
+  </section>
+  </div>
+
+  <nav class="e177" aria-label="Navegación entre temas">
+    <a href="dinamica.html" class="sb sb-l e26"><span class="e178">← Tema anterior: Dinámica</span></a>
+    <a href="index.html" class="sb e24"><span class="e179">Volver al inicio →</span></a>
+  </nav>
+</main>
+
+<footer class="e180">
+  <div class="e181">
+    <span><strong class="e182">La Brújula del Saber</strong> · Física 12° · Estática</span>
+    <span>Fuentes: Ling, Sanny y Moebs (2021), Física universitaria vol. 1, cap. 12, OpenStax · PhET Interactive Simulations · Ilustraciones: elaboración propia</span>
+  </div>
+</footer>
+
+<sc-if value="{{zoomOn}}" hint-placeholder-val="{{ false }}">
+  <div class="e183" role="dialog" aria-modal="true" aria-label="{{zoomAlt}}">
+    <img class="e184" src="{{zoomSrc}}" alt="{{zoomAlt}}">
+    <button class="e185" type="button" onClick="{{closeZoom}}">Cerrar ✕</button>
+  </div>
+</sc-if>
+
+</div>
+</template>
+<script src="js/morphdom-umd.min.js"></script>
+<script src="js/dc-lite.js"></script>
+<script src="js/estatica.js"></script>
+</body>
+</html>

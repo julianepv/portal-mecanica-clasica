@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Brújula del Saber · Física 12°</title>
+<meta name="claude:search" content="Portal educativo de Física para 12.° grado sobre mecánica clásica: cinemática, dinámica y estática. Cada tema tiene presentación con video, contenido por pestañas, laboratorio interactivo con controles deslizantes, simulación PhET y una evaluación con retroalimentación. Diseño azul marino y dorado.">
+<meta name="description" content="Portal educativo de Física 12°: Mecánica Clásica (Cinemática, Dinámica y Estática) con videos, simulaciones PhET, laboratorios interactivos y evaluaciones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;600;700&family=Source+Sans+3:wght@400;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF8F3}
+*{box-sizing:border-box}
+a{color:#1E4FBF}a:hover{color:#0B2559}
+h1,h2,h3{font-family:'Josefin Sans',sans-serif;font-weight:700;margin:0}
+@keyframes sbspin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.sb{position:relative;isolation:isolate;display:inline-flex;padding:1px;border-radius:12px;overflow:hidden;border:0;cursor:pointer;text-decoration:none;box-shadow:0 0 16px rgba(224,165,38,0.35);transition:transform .15s}
+.sb::before{content:"";position:absolute;z-index:0;left:50%;top:50%;width:260%;aspect-ratio:1;transform:translate(-50%,-50%);background:conic-gradient(from 0deg,transparent 0 70%,rgba(224,165,38,0.15) 70%,#E0A526 96%,#FFFFFF 100%);animation:sbspin 4s linear infinite}
+.sb-l{box-shadow:0 0 14px rgba(11,37,89,0.14)}
+.sb-l::before{background:conic-gradient(from 0deg,transparent 0 70%,rgba(11,37,89,0.1) 70%,#1E4FBF 94%,#E0A526 100%)}
+.sb:hover::before{animation-duration:1.4s}
+.sb:active{transform:scale(0.97)}
+.sb>span{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:11px}
+@media (prefers-reduced-motion:reduce){.sb::before{animation:none}}
+</style>
+<style>img,video,iframe{max-width:100%}@media (max-width:700px){[role=tablist]{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}[role=tablist] button{flex:none}}</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div style="font-family: 'Source Sans 3', system-ui, sans-serif; color: #0B2559; font-size: 17px; line-height: 1.55; background: #FAF8F3">
+
+<section style="position: relative; overflow: hidden; background: #FFFFFF; border-bottom: 1px solid #E6E0D2">
+  <svg width="450" height="370" viewBox="0 0 560 460" aria-hidden="true" style="position: absolute; left: 0; top: 0; z-index: 0"><circle cx="150" cy="100" r="310" fill="#E0A526"></circle><path d="M78 70 H252 M86 70 L64 214 M244 70 L266 214" fill="none" stroke="#0B2559" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><rect x="44" y="214" width="244" height="16" rx="4" fill="#FFFFFF" stroke="#0B2559" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></rect><path d="M104 70 L74 152 M130 70 V160 M156 70 V160 M182 70 V160 M208 70 V160" fill="none" stroke="#0B2559" stroke-width="2"></path><circle cx="70" cy="163" r="12" fill="#1E4FBF" stroke="#0B2559" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></circle><circle cx="130" cy="172" r="12" fill="#FFFFFF" stroke="#0B2559" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></circle><circle cx="156" cy="172" r="12" fill="#FFFFFF" stroke="#0B2559" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></circle><circle cx="182" cy="172" r="12" fill="#FFFFFF" stroke="#0B2559" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></circle><circle cx="208" cy="172" r="12" fill="#FFFFFF" stroke="#0B2559" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></circle><path d="M52 128 Q 58 104 76 92" fill="none" stroke="#0B2559" stroke-width="2" stroke-dasharray="3 6"></path><ellipse cx="380" cy="100" rx="76" ry="26" transform="rotate(-18 380 100)" fill="none" stroke="#0B2559" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></ellipse><circle cx="380" cy="100" r="24" fill="#1E4FBF" stroke="#0B2559" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></circle><circle cx="446" cy="76" r="8" fill="#FFFFFF" stroke="#0B2559" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></circle><path d="M40 372 L310 372 L310 270 Z" fill="#FFFFFF" stroke="#0B2559" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><rect x="186" y="284" width="46" height="34" rx="3" transform="rotate(-20.7 209 318)" fill="#1E4FBF" stroke="#0B2559" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></rect><path d="M290 372 A 22 22 0 0 0 288 360" fill="none" stroke="#0B2559" stroke-width="2"></path><path d="M330 208 Q330 220 342 220 Q330 220 330 232 Q330 220 318 220 Q330 220 330 208 Z" fill="#1E4FBF"></path><path d="M30 271 Q30 280 39 280 Q30 280 30 289 Q30 280 21 280 Q30 280 30 271 Z" fill="#FFFFFF"></path><path d="M470 180 Q470 190 480 190 Q470 190 470 200 Q470 190 460 190 Q470 190 470 180 Z" fill="#0B2559"></path><path d="M290 22 Q290 30 298 30 Q290 30 290 38 Q290 30 282 30 Q290 30 290 22 Z" fill="#FFFFFF"></path><text x="400" y="250" fill="#0B2559" font-family="Source Sans 3, sans-serif" font-size="24" font-weight="700">÷</text><text x="24" y="40" fill="#0B2559" font-family="Source Sans 3, sans-serif" font-size="24" font-weight="700">×</text><text x="440" y="330" fill="#0B2559" font-family="Source Sans 3, sans-serif" font-size="22" font-weight="700">Δ</text><text x="350" y="300" fill="#0B2559" font-family="Source Sans 3, sans-serif" font-size="22" font-weight="700">√</text></svg>
+  <header style="position: relative; z-index: 6; margin: 0; padding: 16px max(24px, calc((100% - 1112px) / 2)) 16px 480px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+    <a href="index.html" style="display: flex; align-items: center; gap: 10px; color: #0B2559; text-decoration: none; min-height: 44px">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0B2559" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="#E0A526"></path></svg>
+      <span style="font-family: 'Josefin Sans', sans-serif; font-weight: 700; font-size: 17px; line-height: 1.05; letter-spacing: 0.06em; text-transform: uppercase">La Brújula<br>del Saber</span>
+    </a>
+    <nav aria-label="Principal" style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap">
+      <a href="index.html" aria-current="page" style="display: flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: #E0A526; color: #0B2559; font-family: 'Josefin Sans', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none">Inicio</a>
+      <div style="position: relative">
+        <button type="button" onClick="{{toggleMenu}}" aria-expanded="{{menuOpen}}" style="display: flex; align-items: center; gap: 6px; min-height: 44px; border: 0; padding: 0 8px; border-radius: 999px; background: transparent; color: #0B2559; font-family: 'Josefin Sans', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer">Aprende
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+        </button>
+        <sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+          <div style="position: absolute; top: 50px; left: -12px; min-width: 200px; padding: 6px; background: #FFFFFF; border-radius: 8px; border-top: 3px solid #E0A526; box-shadow: 0 12px 28px rgba(11,37,89,0.18); display: flex; flex-direction: column">
+            <a href="cinematica.html" style="padding: 10px 12px; border-radius: 6px; color: #0B2559; text-decoration: none; font-weight: 700; font-size: 16px">Cinemática</a>
+            <a href="dinamica.html" style="padding: 10px 12px; border-radius: 6px; color: #0B2559; text-decoration: none; font-weight: 600; font-size: 16px">Dinámica</a>
+            <a href="estatica.html" style="padding: 10px 12px; border-radius: 6px; color: #0B2559; text-decoration: none; font-weight: 600; font-size: 16px">Estática</a>
+          </div>
+        </sc-if>
+      </div>
+      <a href="cinematica.html#evaluacion" style="display: flex; align-items: center; min-height: 44px; padding: 0 8px; color: #0B2559; font-family: 'Josefin Sans', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none">Actividad</a>
+    </nav>
+  </header>
+  <div style="position: relative; z-index: 1; max-width: 1160px; margin: 0 auto; padding: 0 24px; display: flex; align-items: flex-end; gap: 32px; flex-wrap: wrap">
+    <div style="flex: 1 1 480px; min-width: 0; padding: 262px 0 48px">
+      <h1 style="margin: 0 0 16px; font-family: 'Josefin Sans', sans-serif; font-size: 64px; line-height: 1; letter-spacing: 0.01em; text-transform: uppercase; color: #0B2559"><span style="font-weight: 700">Mecánica</span> <span style="font-weight: 300">Clásica</span></h1>
+      <p style="margin: 0 0 26px; max-width: 470px; color: #1F2E4D; font-size: 20px">Descubre cómo y por qué se mueven las cosas, desde el balón que pateas hasta el bus que frena. Tres temas con retos y simulaciones.</p>
+      <div style="display: flex; gap: 14px; flex-wrap: wrap; align-items: center">
+        <a href="cinematica.html" class="sb" style="background: #2C4682"><span style="min-height: 52px; padding: 0 32px; background: #0B2559; color: #E0A526; font-family: 'Josefin Sans', sans-serif; font-size: 19px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase">Comenzar</span></a>
+        <a href="#temas" class="sb sb-l" style="background: #CFC7B4"><span style="min-height: 52px; padding: 0 28px; background: #FFFFFF; color: #0B2559; font-family: 'Josefin Sans', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase">Ver los temas</span></a>
+      </div>
+      <p style="margin: 32px 0 0; font-family: 'Josefin Sans', sans-serif; font-size: 18px; font-weight: 600; letter-spacing: 0.16em; color: #0B2559">FÍSICA · 12° GRADO · EDUCACIÓN MEDIA</p>
+    </div>
+    <div style="flex: 1 1 460px; min-width: 0; position: relative; align-self: stretch; display: flex; align-items: flex-end; margin-top: 12px">
+      <div data-picture-slot style="width: 100%; height: 500px; border-radius: 58% 42% 0 0 / 46% 34% 0 0; background: #EEF1F8; display: flex; align-items: center; justify-content: center; color: #1E4FBF; font-size: 17px; font-weight: 700">Tu imagen aquí</div>
+      <svg width="150" height="110" viewBox="0 0 150 110" aria-hidden="true" style="position: absolute; left: -46px; top: 120px"><path d="M30 80 L44 70 L52 86 L62 62 L72 80 L82 56 L92 72 L104 44" fill="none" stroke="#0B2559" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="26" cy="84" r="16" fill="#E0A526" stroke="#0B2559" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></circle><circle cx="114" cy="34" r="18" fill="#1E4FBF" stroke="#0B2559" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></circle></svg><svg width="220" height="90" viewBox="0 0 220 90" aria-hidden="true" style="position: absolute; left: -60px; bottom: 40px"><path d="M10 45 C 40 0, 70 0, 100 45 S 160 90, 190 45" fill="none" stroke="#0B2559" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 45 C 40 90, 70 90, 100 45 S 160 0, 190 45" fill="none" stroke="#E0A526" stroke-width="3" stroke-linecap="round"></path><circle cx="55" cy="45" r="5" fill="#1E4FBF"></circle><circle cx="145" cy="45" r="5" fill="#1E4FBF"></circle></svg><svg width="60" height="60" viewBox="0 0 60 60" aria-hidden="true" style="position: absolute; left: 10px; top: 40px"><path d="M30 16 Q30 30 44 30 Q30 30 30 44 Q30 30 16 30 Q30 30 30 16 Z" fill="#E0A526"></path></svg><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" style="position: absolute; right: 30px; bottom: 120px"><path d="M20 10 Q20 20 30 20 Q20 20 20 30 Q20 20 10 20 Q20 20 20 10 Z" fill="#FFFFFF"></path></svg><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" style="position: absolute; left: 40px; top: 240px"><path d="M20 10 Q20 20 30 20 Q20 20 20 30 Q20 20 10 20 Q20 20 20 10 Z" fill="#1E4FBF"></path></svg>
+    </div>
+  </div>
+</section>
+
+<main style="max-width: 1160px; margin: 0 auto; padding: 0 24px">
+
+  <section aria-label="Sobre el módulo" id="presentacion" style="position: relative; overflow: hidden; margin-top: 40px; padding: 32px 36px 120px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 10px 30px rgba(11,37,89,0.08)">
+    <div role="tablist" aria-label="Secciones de la portada" style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 40px">
+        <button type="button" role="tab" aria-selected="{{onPres}}" onClick="{{goPres}}" style="{{stPres}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{icPres}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path></svg>Presentación</button>
+        <button type="button" role="tab" aria-selected="{{onPor}}" onClick="{{goPor}}" style="{{stPor}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{icPor}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9a3 3 0 1 1 4.5 2.6c-.9.5-1.5 1.3-1.5 2.4v.5"></path><circle cx="12" cy="19" r="0.6" fill="currentColor"></circle></svg>¿Por qué estos temas?</button>
+        <button type="button" role="tab" aria-selected="{{onObj}}" onClick="{{goObj}}" style="{{stObj}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{icObj}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="13" r="8"></circle><circle cx="11" cy="13" r="4"></circle><path d="M11 13l8-8M16 4h4v4"></path></svg>Objetivos</button>
+        <button type="button" role="tab" aria-selected="{{onAcc}}" onClick="{{goAcc}}" style="{{stAcc}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{icAcc}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg>Acceso y seguridad</button>
+    </div>
+
+    <sc-if value="{{onPres}}" hint-placeholder-val="{{ true }}">
+      <div role="tabpanel" style="display: flex; gap: 32px; flex-wrap: wrap; align-items: flex-start">
+        <div style="flex: 3 1 460px; min-width: 0">
+          <p style="margin: 0 0 6px; font-size: 15px; font-weight: 700; letter-spacing: 0.1em; color: #8A6A12">PRESENTACIÓN</p>
+          <h3 style="font-size: 28px; margin-bottom: 10px">Aprende Física viéndola en acción</h3>
+          <p style="margin: 0; color: #1F2E4D; font-size: 19px">Este portal es tu guía para aprender Mecánica Clásica, la parte de la Física que explica cómo y por qué se mueven las cosas. Aquí no vas a memorizar fórmulas sin sentido: vas a ver presentaciones cortas, mover simulaciones, resolver retos y saber al instante si lo hiciste bien.</p>
+        </div>
+        <div style="flex: 2 1 320px; min-width: 0; padding: 18px; border-radius: 14px; background: #EEF1F8; border: 2px solid #0B2559">
+          <p style="margin: 0 0 12px; font-size: 18px; font-weight: 700">En cada tema vas a:</p>
+          <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
+            <li style="display: flex; gap: 12px; align-items: flex-start"><span style="flex: none; display: flex; width: 34px; height: 34px; align-items: center; justify-content: center; border-radius: 50%; background: #0B2559; color: #E0A526; font-weight: 700">1</span><span style="font-size: 17px"><strong>Mirar</strong> la presentación.</span></li>
+            <li style="display: flex; gap: 12px; align-items: flex-start"><span style="flex: none; display: flex; width: 34px; height: 34px; align-items: center; justify-content: center; border-radius: 50%; background: #0B2559; color: #E0A526; font-weight: 700">2</span><span style="font-size: 17px"><strong>Explorar</strong> las ideas clave.</span></li>
+            <li style="display: flex; gap: 12px; align-items: flex-start"><span style="flex: none; display: flex; width: 34px; height: 34px; align-items: center; justify-content: center; border-radius: 50%; background: #0B2559; color: #E0A526; font-weight: 700">3</span><span style="font-size: 17px"><strong>Practicar</strong> con una simulación.</span></li>
+            <li style="display: flex; gap: 12px; align-items: flex-start"><span style="flex: none; display: flex; width: 34px; height: 34px; align-items: center; justify-content: center; border-radius: 50%; background: #0B2559; color: #E0A526; font-weight: 700">4</span><span style="font-size: 17px"><strong>Demostrar</strong> lo que sabes en la evaluación.</span></li>
+          </ol>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{onPor}}" hint-placeholder-val="{{ false }}">
+      <div role="tabpanel">
+        <p style="margin: 0 0 6px; font-size: 15px; font-weight: 700; letter-spacing: 0.1em; color: #8A6A12">¿POR QUÉ ESTOS TEMAS?</p>
+        <h3 style="font-size: 28px; margin-bottom: 8px">Porque la Física está en todo lo que se mueve</h3>
+        <p style="margin: 0 0 18px; color: #1F2E4D; font-size: 18px">Cada vez que pateas un balón, frenas en bicicleta o subes a un ascensor, estás usando Mecánica Clásica sin darte cuenta. Es la base de toda la Física: si la entiendes bien, lo que viene después se vuelve mucho más fácil.</p>
+        <div style="display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 18px">
+            <div style="flex: 1 1 260px; min-width: 0; padding: 16px 18px; border-radius: 14px; background: #FFFFFF; border: 2px solid #0B2559">
+              <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px"><span style="flex: none; display: flex; width: 32px; height: 32px; align-items: center; justify-content: center; border-radius: 50%; background: #E0A526; color: #0B2559; font-weight: 700; font-size: 16px">1</span><h4 style="margin: 0; font-size: 19px; font-weight: 700">Lo vas a ver, no solo a leer</h4></div>
+              <p style="margin: 0; color: #1F2E4D; font-size: 17px">Las fórmulas cobran sentido cuando ves el movimiento. En las simulaciones cambias los valores y ves qué pasa en ese mismo momento.</p>
+            </div>
+            <div style="flex: 1 1 260px; min-width: 0; padding: 16px 18px; border-radius: 14px; background: #FFFFFF; border: 2px solid #0B2559">
+              <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px"><span style="flex: none; display: flex; width: 32px; height: 32px; align-items: center; justify-content: center; border-radius: 50%; background: #E0A526; color: #0B2559; font-weight: 700; font-size: 16px">2</span><h4 style="margin: 0; font-size: 19px; font-weight: 700">Lo usas todos los días</h4></div>
+              <p style="margin: 0; color: #1F2E4D; font-size: 17px">¿Por qué te vas hacia adelante cuando el bus frena? ¿Por qué un puente no se cae? Estos tres temas tienen la respuesta.</p>
+            </div>
+            <div style="flex: 1 1 260px; min-width: 0; padding: 16px 18px; border-radius: 14px; background: #FFFFFF; border: 2px solid #0B2559">
+              <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px"><span style="flex: none; display: flex; width: 32px; height: 32px; align-items: center; justify-content: center; border-radius: 50%; background: #E0A526; color: #0B2559; font-weight: 700; font-size: 16px">3</span><h4 style="margin: 0; font-size: 19px; font-weight: 700">Te prepara para lo que viene</h4></div>
+              <p style="margin: 0; color: #1F2E4D; font-size: 17px">Si piensas estudiar ingeniería, medicina, arquitectura o cualquier carrera de ciencias, estos temas te van a aparecer en la universidad y en las pruebas de admisión.</p>
+            </div>
+        </div>
+        <p style="margin: 0 0 10px; font-size: 18px; font-weight: 700">Los temas van en orden, como subir una escalera:</p>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap">
+          <div style="flex: 1 1 200px; min-width: 0; padding: 12px 16px; border-radius: 14px; background: #0B2559; color: #FFFFFF"><strong style="display: block; font-family: 'Josefin Sans', sans-serif; font-size: 19px; letter-spacing: 0.06em; text-transform: uppercase; color: #E0A526">Cinemática</strong><span style="font-size: 17px">¿Cómo se mueve? Posición, velocidad y aceleración.</span></div>
+          <span aria-hidden="true" style="flex: none; align-self: center; color: #0B2559; font-size: 26px; font-weight: 700">→</span>
+          <div style="flex: 1 1 200px; min-width: 0; padding: 12px 16px; border-radius: 14px; background: #0B2559; color: #FFFFFF"><strong style="display: block; font-family: 'Josefin Sans', sans-serif; font-size: 19px; letter-spacing: 0.06em; text-transform: uppercase; color: #E0A526">Dinámica</strong><span style="font-size: 17px">¿Por qué se mueve? Las fuerzas y las leyes de Newton.</span></div>
+          <span aria-hidden="true" style="flex: none; align-self: center; color: #0B2559; font-size: 26px; font-weight: 700">→</span>
+          <div style="flex: 1 1 200px; min-width: 0; padding: 12px 16px; border-radius: 14px; background: #0B2559; color: #FFFFFF"><strong style="display: block; font-family: 'Josefin Sans', sans-serif; font-size: 19px; letter-spacing: 0.06em; text-transform: uppercase; color: #E0A526">Estática</strong><span style="font-size: 17px">¿Por qué no se mueve? Fuerzas que se equilibran.</span></div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{onObj}}" hint-placeholder-val="{{ false }}">
+      <div role="tabpanel" style="display: flex; gap: 48px; flex-wrap: wrap">
+        <div style="flex: 1 1 320px; min-width: 0; position: relative; display: flex; flex-direction: column">
+          <span aria-hidden="true" style="display: block; width: 80px; height: 7px; margin-bottom: 18px; border-radius: 4px; background: #E0A526"></span>
+          <h3 style="margin: 0 0 14px; font-family: 'Source Sans 3', sans-serif; font-size: 64px; font-weight: 800; line-height: 1; letter-spacing: -0.01em; color: #0B2559">Objetivos</h3>
+          <p style="margin: 0 0 24px; font-size: 21px; line-height: 1.5; color: #1F2E4D">Estas son las metas del módulo: lo que vas a saber hacer cuando termines los tres temas.</p>
+          <div style="position: relative; margin-top: auto; padding-top: 28px">
+            <div data-picture-slot style="width: 100%; height: 340px; border-radius: 58% 42% 46% 54% / 48% 44% 56% 52%; background: #EEF2FA; display: flex; align-items: center; justify-content: center; color: #1E4FBF; font-size: 17px; font-weight: 700">Tu imagen aquí</div>
+            <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" style="position: absolute; left: 4px; top: 18px"><path d="M16 2 Q16 16 30 16 Q16 16 16 30 Q16 16 2 16 Q16 16 16 2 Z" fill="#E0A526"></path></svg>
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; right: 10px; top: 70px"><path d="M12 2 Q12 12 22 12 Q12 12 12 22 Q12 12 2 12 Q12 12 12 2 Z" fill="#1E4FBF"></path></svg>
+            <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" style="position: absolute; right: 40px; bottom: 10px"><path d="M14 2 Q14 14 26 14 Q14 14 14 26 Q14 14 2 14 Q14 14 14 2 Z" fill="#E0A526"></path></svg>
+          </div>
+        </div>
+        <div style="flex: 2 1 560px; min-width: 0; position: relative; z-index: 1">
+          <div style="display: flex; align-items: center; gap: 26px; padding: 26px 30px; margin-bottom: 38px; border-radius: 20px; background: #EEF2FA; box-shadow: 0 6px 18px rgba(11,37,89,0.06)">
+            <span style="flex: none; display: flex; width: 116px; height: 116px; align-items: center; justify-content: center; border-radius: 50%; background: #D8E3F7">
+              <svg width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#0B2559" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"></path></svg>
+            </span>
+            <span aria-hidden="true" style="flex: none; align-self: stretch; width: 2px; background: #0B2559; opacity: 0.6"></span>
+            <div style="min-width: 0">
+              <h4 style="margin: 0 0 6px; font-size: 26px; font-weight: 700; color: #0B2559">Objetivo general</h4>
+              <p style="margin: 0; font-size: 20px; line-height: 1.5; color: #1F2E4D">Al terminar, podrás explicar con tus propias palabras cómo y por qué se mueven los cuerpos, y resolver problemas de la vida diaria usando la Mecánica Clásica.</p>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 18px; margin-bottom: 22px">
+            <span aria-hidden="true" style="flex: none; width: 72px; height: 7px; border-radius: 4px; background: #E0A526"></span>
+            <h4 style="margin: 0; font-size: 34px; font-weight: 800; color: #0B2559">Objetivos específicos</h4>
+          </div>
+          <ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+            <li style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 26px 20px 28px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E3E9F4; box-shadow: 0 8px 24px rgba(11,37,89,0.08); text-align: center"><svg width="80" height="80" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="46" r="26" fill="#FFFFFF" stroke="#0B2559" stroke-width="5"></circle><rect x="34" y="10" width="12" height="8" rx="2" fill="#E0A526" stroke="#0B2559" stroke-width="3"></rect><path d="M40 18 V20 M60 26 l4 -4" stroke="#0B2559" stroke-width="4" stroke-linecap="round"></path><path d="M40 46 V32 M40 46 L50 52" stroke="#0B2559" stroke-width="4" stroke-linecap="round"></path><circle cx="40" cy="46" r="4" fill="#E0A526"></circle></svg><span style="font-size: 26px; font-weight: 700; color: #0B2559">Cinemática</span><span aria-hidden="true" style="width: 48px; height: 4px; border-radius: 2px; background: #E0A526"></span><span style="font-size: 18px; line-height: 1.5; color: #1F2E4D">Describir cómo se mueve algo y calcular su velocidad y su aceleración.</span></li>
+            <li style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 26px 20px 28px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E3E9F4; box-shadow: 0 8px 24px rgba(11,37,89,0.08); text-align: center"><svg width="80" height="80" viewBox="0 0 80 80" aria-hidden="true"><path d="M8 12 H72 M12 12 V20 M68 12 V20" stroke="#0B2559" stroke-width="5" stroke-linecap="round"></path><path d="M20 12 V52 M32 12 V52 M44 12 V52 M56 12 V52 M64 12 L72 50" stroke="#0B2559" stroke-width="2"></path><circle cx="20" cy="58" r="7" fill="#0B2559"></circle><circle cx="32" cy="58" r="7" fill="#0B2559"></circle><circle cx="44" cy="58" r="7" fill="#0B2559"></circle><circle cx="56" cy="58" r="7" fill="#0B2559"></circle><circle cx="73" cy="56" r="7" fill="#E0A526" stroke="#0B2559" stroke-width="2"></circle></svg><span style="font-size: 26px; font-weight: 700; color: #0B2559">Dinámica</span><span aria-hidden="true" style="width: 48px; height: 4px; border-radius: 2px; background: #E0A526"></span><span style="font-size: 18px; line-height: 1.5; color: #1F2E4D">Usar las leyes de Newton para explicar qué fuerzas hacen que algo se mueva.</span></li>
+            <li style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 26px 20px 28px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E3E9F4; box-shadow: 0 8px 24px rgba(11,37,89,0.08); text-align: center"><svg width="80" height="80" viewBox="0 0 80 80" aria-hidden="true"><path d="M40 14 V66 M28 70 H52" stroke="#0B2559" stroke-width="5" stroke-linecap="round"></path><path d="M10 22 H70" stroke="#0B2559" stroke-width="4" stroke-linecap="round"></path><circle cx="40" cy="14" r="5" fill="#E0A526" stroke="#0B2559" stroke-width="2.5"></circle><path d="M14 22 L6 42 M14 22 L22 42 M66 22 L58 42 M66 22 L74 42" stroke="#0B2559" stroke-width="2"></path><path d="M2 42 H26 Q14 56 2 42 Z M54 42 H78 Q66 56 54 42 Z" fill="#E0A526" stroke="#0B2559" stroke-width="2.5"></path></svg><span style="font-size: 26px; font-weight: 700; color: #0B2559">Estática</span><span aria-hidden="true" style="width: 48px; height: 4px; border-radius: 2px; background: #E0A526"></span><span style="font-size: 18px; line-height: 1.5; color: #1F2E4D">Reconocer cuándo algo está en equilibrio y resolver problemas sencillos.</span></li>
+          </ul>
+        </div>
+      </div>
+    </sc-if>
+    <sc-if value="{{onAcc}}" hint-placeholder-val="{{ false }}">
+      <div role="tabpanel">
+        <div style="display: flex; gap: 20px; flex-wrap: wrap">
+      <div style="flex: 3 1 560px; min-width: 0; padding: 22px; background: #EEF1F8; border: 2px solid #0B2559; border-radius: 14px">
+        <h3 style="font-size: 28px; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em">Acceso <span style="font-weight: 300">al portal</span></h3>
+        <p style="margin: 0 0 18px; color: #1F2E4D; font-size: 17px">Así llega el portal hasta tu celular o tu computadora.</p>
+        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 6px">
+          <div style="flex: 1; text-align: center"><span style="display: inline-flex; width: 60px; height: 60px; align-items: center; justify-content: center; border-radius: 50%; background: #0B2559; color: #E0A526"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"></path></svg></span><strong style="display: block; margin-top: 6px; font-size: 17px">Usuario</strong><span style="color: #1F2E4D; font-size: 15px">Tú o la docente</span></div>
+          <span style="flex: none; margin-top: 18px; color: #E0A526; font-size: 24px; font-weight: 700" aria-hidden="true">→</span>
+          <div style="flex: 1; text-align: center"><span style="display: inline-flex; width: 60px; height: 60px; align-items: center; justify-content: center; border-radius: 50%; background: #0B2559; color: #E0A526"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="14" height="10" rx="1.5"></rect><path d="M1 17h16"></path><rect x="17" y="8" width="6" height="12" rx="1.5"></rect></svg></span><strong style="display: block; margin-top: 6px; font-size: 17px">Dispositivo</strong><span style="color: #1F2E4D; font-size: 15px">Celular o computadora</span></div>
+          <span style="flex: none; margin-top: 18px; color: #E0A526; font-size: 24px; font-weight: 700" aria-hidden="true">→</span>
+          <div style="flex: 1; text-align: center"><span style="display: inline-flex; width: 60px; height: 60px; align-items: center; justify-content: center; border-radius: 50%; background: #0B2559; color: #E0A526"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"></path><circle cx="12" cy="19.5" r="1"></circle></svg></span><strong style="display: block; margin-top: 6px; font-size: 17px">Red</strong><span style="color: #1F2E4D; font-size: 15px">Wi‑Fi o datos</span></div>
+          <span style="flex: none; margin-top: 18px; color: #E0A526; font-size: 24px; font-weight: 700" aria-hidden="true">→</span>
+          <div style="flex: 1; text-align: center"><span style="display: inline-flex; width: 60px; height: 60px; align-items: center; justify-content: center; border-radius: 50%; background: #E0A526; color: #0B2559"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M15 9l-2 5-5 2 2-5z"></path></svg></span><strong style="display: block; margin-top: 6px; font-size: 17px">Recurso</strong><span style="color: #1F2E4D; font-size: 15px">Este portal</span></div>
+        </div>
+      </div>
+      <div style="flex: 2 1 360px; min-width: 0; padding: 24px; background: #0B2559; color: #FFFFFF; border: 2px solid #0B2559; border-radius: 16px">
+        <h3 style="font-size: 26px; margin-bottom: 10px; color: #FFFFFF; text-transform: uppercase; letter-spacing: 0.04em">Seguridad <span style="font-weight: 300">y accesibilidad</span></h3>
+        <ul style="margin: 0; padding-left: 20px; color: #FFFFFF; font-size: 17px; display: flex; flex-direction: column; gap: 6px">
+          <li>No te pedimos datos personales; basta tu nombre.</li>
+          <li>Recursos propios o con licencia libre, con su crédito.</li>
+          <li>Conexión segura (https) y enlaces revisados.</li>
+          <li>Letra grande, buen contraste y videos con subtítulos.</li>
+        </ul>
+      </div>
+    </div>
+      </div>
+    </sc-if>
+    <svg aria-hidden="true" viewBox="0 0 1200 90" style="position: absolute; left: 0; bottom: -2px; width: 100%; height: auto; display: block">
+      <path d="M0 40 C 300 10, 700 80, 1200 22 L1200 90 L0 90 Z" fill="#E0A526"></path>
+      <path d="M0 54 C 320 24, 720 92, 1200 36 L1200 90 L0 90 Z" fill="#0B2559"></path>
+    </svg>
+  </section>
+
+  <section id="temas" aria-labelledby="t" style="padding-top: 48px">
+    <div style="display: flex; align-items: end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px">
+      <h2 id="t" style="font-size: 36px; text-transform: uppercase; letter-spacing: 0.04em">Los <span style="font-weight: 300">temas</span></h2>
+      <p style="margin: 0; color: #1F2E4D; font-size: 18px">Pasa el mouse sobre un tema para abrirlo y haz clic para entrar.</p>
+    </div>
+    <div style="display: flex; gap: 10px; height: 460px">
+      <a href="cinematica.html" onMouseEnter="{{p0.act}}" onFocus="{{p0.act}}" style="flex: {{p0.grow}} 1 0%; min-width: 0; position: relative; display: block; height: 460px; border-radius: 16px; overflow: hidden; border: 2px solid #0B2559; background: #0B2559; color: #FFFFFF; text-decoration: none; transition: flex-grow 0.6s cubic-bezier(0.22, 1, 0.36, 1)">
+        <div style="position: absolute; inset: 0; filter: {{p0.filter}}; transform: scale({{p0.scale}}); transition: filter 0.6s, transform 0.6s">
+          <img src="assets/cin_encabezado.png" alt="Trayectoria parabólica con vectores de velocidad" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 55% center">
+        </div>
+        <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,37,89,0) 30%, rgba(11,37,89,0.9) 100%); pointer-events: none"></div>
+        <sc-if value="{{p0.closed}}" hint-placeholder-val="{{ false }}">
+          <div style="position: absolute; left: 0; right: 0; bottom: 24px; display: flex; flex-direction: column; align-items: center; gap: 12px">
+            <span style="writing-mode: vertical-rl; transform: rotate(180deg); font-family: 'Josefin Sans', sans-serif; font-size: 26px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase">Cinemática</span>
+            <span style="display: flex; width: 38px; height: 38px; align-items: center; justify-content: center; border-radius: 50%; background: #E0A526; color: #0B2559; font-weight: 700; font-size: 18px">1</span>
+          </div>
+        </sc-if>
+        <sc-if value="{{p0.open}}" hint-placeholder-val="{{ true }}">
+          <div style="position: absolute; left: 28px; right: 28px; bottom: 28px">
+            <span style="font-size: 15px; font-weight: 700; letter-spacing: 0.12em; color: #E0A526">TEMA 1 DE 3</span>
+            <h3 style="margin: 4px 0 8px; font-size: 44px; line-height: 1; color: #FFFFFF; text-transform: uppercase; letter-spacing: 0.03em">Cinemática</h3>
+            <p style="margin: 0 0 16px; max-width: 460px; color: #FFFFFF; font-size: 18px">¿Qué tan rápido vas y cuánto tardas en llegar? Aprende a describir cualquier movimiento.</p>
+            <span class="sb" style="background: #C9A04A"><span style="min-height: 48px; padding: 0 22px; background: #E0A526; color: #0B2559; font-family: 'Josefin Sans', sans-serif; font-size: 16px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase">Entrar al tema →</span></span>
+          </div>
+        </sc-if>
+      </a>
+      <a href="dinamica.html" onMouseEnter="{{p1.act}}" onFocus="{{p1.act}}" style="flex: {{p1.grow}} 1 0%; min-width: 0; position: relative; display: block; height: 460px; border-radius: 16px; overflow: hidden; border: 2px solid #0B2559; background: #0B2559; color: #FFFFFF; text-decoration: none; transition: flex-grow 0.6s cubic-bezier(0.22, 1, 0.36, 1)">
+        <div style="position: absolute; inset: 0; filter: {{p1.filter}}; transform: scale({{p1.scale}}); transition: filter 0.6s, transform 0.6s">
+          <img src="assets/din_encabezado.png" alt="Bloque sobre un plano inclinado con sus fuerzas" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% center">
+        </div>
+        <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,37,89,0) 30%, rgba(11,37,89,0.9) 100%); pointer-events: none"></div>
+        <sc-if value="{{p1.closed}}" hint-placeholder-val="{{ true }}">
+          <div style="position: absolute; left: 0; right: 0; bottom: 24px; display: flex; flex-direction: column; align-items: center; gap: 12px">
+            <span style="writing-mode: vertical-rl; transform: rotate(180deg); font-family: 'Josefin Sans', sans-serif; font-size: 26px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase">Dinámica</span>
+            <span style="display: flex; width: 38px; height: 38px; align-items: center; justify-content: center; border-radius: 50%; background: #E0A526; color: #0B2559; font-weight: 700; font-size: 18px">2</span>
+          </div>
+        </sc-if>
+        <sc-if value="{{p1.open}}" hint-placeholder-val="{{ false }}">
+          <div style="position: absolute; left: 28px; right: 28px; bottom: 28px">
+            <span style="font-size: 15px; font-weight: 700; letter-spacing: 0.12em; color: #E0A526">TEMA 2 DE 3</span>
+            <h3 style="margin: 4px 0 8px; font-size: 44px; line-height: 1; color: #FFFFFF; text-transform: uppercase; letter-spacing: 0.03em">Dinámica</h3>
+            <p style="margin: 0 0 16px; max-width: 460px; color: #FFFFFF; font-size: 18px">Descubre qué fuerzas ponen las cosas en movimiento y por qué a veces cuesta tanto empujarlas.</p>
+            <span class="sb" style="background: #C9A04A"><span style="min-height: 48px; padding: 0 22px; background: #E0A526; color: #0B2559; font-family: 'Josefin Sans', sans-serif; font-size: 16px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase">Entrar al tema →</span></span>
+          </div>
+        </sc-if>
+      </a>
+      <a href="estatica.html" onMouseEnter="{{p2.act}}" onFocus="{{p2.act}}" style="flex: {{p2.grow}} 1 0%; min-width: 0; position: relative; display: block; height: 460px; border-radius: 16px; overflow: hidden; border: 2px solid #0B2559; background: #0B2559; color: #FFFFFF; text-decoration: none; transition: flex-grow 0.6s cubic-bezier(0.22, 1, 0.36, 1)">
+        <div style="position: absolute; inset: 0; filter: {{p2.filter}}; transform: scale({{p2.scale}}); transition: filter 0.6s, transform 0.6s">
+          <img src="assets/est_encabezado.png" alt="Balancín en equilibrio" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center">
+        </div>
+        <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,37,89,0) 30%, rgba(11,37,89,0.9) 100%); pointer-events: none"></div>
+        <sc-if value="{{p2.closed}}" hint-placeholder-val="{{ true }}">
+          <div style="position: absolute; left: 0; right: 0; bottom: 24px; display: flex; flex-direction: column; align-items: center; gap: 12px">
+            <span style="writing-mode: vertical-rl; transform: rotate(180deg); font-family: 'Josefin Sans', sans-serif; font-size: 26px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase">Estática</span>
+            <span style="display: flex; width: 38px; height: 38px; align-items: center; justify-content: center; border-radius: 50%; background: #E0A526; color: #0B2559; font-weight: 700; font-size: 18px">3</span>
+          </div>
+        </sc-if>
+        <sc-if value="{{p2.open}}" hint-placeholder-val="{{ false }}">
+          <div style="position: absolute; left: 28px; right: 28px; bottom: 28px">
+            <span style="font-size: 15px; font-weight: 700; letter-spacing: 0.12em; color: #E0A526">TEMA 3 DE 3</span>
+            <h3 style="margin: 4px 0 8px; font-size: 44px; line-height: 1; color: #FFFFFF; text-transform: uppercase; letter-spacing: 0.03em">Estática</h3>
+            <p style="margin: 0 0 16px; max-width: 460px; color: #FFFFFF; font-size: 18px">Entiende por qué un puente, una repisa o un columpio se quedan en su lugar.</p>
+            <span class="sb" style="background: #C9A04A"><span style="min-height: 48px; padding: 0 22px; background: #E0A526; color: #0B2559; font-family: 'Josefin Sans', sans-serif; font-size: 16px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase">Entrar al tema →</span></span>
+          </div>
+        </sc-if>
+      </a>
+    </div>
+  </section>
+
+  <section id="sabias" aria-labelledby="sab" style="margin: 48px 0 56px">
+    <div style="display: flex; align-items: end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px">
+      <h2 id="sab" style="font-size: 36px; text-transform: uppercase; letter-spacing: 0.04em">¿Sabías <span style="font-weight: 300">que…?</span></h2>
+      <p style="margin: 0; color: #1F2E4D; font-size: 18px">La Física que aprenderás aquí está pasando a tu alrededor.</p>
+    </div>
+    <div style="display: flex; gap: 18px; flex-wrap: wrap">
+      <article style="flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; background: #FFFFFF; border: 2px solid #0B2559; border-radius: 16px; overflow: hidden">
+        <div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; background: #EEF1F8; border-bottom: 2px solid #0B2559; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 12px; color: #1E4FBF; font-size: 16px; font-weight: 700">Imagen: guepardo corriendo</div>
+        <div style="padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 6px">
+          <span style="align-self: flex-start; padding: 2px 12px; border-radius: 999px; background: #0B2559; color: #E0A526; font-size: 14px; font-weight: 700">Cinemática</span>
+          <h3 style="font-size: 20px; line-height: 1.25">Un guepardo acelera como un auto deportivo</h3>
+          <p style="margin: 0; color: #1F2E4D; font-size: 17px">Puede pasar de 0 a casi 100 km/h en unos 3 segundos. Eso es aceleración pura.</p>
+        </div>
+      </article>
+      <article style="flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; background: #FFFFFF; border: 2px solid #0B2559; border-radius: 16px; overflow: hidden">
+        <div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; background: #EEF1F8; border-bottom: 2px solid #0B2559; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 12px; color: #1E4FBF; font-size: 16px; font-weight: 700">Imagen: astronauta en la Luna</div>
+        <div style="padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 6px">
+          <span style="align-self: flex-start; padding: 2px 12px; border-radius: 999px; background: #0B2559; color: #E0A526; font-size: 14px; font-weight: 700">Caída libre</span>
+          <h3 style="font-size: 20px; line-height: 1.25">En la Luna, una pluma y un martillo caen igual</h3>
+          <p style="margin: 0; color: #1F2E4D; font-size: 17px">En 1971 un astronauta del Apolo 15 los soltó a la vez y llegaron juntos al suelo, porque allí no hay aire que frene la pluma.</p>
+        </div>
+      </article>
+      <article style="flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; background: #FFFFFF; border: 2px solid #0B2559; border-radius: 16px; overflow: hidden">
+        <div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; background: #EEF1F8; border-bottom: 2px solid #0B2559; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 12px; color: #1E4FBF; font-size: 16px; font-weight: 700">Imagen: pasajeros en un bus</div>
+        <div style="padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 6px">
+          <span style="align-self: flex-start; padding: 2px 12px; border-radius: 999px; background: #0B2559; color: #E0A526; font-size: 14px; font-weight: 700">Dinámica</span>
+          <h3 style="font-size: 20px; line-height: 1.25">Cuando el bus frena, tu cuerpo quiere seguir</h3>
+          <p style="margin: 0; color: #1F2E4D; font-size: 17px">Es la inercia, la primera ley de Newton. Por eso existe el cinturón de seguridad.</p>
+        </div>
+      </article>
+      <article style="flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; background: #FFFFFF; border: 2px solid #0B2559; border-radius: 16px; overflow: hidden">
+        <div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; background: #EEF1F8; border-bottom: 2px solid #0B2559; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 12px; color: #1E4FBF; font-size: 16px; font-weight: 700">Imagen: Torre de Pisa</div>
+        <div style="padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 6px">
+          <span style="align-self: flex-start; padding: 2px 12px; border-radius: 999px; background: #0B2559; color: #E0A526; font-size: 14px; font-weight: 700">Estática</span>
+          <h3 style="font-size: 20px; line-height: 1.25">La Torre de Pisa está inclinada y no se cae</h3>
+          <p style="margin: 0; color: #1F2E4D; font-size: 17px">Su centro de masa sigue quedando sobre su base. Mientras eso pase, se mantiene en equilibrio.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer style="background: #0B2559; color: #D5DCEC; border-top: 3px solid #E0A526">
+  <div style="max-width: 1160px; margin: 0 auto; padding: 22px 24px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 15px">
+    <span><strong style="color: #FFFFFF">La Brújula del Saber</strong> · Física 12° · Mecánica Clásica</span>
+    <span>Proyecto integrador · Informática Educativa · [NOMBRES DEL EQUIPO]</span>
+  </div>
+</footer>
+
+</div>
+</template>
+<script src="js/morphdom-umd.min.js"></script>
+<script src="js/dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { menuOpen: false, tab: 'pres', acc: 0 }; }
+  renderVals() {
+    const tab = this.state.tab;
+    const base = 'display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 999px; border: 2px solid #0B2559; font: 700 17px "Source Sans 3", sans-serif; cursor: pointer; ';
+    const st = (id) => base + (tab === id ? 'background: #0B2559; color: #FFFFFF; box-shadow: 0 6px 0 -1px #E0A526' : 'background: #FFFFFF; color: #0B2559');
+    const ic = (id) => (tab === id ? '#E0A526' : '#0B2559');
+    const ap = (i) => {
+      const on = this.state.acc === i;
+      return { grow: on ? 0.52 : 0.24, filter: on ? 'none' : 'grayscale(1)', scale: on ? 1.04 : 1, open: on, closed: !on, act: () => this.setState({ acc: i }) };
+    };
+    return {
+      p0: ap(0), p1: ap(1), p2: ap(2),
+      menuOpen: this.state.menuOpen,
+      toggleMenu: () => this.setState({ menuOpen: !this.state.menuOpen }),
+      onPres: tab === 'pres', onPor: tab === 'por', onObj: tab === 'obj', onAcc: tab === 'acc',
+      goPres: () => this.setState({ tab: 'pres' }),
+      goPor: () => this.setState({ tab: 'por' }),
+      goObj: () => this.setState({ tab: 'obj' }),
+      goAcc: () => this.setState({ tab: 'acc' }),
+      stPres: st('pres'), stPor: st('por'), stObj: st('obj'), stAcc: st('acc'),
+      icPres: ic('pres'), icPor: ic('por'), icObj: ic('obj'), icAcc: ic('acc')
+    };
+  }
+}
+dcMount(Component, 'tpl', 'app');
+</script>
+</body>
+</html>
