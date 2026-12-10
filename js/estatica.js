@@ -130,7 +130,7 @@ class Component extends DCLogic {
     const ck = {};
     for (const k of Object.keys(CK)) ck[k] = { lvl: 0, val: GINIT[k], phase: 'play', done: false, revealed: false };
     this.state = { scr: 0, seen: { 0: true }, menuOpen: false, g: ck, labDone: false, labShown: false, labFirst: true,
-      phetOpen: false, qi: 0, picks: [null, null, null, null, null], qdone: false, lab: Object.assign({}, LAB_INIT), playing: false };
+      phetOpen: false, qi: 0, picks: [null, null, null, null, null], qdone: false, lab: Object.assign({}, LAB_INIT), playing: false, ms: {}, rg: {}, rn: 0, rchk: false, pa: '', pg: null, pchk: false };
     this.onKey = (e) => {
       if (e.key === 'Escape' && this.state.phetOpen) { this.setState({ phetOpen: false }); return; }
       if (this.state.phetOpen) return;
@@ -181,7 +181,7 @@ class Component extends DCLogic {
       V['nav' + n] = { cls: s.scr === n ? 'on' : 'off', sel: s.scr === n ? 'true' : 'false', go: () => this.go(n) };
     }
     for (let i = 0; i < NS; i++) {
-      V['sv' + i] = i === s.scr ? 'display: block; height: 100%; animation: scrin .35s ease' : 'display: none';
+      V['sv' + i] = i === s.scr ? 'display: block; ' + (i === 5 ? '' : 'height: 100%; ') + 'animation: scrin .35s ease' : 'display: none';
       V['go' + i] = () => this.go(i);
       const locked = i > max;
       V['dot' + i] = 'width: ' + (i === s.scr ? 26 : 10) + 'px; height: 10px; padding: 0; border-radius: 999px; border: 0; transition: width .2s; cursor: ' + (locked ? 'not-allowed' : 'pointer') + '; background: ' + (i === s.scr ? '#E0A526' : locked ? '#1B3570' : s.seen[i] ? '#7F93BD' : '#2C4682');
@@ -246,7 +246,7 @@ class Component extends DCLogic {
 
     // lab challenge
     V.lab = labVals(s.lab, (p) => this.setLab(p));
-    V.labStatus = s.labDone ? '¡Reto logrado! Στ = 0. La evaluación está desbloqueada.' : s.labShown ? 'Solución: 30 kg a 2,00 m de la derecha (30 × 2 = 40 × 1,5 → Στ = 0). La evaluación está desbloqueada.' : 'Evaluación bloqueada: consigue Στ = 0 o pulsa «Ver la solución».';
+    V.labStatus = s.labDone ? '¡Reto logrado! Στ = 0.' : s.labShown ? 'Solución: 30 kg a 2,00 m de la derecha (30 × 2 = 40 × 1,5 → Στ = 0).' : 'Consigue Στ = 0 o pulsa «Ver la solución».';
     V.labShow = () => this.setState({ lab: Object.assign({}, this.state.lab, { m1: 40, d1: 1.5, m2: 30, d2: 2, reto: true }), labShown: true });
     V.labShowStyle = 'margin-top: 8px; min-height: 44px; padding: 0 18px; border-radius: 10px; border: 2px solid #0B2559; background: #FFFFFF; color: #0B2559; font: 700 16px "Source Sans 3", sans-serif; cursor: pointer; display: ' + (s.labDone || s.labShown ? 'none' : 'inline-flex') + '; align-items: center';
     V.labStatusStyle = 'margin-top: 6px; display: flex; gap: 8px; align-items: center; padding: 10px 12px; border-radius: 10px; font-size: 16px; font-weight: 700; ' + (s.labDone ? 'background: #E6F4EC; color: #14532D' : 'background: #FBF1DB; color: #8A6A12');
@@ -286,6 +286,51 @@ class Component extends DCLogic {
     qz.resMsg = score === 5 ? 'Respondiste todo bien. Dominas el equilibrio de fuerzas y de momentos.' : score >= 3 ? 'Buen trabajo. Repasa los contenidos de las preguntas que fallaste.' : 'Vuelve a los contenidos, repasa los retos y repite la evaluación.';
     qz.restart = () => this.setState({ qi: 0, picks: [null, null, null, null, null], qdone: false });
     V.qz = qz;
+    {
+      const ANS = { r1: 'eq', r2: 'izq', r3: 'eq', r4: 'der', r5: 'eq', r6: 'izq' };
+      const EXP = {
+        r1: 'Izquierda: 20 × 2 = 40; derecha: 20 × 2 = 40. Los momentos son iguales (Στ = 0).',
+        r2: 'Izquierda: 20 × 2 = 40; derecha: 10 × 2 = 20. Gana el lado izquierdo y baja.',
+        r3: 'Izquierda: 20 × 1 = 20; derecha: 10 × 2 = 20. Los momentos son iguales (Στ = 0).',
+        r4: 'Izquierda: 10 × 1 = 10; derecha: 20 × 2 = 40. Gana el lado derecho y baja.',
+        r5: 'Izquierda: 30 × 2 = 60; derecha: 20 × 3 = 60. Los momentos son iguales (Στ = 0).',
+        r6: 'Izquierda: 10 × 4 = 40; derecha: 20 × 1 = 20. Gana el lado izquierdo y baja.' };
+      const LBL = { eq: 'se equilibra', izq: 'gira a la izquierda', der: 'gira a la derecha' };
+      V.rg = {}; let okN = 0;
+      Object.keys(ANS).forEach((k) => {
+        const v = s.rg[k] || '';
+        const good = v === ANS[k];
+        if (s.rchk && good) okN++;
+        V.rg[k] = {
+          id: 'sel-' + k + '-' + s.rn,
+          set: (e) => this.setState({ rg: Object.assign({}, this.state.rg, { [k]: e.target.value }), rchk: false }),
+          cls: 'cin-rf' + (s.rchk ? (good ? ' ok' : ' no') : ''),
+          head: !s.rchk ? '' : !v ? 'Sin responder.' : good ? '✓ Correcto.' : '✗ Revisa tu respuesta.',
+          exp: s.rchk ? (good ? '' : 'La respuesta correcta es: ' + LBL[ANS[k]] + '. ') + EXP[k] : '' };
+      });
+      V.rs2 = {
+        count: s.rchk ? okN + ' de 6 respuestas correctas.' : 'Completa las 6 respuestas y compruébalas.',
+        pct: s.rchk ? Math.round(100 * okN / 6) + ' %' : '',
+        w: 'width: ' + (s.rchk ? Math.round(100 * okN / 6) : 0) + '%',
+        reset: () => this.setState({ rg: {}, rn: this.state.rn + 1, rchk: false }),
+        check: () => this.setState({ rchk: true }) };
+      V.ms = { done: [1, 2, 3].filter((n) => s.ms[n]).length, w: 'width: ' + Math.round(100 * [1, 2, 3].filter((n) => s.ms[n]).length / 3) + '%' };
+      [1, 2, 3].forEach((n) => {
+        V.ms['c' + n] = 'cin-chk' + (s.ms[n] ? ' on' : '');
+        V.ms['a' + n] = s.ms[n] ? 'true' : 'false';
+        V.ms['t' + n] = () => this.setState({ ms: Object.assign({}, this.state.ms, { [n]: !this.state.ms[n] }) });
+      });
+      const PN = parseFloat(String(s.pa).replace(',', '.'));
+      const pOk = Math.abs(PN - 3) < 0.01 && s.pg === 2;
+      V.pa = { v: s.pa, set: (e) => this.setState({ pa: e.target.value, pchk: false }), check: () => this.setState({ pchk: true }),
+        good: s.pchk && pOk, bad: s.pchk && !pOk };
+      V.pg = {};
+      [1, 2, 3].forEach((n) => {
+        V.pg['c' + n] = 'cin-pg txt' + (s.pg === n ? ' on' : '') + (s.pchk && !pOk && n === 2 ? ' right' : '');
+        V.pg['a' + n] = s.pg === n ? 'true' : 'false';
+        V.pg['s' + n] = () => this.setState({ pg: n, pchk: false });
+      });
+    }
     V.phetOpen = s.phetOpen;
     V.openPhet = () => this.setState({ phetOpen: true });
     V.closePhet = () => this.setState({ phetOpen: false });
