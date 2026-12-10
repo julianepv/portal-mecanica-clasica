@@ -176,6 +176,10 @@ class Component extends DCLogic {
     const s = this.state, V = {};
     const step = STEP_OF[s.scr];
     const max = this.maxAllowed();
+    V.contS = (s.scr >= 1 && s.scr <= 4) ? 'display: grid' : 'display: none';
+    for (let n = 1; n <= 4; n++) {
+      V['nav' + n] = { cls: s.scr === n ? 'on' : 'off', sel: s.scr === n ? 'true' : 'false', go: () => this.go(n) };
+    }
     for (let i = 0; i < NS; i++) {
       V['sv' + i] = i === s.scr ? 'display: block; height: 100%; animation: scrin .35s ease' : 'display: none';
       V['go' + i] = () => this.go(i);
