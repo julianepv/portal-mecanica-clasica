@@ -349,38 +349,27 @@ h1,h2,h3{font-family:'Josefin Sans',sans-serif;font-weight:700;margin:0}
 
   <div style="{{pv.s4}}">
   <section id="evaluacion" aria-labelledby="h4s" class="cin-eval">
-    <div class="cin-ev-head"><div><p class="cin-kick">PASO 4</p><h2 id="h4s" class="cin-h3">Evaluación</h2></div><span class="cin-score">Puntaje: {{score}} de 3</span></div><p class="cin-callout">Responde las tres preguntas. Necesitas al menos 2 respuestas correctas para aprobar.</p>
-
+    <div class="cin-ev-hero"><div class="cin-ev-hero-t"><p class="cin-kick">PASO 4 · ¡A DEMOSTRAR LO QUE SABES!</p><h2 id="h4s" class="cin-h3">Evaluación</h2><p>Responde las {{total}} preguntas. Con <strong>{{pass}} correctas</strong> apruebas y ganas tus estrellas. Cada respuesta te muestra la explicación.</p></div>
+      <div class="cin-ev-hero-s"><span class="cin-score-n">{{score}}<small>/ {{total}}</small></span><span class="cin-score-l">correctas</span></div></div>
+    <div class="cin-ev-prog"><span>Respondidas: <strong>{{answeredN}}</strong> de {{total}}</span><div class="cin-meter" aria-hidden="true"><i style="{{evw}}"></i></div></div>
     <div class="cin-ev-qs">
-      <div>
-        <p class="cin-ev-q">1. Un auto recorre 150 km en 2 horas. ¿Cuál fue su rapidez media?</p>
-        <div class="cin-opts"><sc-for list="{{q0}}" as="op" hint-placeholder-count="4"><button type="button" onClick="{{op.pick}}" class="{{op.cls}}">{{op.label}}</button></sc-for></div>
-        <sc-if value="{{f0.show}}" hint-placeholder-val="{{ false }}"><p class="{{f0.cls}}">{{f0.text}}</p></sc-if>
-      </div>
-      <div>
-        <p class="cin-ev-q">2. Una moto parte del reposo con una aceleración de 3 m/s². ¿Qué velocidad tiene a los 5 s?</p>
-        <div class="cin-opts"><sc-for list="{{q1}}" as="op" hint-placeholder-count="4"><button type="button" onClick="{{op.pick}}" class="{{op.cls}}">{{op.label}}</button></sc-for></div>
-        <sc-if value="{{f1.show}}" hint-placeholder-val="{{ false }}"><p class="{{f1.cls}}">{{f1.text}}</p></sc-if>
-      </div>
-      <div>
-        <p class="cin-ev-q">3. Si lanzas una pelota hacia arriba a 19,6 m/s, ¿cuánto tarda en llegar al punto más alto?</p>
-        <div class="cin-opts"><sc-for list="{{q2}}" as="op" hint-placeholder-count="4"><button type="button" onClick="{{op.pick}}" class="{{op.cls}}">{{op.label}}</button></sc-for></div>
-        <sc-if value="{{f2.show}}" hint-placeholder-val="{{ false }}"><p class="{{f2.cls}}">{{f2.text}}</p></sc-if>
-      </div>
+      <sc-for list="{{qs}}" as="q" hint-placeholder-count="8">
+      <article class="{{q.card}}"><div class="cin-qh"><span class="cin-qn">{{q.n}}</span><span class="{{q.tc}}">{{q.tag}}</span></div>
+        <p class="cin-ev-q">{{q.text}}</p>
+        <div class="cin-eopts"><sc-for list="{{q.opts}}" as="op" hint-placeholder-count="4"><button type="button" onClick="{{op.pick}}" class="{{op.cls}}" aria-disabled="{{op.dis}}"><span class="cin-el">{{op.letter}}</span><span>{{op.label}}</span></button></sc-for></div>
+        <sc-if value="{{q.show}}" hint-placeholder-val="{{ false }}"><p class="{{q.fbcls}}"><strong>{{q.fbhead}}</strong> {{q.fbtext}}</p></sc-if>
+      </article>
+      </sc-for>
     </div>
-
     <sc-if value="{{won}}" hint-placeholder-val="{{ false }}">
-      <div style="display: flex; align-items: center; gap: 16px; margin-top: 22px; padding: 18px; border-radius: 10px; background: #0B2559; color: #FFFFFF">
-        <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#E0A526" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"></circle><path d="M8.5 14l-1.5 8 5-3 5 3-1.5-8"></path></svg>
-        <div><strong style="display: block; font-family: 'Josefin Sans', sans-serif; font-size: 22px">¡Aprobaste Cinemática!</strong><span style="color: #D5DCEC; font-size: 16px">Ya puedes continuar con el tema 2: Dinámica.</span></div>
-      </div>
+      <div class="cin-res-win"><div class="cin-stars" aria-hidden="true"><sc-for list="{{stars}}" as="st" hint-placeholder-count="3"><span class="{{st.cls}}">★</span></sc-for></div>
+        <div><strong>{{resTitle}}</strong><span>Sacaste {{score}} de {{total}}. Ya puedes continuar con el tema 2: Dinámica.</span></div>
+        <a href="dinamica.html" class="sb"><span class="cin-res-go">Ir a Dinámica →</span></a></div>
     </sc-if>
     <sc-if value="{{retry}}" hint-placeholder-val="{{ false }}">
-      <p style="margin: 22px 0 0; padding: 12px 14px; border-radius: 8px; background: #FBF1DB; color: #6B4E00; font-size: 16px">Necesitas 2 de 3 para aprobar. Repasa las ideas clave e inténtalo otra vez.</p>
+      <div class="cin-res-lose"><strong>{{resTitle}}</strong><span>Sacaste {{score}} de {{total}} y necesitas {{pass}} para aprobar. Repasa los temas del Contenido y vuelve a intentarlo: ¡tú puedes!</span></div>
     </sc-if>
-    <div style="display: flex; justify-content: flex-end; margin-top: 18px">
-      <button type="button" onClick="{{reset}}" class="sb sb-l" style="background: #CFC7B4"><span style="min-height: 48px; padding: 0 22px; background: #FFFFFF; color: #0B2559; font: 600 16px 'Source Sans 3', sans-serif">Intentar de nuevo</span></button>
-    </div>
+    <div class="cin-ev-actions"><button type="button" onClick="{{reset}}" class="cin-btn-line">↻ Intentar de nuevo</button></div>
   </section>
   </div>
 
@@ -410,10 +399,16 @@ h1,h2,h3{font-family:'Josefin Sans',sans-serif;font-weight:700;margin:0}
 <script src="js/dc-lite.js"></script>
 <script>
 const QUIZ = [
-  { opts: ['300 km/h', '75 km/h', '150 km/h', '37,5 km/h'], ok: 1, exp: '150 km ÷ 2 h = 75 km/h, que son unos 20,8 m/s (75 ÷ 3,6).' },
-  { opts: ['8 m/s', '15 m/s', '1,7 m/s', '75 m/s'], ok: 1, exp: 'v = v₀ + a·t = 0 + 3 × 5 = 15 m/s. En ese tiempo recorre ½ × 3 × 5² = 37,5 m.' },
-  { opts: ['1 s', '2 s', '4 s', '9,8 s'], ok: 1, exp: 'En el punto más alto v = 0, así que 0 = 19,6 − 9,8·t y t = 2 s.' }
+  { tag: 'Magnitudes', tc: 't-g', q: 'Un auto recorre 150 km en 2 horas. ¿Cuál fue su rapidez media?', opts: ['300 km/h', '75 km/h', '150 km/h', '37,5 km/h'], ok: 1, exp: '150 km ÷ 2 h = 75 km/h, que son unos 20,8 m/s (75 ÷ 3,6).' },
+  { tag: 'Sistema de referencia', tc: 't-p', q: 'Un pasajero va sentado en un bus que avanza. ¿Está en reposo o en movimiento?', opts: ['Solo en reposo', 'Solo en movimiento', 'Depende del sistema de referencia', 'Ni en reposo ni en movimiento'], ok: 2, exp: 'Está en reposo respecto al bus y en movimiento respecto a la calle: el movimiento siempre es relativo.' },
+  { tag: 'Magnitudes', tc: 't-g', q: 'Una atleta da una vuelta completa a una pista de 400 m. ¿Cuál es su desplazamiento?', opts: ['400 m', '200 m', '0 m', '800 m'], ok: 2, exp: 'Termina donde empezó, así que su desplazamiento es 0 m, aunque su distancia recorrida sea 400 m.' },
+  { tag: 'MRU', tc: 't-r', q: 'Un ciclista avanza a 5 m/s constantes. ¿Qué distancia recorre en 20 s?', opts: ['25 m', '4 m', '100 m', '15 m'], ok: 2, exp: 'En el MRU x = v · t = 5 × 20 = 100 m.' },
+  { tag: 'MRUV', tc: 't-p', q: 'Una moto parte del reposo con una aceleración de 3 m/s². ¿Qué velocidad tiene a los 5 s?', opts: ['8 m/s', '15 m/s', '1,7 m/s', '75 m/s'], ok: 1, exp: 'v = v₀ + a·t = 0 + 3 × 5 = 15 m/s. En ese tiempo recorre ½ × 3 × 5² = 37,5 m.' },
+  { tag: 'Gráficas', tc: 't-g', q: 'En una gráfica velocidad–tiempo (v–t), ¿qué representa la pendiente de la recta?', opts: ['La posición', 'La velocidad media', 'La aceleración', 'El desplazamiento'], ok: 2, exp: 'La pendiente de v–t es la aceleración; el área bajo la gráfica es el desplazamiento.' },
+  { tag: 'Caída libre', tc: 't-r', q: 'Si lanzas una pelota hacia arriba a 19,6 m/s, ¿cuánto tarda en llegar al punto más alto?', opts: ['1 s', '2 s', '4 s', '9,8 s'], ok: 1, exp: 'En el punto más alto v = 0, así que 0 = 19,6 − 9,8·t y t = 2 s.' },
+  { tag: 'Caída libre', tc: 't-r', q: 'En el punto más alto de un lanzamiento vertical, la aceleración del objeto es…', opts: ['Cero', 'g hacia arriba', 'g hacia abajo (≈ 9,8 m/s²)', 'Igual a la velocidad inicial'], ok: 2, exp: 'En ese instante la velocidad es cero, pero la aceleración sigue siendo g hacia abajo; por eso el objeto vuelve a caer.' }
 ];
+const PASS = 5;
 const BTN = 'min-height: 44px; padding: 0 18px; border-radius: 6px; font: 600 16px "Source Sans 3", sans-serif; cursor: pointer; ';
 const TOGGLES = ["c1", "c2", "e3", "c4", "e5", "c6", "c7", "e8", "c9"];
 const ZOOM = {"dist": ["assets/cin_distancia.png", "El camino amarillo es la distancia y la flecha verde, el desplazamiento"], "hist": ["assets/cin_historieta.png", "Historieta de cuatro viñetas: Ana da una vuelta a la pista y Luis le explica por qué su desplazamiento fue cero"], "mru": ["assets/cin_mru.png", "Posiciones cada segundo: en el MRU la separación es siempre 4 m; en el MRUV es 1, 3, 5 y 7 m"], "gif": ["assets/cin_graficas.gif", "Animación: un carrito acelera mientras se dibujan sus gráficas de posición y velocidad"], "guia": ["assets/cin_guia.png", "Guía visual: gráficas x–t, v–t y a–t del reposo, el MRU y el MRUV"], "tiro": ["assets/cin_tiro.png", "Partes del tiro parabólico: en la cima solo queda la velocidad horizontal"], "mapa2": ["assets/cin_mapa.png", "Mapa conceptual La cinemática de un vistazo"], "mapa": ["assets/cin_mapa.png", "Mapa conceptual La cinemática de un vistazo"]};
@@ -469,7 +464,7 @@ class Component extends DCLogic {
     super(props);
     let st = 1;
     try { if (window.location.hash === '#evaluacion') st = 4; } catch (e) {}
-    this.state = { menuOpen: false, picks: [null, null, null], step: st, idea: 0, open: {}, cpick: null, ms: {}, rg: {}, rn: 0, rchk: false, pa: '', pg: null, pchk: false, qa: '', qb: '', qchk: false, zoom: null,
+    this.state = { menuOpen: false, picks: [null, null, null, null, null, null, null, null], step: st, idea: 0, open: {}, cpick: null, ms: {}, rg: {}, rn: 0, rchk: false, pa: '', pg: null, pchk: false, qa: '', qb: '', qchk: false, zoom: null,
       visited: { [st]: true }, seen: { 0: true }, fz: 0, lab: Object.assign({}, LAB_INIT), playing: false };
   }
   componentWillUnmount() { if (this.timer) clearInterval(this.timer); }
@@ -503,18 +498,31 @@ class Component extends DCLogic {
     const picks = s.picks;
     const score = picks.filter((p, q) => p === QUIZ[q].ok).length;
     const done = picks.every((p) => p !== null);
-    const opts = (q) => QUIZ[q].opts.map((label, i) => {
+    const LET = ['A', 'B', 'C', 'D'];
+    const qs = QUIZ.map((Q, q) => {
       const answered = picks[q] !== null;
-      let cls = 'cin-opt';
-      if (answered && i === QUIZ[q].ok) cls += ' ok';
-      else if (answered && i === picks[q]) cls += ' no';
-      return { label, pick: () => this.pick(q, i), cls };
+      const right = picks[q] === Q.ok;
+      return {
+        n: q + 1, tag: Q.tag, tc: 'cin-tagp ' + Q.tc, text: Q.q,
+        card: 'cin-qc' + (answered ? (right ? ' good' : ' bad') : ''),
+        opts: Q.opts.map((label, i) => {
+          let cls = 'cin-eo';
+          let mark = '';
+          if (answered && i === Q.ok) { cls += ' ok'; mark = '✓'; }
+          else if (answered && i === picks[q]) { cls += ' no'; mark = '✗'; }
+          return { label, letter: mark || LET[i], pick: () => this.pick(q, i), cls, dis: answered ? 'true' : 'false' };
+        }),
+        show: answered,
+        fbcls: 'cin-fb ' + (right ? 'cin-fb-ok' : 'cin-fb-no'),
+        fbhead: right ? '¡Correcto!' : 'Respuesta correcta: ' + Q.opts[Q.ok] + '.',
+        fbtext: Q.exp
+      };
     });
-    const fb = (q) => {
-      const right = picks[q] === QUIZ[q].ok;
-      return { show: picks[q] !== null, text: (right ? '¡Correcto! ' : 'Casi. ') + QUIZ[q].exp,
-        cls: 'cin-fb ' + (right ? 'cin-fb-ok' : 'cin-fb-no') };
-    };
+    const answeredN = picks.filter((p) => p !== null).length;
+    const ratio = score / QUIZ.length;
+    const nStars = !done || score < PASS ? 0 : score === QUIZ.length ? 3 : score >= 7 ? 2 : 1;
+    const stars = [1, 2, 3].map((n) => ({ cls: 'cin-star' + (n <= nStars ? ' on' : '') }));
+    const resTitle = !done ? '' : score === QUIZ.length ? '¡Perfecto! Dominas la cinemática' : score >= 7 ? '¡Muy bien! Casi perfecto' : score >= PASS ? '¡Aprobaste Cinemática!' : 'Casi lo logras';
     const tabBase = 'display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; border-radius: 999px; border: 2px solid #0B2559; font: 700 17px "Source Sans 3", sans-serif; cursor: pointer; ';
     const subBase = 'min-height: 44px; padding: 0 16px; border-radius: 10px; border: 2px solid #0B2559; font: 700 16px "Source Sans 3", sans-serif; cursor: pointer; ';
     const V = { pv: {}, rv: {}, tg: {}, rt: {}, rs: {}, zm: {} };
@@ -621,12 +629,12 @@ class Component extends DCLogic {
       labPlayTxt: s.playing ? '❚❚ Pausar' : '▶ Reproducir',
       menuOpen: s.menuOpen,
       toggleMenu: () => this.setState({ menuOpen: !s.menuOpen }),
-      q0: opts(0), q1: opts(1), q2: opts(2),
-      f0: fb(0), f1: fb(1), f2: fb(2),
+      qs, stars, resTitle, total: QUIZ.length, pass: PASS, answeredN,
+      evw: 'width: ' + Math.round(100 * answeredN / QUIZ.length) + '%',
       score,
-      won: done && score >= 2,
-      retry: done && score < 2,
-      reset: () => this.setState({ picks: [null, null, null] }),
+      won: done && score >= PASS,
+      retry: done && score < PASS,
+      reset: () => this.setState({ picks: QUIZ.map(() => null) }, () => this.scrollTo('evaluacion')),
       zoomOn: !!z, zoomSrc: z ? z[0] : '', zoomAlt: z ? z[1] : '',
       closeZoom: () => this.setState({ zoom: null })
     });
