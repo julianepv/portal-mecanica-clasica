@@ -223,3 +223,25 @@
 @media (max-width:700px){.cin-gcard{flex-direction:column}.cin-gcard img{width:100%;max-width:none}}
 .cin-sec{margin-top:26px}
 .cin-gcard img[src$=".gif"]{object-fit:contain;object-position:center}
+
+/* Cinemática · tema 6 · Caída libre */
+.cin-cl-card{display:flex;align-items:center;gap:22px;margin-top:16px;padding:14px 18px}
+.cin-cl{flex:none;width:260px;max-width:40%;height:auto;border-radius:12px}
+.cin-cl-card>div{display:flex;flex-direction:column;gap:10px;align-items:flex-start;min-width:0}
+.cin-cl-card p{font-size:19px!important}
+.cin-lt{padding:5px 18px;border-radius:999px;background:#E6E0FA;font:700 23px 'Source Sans 3',sans-serif;color:#0B2559}
+.cin-conv{display:flex;gap:14px;margin:18px 0;padding:14px 20px;border:2px solid #F1D488;border-radius:14px;background:#FFFBEF}
+.cin-conv .cin-ico{width:34px;height:34px}
+.cin-conv strong{font-size:22px;color:#0B2559}
+.cin-conv ul{margin:6px 0;padding-left:22px;font-size:18px;line-height:1.5;color:#1F2E4D}
+.cin-conv p{margin:0;font-size:16px;color:#4A5878}
+.cin-res{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:18px;color:#0B2559}
+.cin-chip2{padding:6px 22px;border:2px solid #D8CEF5;border-radius:10px;background:#fff;font-weight:700}
+.cin-err{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 18px;padding:14px 22px;border:2px solid #F2B8C4;border-radius:14px;background:#FDECEF}
+.cin-err strong{font-size:24px;color:#C0302F}
+.cin-err p{flex:1 1 260px;margin:0;font-size:18px;line-height:1.45;color:#1F2E4D}
+@media (max-width:700px){.cin-cl-card{flex-direction:column;align-items:stretch}.cin-cl{max-width:100%;width:100%}}
+.cin-conv li strong,.cin-err p strong{font-size:inherit;color:inherit}
+.cin-conv>div>strong{display:block}
+.cin-conv ul{font-size:18px}
+.cin-conv li{margin:0}
