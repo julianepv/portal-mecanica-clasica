@@ -1,15 +1,53 @@
-const QUIZ = [
-  { opts: ['1 m', '1,5 m', '2,7 m', '2 m'], ok: 1, exp: 'Los torques deben ser iguales: 30 × 2 = 40 × d, así que d = 60 ÷ 40 = 1,5 m. El más pesado se sienta más cerca.' },
-  { opts: ['Solo que ΣF = 0', 'Solo que Στ = 0', 'Que ΣF = 0 y Στ = 0 a la vez', 'Que no actúe ninguna fuerza'], ok: 2, exp: 'Debe cumplir las dos condiciones a la vez: ΣF = 0 para no trasladarse y Στ = 0 para no girar.' },
-  { opts: ['32 N·m', '50 N·m', '40,8 N·m', '0,02 N·m'], ok: 0, exp: 'τ = F · d = 40 N × 0,8 m = 32 N·m.' }
-];
-const BTN = 'min-height: 44px; padding: 0 18px; border-radius: 6px; font: 600 16px "Source Sans 3", sans-serif; cursor: pointer; ';
-const TOGGLES = ["c1", "e2", "c3", "e4", "c5", "e6", "c7", "c8", "c9", "e10", "c11"];
-const ZOOM = {"torque": ["assets/est_torque.png", "Llave que gira un perno: con un brazo largo se produce más torque que con uno corto"], "enc2": ["assets/est_encabezado.png", "Balancín en equilibrio con dos masas a distintas distancias del apoyo"], "cg": ["assets/est_cg.png", "Dos cajas inclinadas: en una la línea del centro de gravedad cae dentro de la base y vuelve; en la otra cae fuera y vuelca"], "tipos": ["assets/est_tipos.png", "Tres tipos de equilibrio: una pelota en un hoyo, en la cima de una loma y en el piso plano"], "palancas": ["assets/est_palancas.png", "Los tres géneros de palancas según la posición del apoyo, la carga y la fuerza"], "enc": ["assets/est_encabezado.png", "Balancín en equilibrio con dos masas, sus pesos y la fuerza normal del apoyo"], "tipos0": ["assets/est_tipos.png", "Tres tipos de equilibrio: estable, inestable e indiferente"]};
-const NIDEAS = 9;
-const FZ = [1, 1.1, 1.2];
-
 const fm = (n, d) => { const k = Math.pow(10, d); let r = Math.round(n * k) / k; if (Object.is(r, -0) || Math.abs(r) < 0.5 / k) r = 0; return r.toFixed(d).replace('.', ',').replace('-', '−'); };
+const AT = (x, y, W, Hh, ax, color, size, extra) => 'position: absolute; left: ' + (x / W * 100).toFixed(2) + '%; top: ' + (y / Hh * 100).toFixed(2) + '%; transform: translate(' + ax + ', -50%); font: 700 ' + (size || 14) + 'px "Source Sans 3", sans-serif; color: ' + color + '; white-space: nowrap; pointer-events: none; ' + (extra || '');
+const CORNER = 'position: absolute; left: 16px; top: 12px; font: 500 20px "JetBrains Mono", monospace; color: #0B2559; pointer-events: none';
+const MSG = (tone) => 'margin: 0; padding: 10px 14px; border-radius: 8px; font-size: 17px; font-weight: 700; ' + (tone === 'ok' ? 'background: #E6F4EC; color: #14532D' : tone === 'warn' ? 'background: #FBEAE8; color: #7F1D1D' : 'background: #EEF1F8; color: #0B2559');
+
+const LAB_INIT = { m1: 40, d1: 1.5, m2: 30, d2: 1, reto: true };
+const LAB_TICK = null;
+function LAB_START(l) { return l; }
+function labVals(l, set) {
+  const g = 9.8, t1 = l.m1 * g * l.d1, t2 = l.m2 * g * l.d2, diff = t2 - t1;
+  const eq = Math.abs(diff) < 0.5;
+  const ang = eq ? 0 : 14 * Math.tanh(diff / 250);
+  const w1 = 26 + l.m1 * 0.45, w2 = 26 + l.m2 * 0.45;
+  const cx1 = 300 - l.d1 * 100, cx2 = 300 + l.d2 * 100;
+  const ar = ang * Math.PI / 180, ca = Math.cos(ar), sa = Math.sin(ar);
+  const rx = (px, py) => 300 + (px - 300) * ca - (py - 190) * sa;
+  const ry = (px, py) => 190 + (px - 300) * sa + (py - 190) * ca;
+  let msg, tone;
+  if (eq) { msg = l.reto ? '¡Lo lograste! τ₁ = τ₂, así que Στ = 0: el balancín queda en equilibrio.' : 'En equilibrio: τ₁ = τ₂ y Στ = 0.'; tone = 'ok'; }
+  else if (diff > 0) { msg = 'Gira hacia la derecha: el torque derecho es mayor. ' + (l.reto ? 'Pista: acerca la masa derecha al apoyo o aleja la izquierda.' : ''); tone = 'warn'; }
+  else { msg = 'Gira hacia la izquierda: el torque izquierdo es mayor. ' + (l.reto ? 'Pista: mueve la masa derecha más lejos del apoyo.' : ''); tone = 'warn'; }
+  const s = (k) => (e) => set({ [k]: +e.target.value });
+  return {
+    m1: l.m1, d1: l.d1, m2: l.m2, d2: l.d2,
+    m1T: fm(l.m1, 0), d1T: fm(l.d1, 2), m2T: fm(l.m2, 0), d2T: fm(l.d2, 2),
+    s_m1: s('m1'), s_d1: s('d1'), s_m2: s('m2'), s_d2: s('d2'),
+    sumLblS: CORNER,
+    m1LblS: AT(rx(cx1, 184 - w1 / 2), ry(cx1, 184 - w1 / 2), 600, 270, '-50%', '#FFFFFF', 14, 'transition: left 0.6s ease, top 0.6s ease'),
+    m2LblS: AT(rx(cx2, 184 - w2 / 2), ry(cx2, 184 - w2 / 2), 600, 270, '-50%', '#FFFFFF', 14, 'transition: left 0.6s ease, top 0.6s ease'),
+    m1Lbl: fm(l.m1, 0) + ' kg', m2Lbl: fm(l.m2, 0) + ' kg', sumLbl: 'Στ = τ₂ − τ₁ = ' + fm(diff, 0) + ' N·m',
+    tq1T: fm(t1, 0), tq2T: fm(t2, 0), nT: fm((l.m1 + l.m2) * g, 0), sumT: fm(diff, 0),
+    plankStyle: 'transform: rotate(' + ang.toFixed(2) + 'deg); transform-origin: 300px 190px; transition: transform 0.6s ease',
+    x1: (cx1 - w1 / 2).toFixed(1), y1: (184 - w1).toFixed(1), w1: w1.toFixed(1), c1: cx1.toFixed(1), t1: (184 - w1 / 2 + 5).toFixed(1),
+    x2: (cx2 - w2 / 2).toFixed(1), y2: (184 - w2).toFixed(1), w2: w2.toFixed(1), c2: cx2.toFixed(1), t2: (184 - w2 / 2 + 5).toFixed(1),
+    formula: 'τ₁ = ' + fm(l.m1, 0) + '·9,8·' + fm(l.d1, 2) + ' = ' + fm(t1, 0) + ' N·m   |   τ₂ = ' + fm(l.m2, 0) + '·9,8·' + fm(l.d2, 2) + ' = ' + fm(t2, 0) + ' N·m',
+    msg, msgStyle: MSG(tone),
+    p1: () => set({ m1: 30, d1: 1.5, m2: 30, d2: 1.5, reto: false }), p2: () => set({ m1: 60, d1: 1, m2: 30, d2: 2, reto: false }),
+    p3: () => set({ m1: 40, d1: 1.5, m2: 30, d2: 1, reto: true }),
+    reset: () => set(LAB_INIT)
+  };
+}
+
+const NS = 7;
+const STEP_OF = [0, 1, 1, 1, 1, 2, 3];
+const FIRST = [0, 1, 5, 6];
+const NAMES = ["Portada", "Fuerzas y equilibrio", "Momento de una fuerza", "Centro de gravedad", "Palancas", "Reto práctico", "Evaluación"];
+const QZ = [{"q": "Un niño de 30 kg se sienta a 2 m del apoyo de un balancín. ¿A qué distancia debe sentarse su papá, de 40 kg, para equilibrarlo?", "o": ["1,0 m", "1,5 m", "2,0 m", "2,7 m"], "a": 1, "e": "30 × 2 = 40 × d → d = 60 ÷ 40 = 1,5 m."}, {"q": "¿Qué dos condiciones cumple un cuerpo en equilibrio?", "o": ["ΣF = 0 y Στ = 0", "Solo ΣF = 0", "v = 0 y a = 0", "Solo Στ = 0"], "a": 0, "e": "No se traslada (ΣF = 0) y no gira (Στ = 0)."}, {"q": "Empujas una puerta con 40 N a 0,8 m de las bisagras. ¿Cuánto vale el momento?", "o": ["50 N·m", "40,8 N·m", "32 N·m", "0,02 N·m"], "a": 2, "e": "τ = F × d = 40 × 0,8 = 32 N·m."}, {"q": "Un lápiz parado sobre su punta está en equilibrio…", "o": ["estable", "inestable", "indiferente", "no puede estar en equilibrio"], "a": 1, "e": "Si lo mueves un poco se cae y ya no vuelve: es inestable."}, {"q": "Unas pinzas de cocina son una palanca de…", "o": ["primer género", "segundo género", "tercer género", "no es una palanca"], "a": 2, "e": "La fuerza (tus dedos) está entre el apoyo y la carga."}];
+const CK = {"1": {}, "2": {}, "3": {}, "4": {}};
+const OPTBASE = "display: flex; gap: 14px; align-items: center; width: 100%; text-align: left; padding: 12px 16px; border-radius: 14px; font: 600 19px 'Source Sans 3', sans-serif; cursor: pointer; transition: transform .15s; ";
+const FB = (tone) => 'margin: 14px 0 0; min-height: 26px; padding: ' + (tone ? '10px 14px' : '0') + '; border-radius: 10px; font-size: 18px; font-weight: 700; ' + (tone === 'ok' ? 'background: #E6F4EC; color: #14532D' : tone === 'bad' ? 'background: #FBEAE8; color: #7F1D1D' : 'color: #4A5878');
 const GINIT = { 1: 0, 2: 0.5, 3: 0, 4: 2 };
 const GL = {
   1: [{ L: [20], mission: 'La caja recibe 20 N hacia la izquierda. ¿Cuánta fuerza pones a la derecha para que no se mueva?' }],
@@ -84,16 +122,36 @@ const GVIEW = {
 };
 const HEADS = (x, y, dir) => dir === 'l' ? (x - 11) + ',' + y + ' ' + x + ',' + (y - 8) + ' ' + x + ',' + (y + 8) : (x + 11) + ',' + y + ' ' + x + ',' + (y - 8) + ' ' + x + ',' + (y + 8);
 
-const GKEYS = ['1', '2', '3', '4'];
+const labEq = (l) => Math.abs(l.m1 * l.d1 - l.m2 * l.d2) * 9.8 < 0.5;
 
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    let st = 1;
-    try { if (window.location.hash === '#evaluacion') st = 4; } catch (e) {}
-    this.state = { menuOpen: false, picks: [null, null, null], step: st, idea: 0, open: {}, zoom: null,
-      visited: { [st]: true }, seen: { 0: true }, fz: 0,
-      g: { 1: { lvl: 0, val: GINIT[1], phase: 'play', done: false }, 2: { lvl: 0, val: GINIT[2], phase: 'play', done: false }, 3: { lvl: 0, val: GINIT[3], phase: 'play', done: false }, 4: { lvl: 0, val: GINIT[4], phase: 'play', done: false } } };
+    const ck = {};
+    for (const k of Object.keys(CK)) ck[k] = { lvl: 0, val: GINIT[k], phase: 'play', done: false };
+    this.state = { scr: 0, seen: { 0: true }, menuOpen: false, g: ck, labDone: false, labFirst: true,
+      phetOpen: false, qi: 0, picks: [null, null, null, null, null], qdone: false, lab: Object.assign({}, LAB_INIT), playing: false };
+    this.onKey = (e) => {
+      if (e.key === 'Escape' && this.state.phetOpen) { this.setState({ phetOpen: false }); return; }
+      if (this.state.phetOpen) return;
+      const t = e.target && e.target.tagName;
+      if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); this.go(this.state.scr + 1); }
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); this.go(this.state.scr - 1); }
+    };
+  }
+  componentDidMount() { try { window.addEventListener('keydown', this.onKey); } catch (e) {} }
+  componentWillUnmount() { try { window.removeEventListener('keydown', this.onKey); } catch (e) {} }
+  gateOK(i) {
+    const s = this.state;
+    if (CK[i]) return s.g[i].done;
+    if (STEP_OF[i] === 2) return s.labDone;
+    return true;
+  }
+  maxAllowed() { let m = 0; while (m < NS - 1 && this.gateOK(m)) m++; return m; }
+  go(i) {
+    if (i < 0 || i >= NS || i > this.maxAllowed()) return;
+    this.setState({ scr: i, menuOpen: false, seen: Object.assign({}, this.state.seen, { [i]: true }) });
   }
   gupd(k, patch) { this.setState({ g: Object.assign({}, this.state.g, { [k]: Object.assign({}, this.state.g[k], patch) }) }); }
   gset(k, v) { if (this.state.g[k].phase === 'play') this.gupd(k, { val: v }); }
@@ -109,81 +167,60 @@ class Component extends DCLogic {
     if (g.phase === 'win' && g.lvl < GL[k].length - 1) return this.gupd(k, { lvl: g.lvl + 1, phase: 'play', val: GINIT[k] });
     this.gupd(k, { lvl: 0, phase: 'play', val: GINIT[k] });
   }
-  scrollTo(id) {
-    try { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
-  }
-  goStep(i) { this.setState({ step: i, menuOpen: false, visited: Object.assign({}, this.state.visited, { [i]: true }) }, () => this.scrollTo('pasos')); }
-  goIdea(k) { this.setState({ step: 2, idea: k, visited: Object.assign({}, this.state.visited, { 2: true }), seen: Object.assign({}, this.state.seen, { [k]: true }) }, () => this.scrollTo('pasos')); }
-  pick(q, i) {
-    if (this.state.picks[q] !== null) return;
-    const picks = this.state.picks.slice(); picks[q] = i; this.setState({ picks });
+  setLab(patch) {
+    const lab = Object.assign({}, this.state.lab, patch);
+    const done = this.state.labDone || labEq(lab);
+    this.setState({ lab, labDone: done });
   }
   renderVals() {
-    const s = this.state;
-    const picks = s.picks;
-    const score = picks.filter((p, q) => p === QUIZ[q].ok).length;
-    const done = picks.every((p) => p !== null);
-    const opts = (q) => QUIZ[q].opts.map((label, i) => {
-      const answered = picks[q] !== null;
-      let st = 'border: 2px solid #0B2559; background: #FFFFFF; color: #0B2559';
-      if (answered && i === QUIZ[q].ok) st = 'border: 2px solid #1E7A4F; background: #E6F4EC; color: #14532D';
-      else if (answered && i === picks[q]) st = 'border: 2px solid #B3261E; background: #FBEAE8; color: #7F1D1D';
-      return { label, pick: () => this.pick(q, i), style: BTN + st };
-    });
-    const fb = (q) => {
-      const right = picks[q] === QUIZ[q].ok;
-      return { show: picks[q] !== null, text: (right ? '¡Correcto! ' : 'Casi. ') + QUIZ[q].exp,
-        style: 'margin: 10px 0 0; padding: 10px 14px; border-radius: 8px; font-size: 16px; ' + (right ? 'background: #E6F4EC; color: #14532D' : 'background: #FBEAE8; color: #7F1D1D') };
-    };
-    const tabBase = 'display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; border-radius: 999px; border: 2px solid #0B2559; font: 700 17px "Source Sans 3", sans-serif; cursor: pointer; ';
-    const subBase = 'min-height: 44px; padding: 0 16px; border-radius: 10px; border: 2px solid #0B2559; font: 700 16px "Source Sans 3", sans-serif; cursor: pointer; ';
-    const V = { pv: {}, rv: {}, tg: {}, rt: {}, rs: {}, zm: {} };
-    [1, 2, 3, 4].forEach((i) => {
-      const on = s.step === i;
-      V['on' + i] = on;
-      V['go' + i] = () => this.goStep(i);
-      V['st' + i] = tabBase + (on ? 'background: #0B2559; color: #FFFFFF; box-shadow: 0 5px 0 -1px #E0A526' : 'background: #FFFFFF; color: #0B2559');
-      V['nmt' + i] = (!on && s.visited[i]) ? '✓' : String(i);
-      V['nm' + i] = 'display: inline-flex; width: 26px; height: 26px; align-items: center; justify-content: center; border-radius: 50%; font-size: 14px; ' + (on ? 'background: #E0A526; color: #0B2559' : s.visited[i] ? 'background: #E6F4EC; color: #14532D; font-size: 16px' : 'background: #EEF1F8; color: #0B2559');
-      V.pv['s' + i] = on ? 'display: block' : 'display: none';
-    });
-    for (let k = 0; k < NIDEAS; k++) {
-      const on = s.idea === k;
-      V['id' + k] = on;
-      V['gi' + k] = () => this.goIdea(k);
-      V['si' + k] = subBase + (on ? 'background: #E0A526; color: #0B2559' : 'background: #FFFFFF; color: #0B2559');
-      V.pv['i' + k] = on ? 'display: block' : 'display: none';
+    const s = this.state, V = {};
+    const step = STEP_OF[s.scr];
+    const max = this.maxAllowed();
+    for (let i = 0; i < NS; i++) {
+      V['sv' + i] = i === s.scr ? 'display: block; height: 100%; animation: scrin .35s ease' : 'display: none';
+      V['go' + i] = () => this.go(i);
+      const locked = i > max;
+      V['dot' + i] = 'width: ' + (i === s.scr ? 26 : 10) + 'px; height: 10px; padding: 0; border-radius: 999px; border: 0; transition: width .2s; cursor: ' + (locked ? 'not-allowed' : 'pointer') + '; background: ' + (i === s.scr ? '#E0A526' : locked ? '#1B3570' : s.seen[i] ? '#7F93BD' : '#2C4682');
     }
-    TOGGLES.forEach((k) => {
-      const open = !!s.open[k];
-      V.rv[k] = open;
-      V.rt[k] = open ? 'Ocultar respuesta' : 'Ver respuesta';
-      V.rs[k] = open ? 'Ocultar solución' : 'Ver solución';
-      V.tg[k] = () => this.setState({ open: Object.assign({}, s.open, { [k]: !open }) });
+    for (let k = 0; k < 4; k++) {
+      const on = step === k, locked = FIRST[k] > max;
+      V['tab' + k] = () => this.go(FIRST[k]);
+      V['tabSel' + k] = on ? 'true' : 'false';
+      V['tabS' + k] = "min-height: 42px; padding: 0 20px; border-radius: 999px; border: 2px solid #0B2559; font: 700 15px 'Josefin Sans', sans-serif; letter-spacing: 0.06em; text-transform: uppercase; cursor: " + (locked ? 'not-allowed' : 'pointer') + '; ' + (on ? 'background: #0B2559; color: #FFFFFF' : 'background: #FFFFFF; color: #0B2559') + (locked ? '; opacity: 0.4' : '');
+    }
+    const ckKeys = Object.keys(CK);
+    const passed = ckKeys.filter((k) => s.g[k].done).length + (s.labDone ? 1 : 0);
+    const stars = ckKeys.filter((k) => s.g[k].done).length + (s.labDone && s.labFirst ? 1 : 0);
+    const avance = Math.round(100 * (1 + passed + (s.qdone ? 1 : 0)) / (ckKeys.length + 3));
+    const last = s.scr === NS - 1, blocked = !last && s.scr >= max;
+    const PB = "min-height: 44px; padding: 0 22px; border-radius: 999px; font: 700 16px 'Josefin Sans', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; ";
+    Object.assign(V, {
+      avance, stars, barStyle: 'height: 100%; width: ' + avance + '%; background: #E0A526; transition: width .4s ease',
+      scrName: NAMES[s.scr], count: (s.scr + 1) + ' / ' + NS,
+      menuOpen: s.menuOpen, toggleMenu: () => this.setState({ menuOpen: !s.menuOpen }),
+      prev: () => this.go(s.scr - 1), next: () => this.go(s.scr + 1),
+      prevStyle: PB + 'cursor: pointer; border: 2px solid #FFFFFF; background: transparent; color: #FFFFFF; opacity: ' + (s.scr === 0 ? 0.35 : 1),
+      nextStyle: PB + (blocked || last ? 'cursor: not-allowed; border: 2px solid #7F93BD; background: transparent; color: #B8C4DD' : 'cursor: pointer; border: 2px solid #E0A526; background: #E0A526; color: #0B2559'),
+      nextTxt: last ? 'Fin ✓' : blocked ? 'Resuelve el reto' : 'Siguiente ›'
     });
-    Object.keys(ZOOM).forEach((k) => { V.zm[k] = () => this.setState({ zoom: k }); });
-    const z = s.zoom ? ZOOM[s.zoom] : null;
-    const nv = [1, 2, 3, 4].filter((i) => s.visited[i]).length;
-    const ns = Object.keys(s.seen).length;
-    const avance = Math.round(100 * (nv + ns + (done ? 1 : 0)) / (4 + NIDEAS + 1));
-    // ---------- estaciones de juego
-    const GV = {};
+
+    // ---------- juegos: estímulo → respuesta → retroalimentación → refuerzo → nuevo intento
     const CH = "flex: none; padding: 4px 8px; border-radius: 999px; font-size: 13px; font-weight: 700; transition: all .3s; border: 1.5px solid #C9D6EA; ";
-    const GBTN = "min-height: 46px; padding: 0 20px; border-radius: 999px; font: 700 16px 'Source Sans 3', sans-serif; ";
+    const BTN = "min-height: 46px; padding: 0 20px; border-radius: 999px; font: 700 16px 'Source Sans 3', sans-serif; ";
     const OV = (x, y, color, extra) => 'position: absolute; left: ' + (x / 440 * 100).toFixed(2) + '%; top: ' + (y / 200 * 100).toFixed(2) + '%; transform: translate(-50%, -50%); font: 700 14px "Source Sans 3", sans-serif; color: ' + color + '; white-space: nowrap; pointer-events: none; ' + (extra || '');
     const ROT = (px, py, ang, x, y) => { const r = ang * Math.PI / 180, c = Math.cos(r), sn = Math.sin(r); return [px + (x - px) * c - (y - py) * sn, py + (x - px) * sn + (y - py) * c]; };
     const HEAD = (x, y, dir, sz) => dir === 'l' ? (x - sz) + ',' + y + ' ' + x + ',' + (y - sz * 0.7) + ' ' + x + ',' + (y + sz * 0.7) : dir === 'r' ? (x + sz) + ',' + y + ' ' + x + ',' + (y - sz * 0.7) + ' ' + x + ',' + (y + sz * 0.7) : x + ',' + (y + sz) + ' ' + (x - sz * 0.7) + ',' + y + ' ' + (x + sz * 0.7) + ',' + y;
-    for (const k of GKEYS) {
+    for (const k of ckKeys) {
       const g = s.g[k], L = GL[k][g.lvl], o = {}, play = g.phase === 'play', win = g.phase === 'win', fail = g.phase === 'fail';
       const v = g.val, res = GEVAL[k](L, v);
       o.val = v; const kn = Number(k); o.valT = fm(v, kn === 4 ? 2 : kn === 2 ? 1 : 0);
       o.set = (e) => this.gset(k, +e.target.value);
       o.dis = !play;
       o.go = () => this.ggo(k);
-      o.goStyle = GBTN + (play ? 'cursor: pointer; border: 2px solid #0B2559; background: #0B2559; color: #E0A526' : 'cursor: not-allowed; border: 2px solid #C9D6EA; background: #FFFFFF; color: #9AA8C4');
+      o.goStyle = BTN + (play ? 'cursor: pointer; border: 2px solid #0B2559; background: #0B2559; color: #E0A526' : 'cursor: not-allowed; border: 2px solid #C9D6EA; background: #FFFFFF; color: #9AA8C4');
       o.next = () => this.gnext(k);
       o.nextTxt = fail ? '↺ Intentar otra vez' : win && g.lvl < GL[k].length - 1 ? 'Siguiente nivel ›' : g.done ? '↺ Jugar otra vez' : '';
-      o.nextStyle = GBTN + 'cursor: pointer; border: 2px solid #0B2559; background: #FFFFFF; color: #0B2559; display: ' + (play ? 'none' : 'inline-block');
+      o.nextStyle = BTN + 'cursor: pointer; border: 2px solid #0B2559; background: #FFFFFF; color: #0B2559; display: ' + (play ? 'none' : 'inline-block');
       o.lvlTxt = g.done && win && g.lvl === GL[k].length - 1 ? '¡Juego completado!' : 'Nivel ' + (g.lvl + 1) + ' de 3';
       for (let j = 0; j < 3; j++) o['p' + j] = 'width: 34px; height: 8px; border-radius: 999px; background: ' + (j < g.lvl || (j === g.lvl && win) ? '#15803D' : j === g.lvl ? '#0B2559' : '#C9D6EA');
       o.mission = L.mission;
@@ -194,28 +231,59 @@ class Component extends DCLogic {
       const on = play ? [0, 1] : win ? [2, 3] : [2, 4];
       for (let j = 0; j < 5; j++) o['c' + j] = CH + (on.indexOf(j) >= 0 ? (win && j === 3 ? 'background: #15803D; color: #FFFFFF; border-color: #15803D' : 'background: #0B2559; color: #E0A526; border-color: #0B2559') : 'background: #FFFFFF; color: #7F93BD');
       GVIEW[k](L, v, g.phase, res, o, OV, ROT, HEAD);
-      GV['g' + k] = o;
+      V['g' + k] = o;
     }
 
-    Object.assign(V, GV);
+    // fixed values for the illustrations (no extra controls)
+    V.fz = { o0: 1, o1: 1, o2: 1, o3: 1 };
+    const a = 14, ar = a * Math.PI / 180;
+    const cx = 320 - 60 * Math.cos(ar) + 120 * Math.sin(ar), cy = 440 - 60 * Math.sin(ar) - 120 * Math.cos(ar);
+    V.cg = { x: cx.toFixed(1), y: cy.toFixed(1), boxStyle: 'transform: rotate(' + a + 'deg); transform-origin: 320px 440px', bx: 318, bw: 4, baseC: '#5CC8A0' };
 
-    return Object.assign(V, {
-      avance,
-      barStyle: 'height: 100%; width: ' + avance + '%; background: #E0A526; transition: width 0.4s ease',
-      zoomMain: FZ[s.fz],
-      fzUp: () => this.setState({ fz: Math.min(FZ.length - 1, s.fz + 1) }),
-      fzDown: () => this.setState({ fz: Math.max(0, s.fz - 1) }),
-      menuOpen: s.menuOpen,
-      toggleMenu: () => this.setState({ menuOpen: !s.menuOpen }),
-      q0: opts(0), q1: opts(1), q2: opts(2),
-      f0: fb(0), f1: fb(1), f2: fb(2),
-      score,
-      won: done && score >= 2,
-      retry: done && score < 2,
-      reset: () => this.setState({ picks: [null, null, null] }),
-      zoomOn: !!z, zoomSrc: z ? z[0] : '', zoomAlt: z ? z[1] : '',
-      closeZoom: () => this.setState({ zoom: null })
-    });
+    // lab challenge
+    V.lab = labVals(s.lab, (p) => this.setLab(p));
+    V.labStatus = s.labDone ? '¡Reto logrado! Στ = 0. La evaluación está desbloqueada.' : 'Evaluación bloqueada: consigue Στ = 0.';
+    V.labStatusStyle = 'margin-top: 6px; display: flex; gap: 8px; align-items: center; padding: 10px 12px; border-radius: 10px; font-size: 16px; font-weight: 700; ' + (s.labDone ? 'background: #E6F4EC; color: #14532D' : 'background: #FBF1DB; color: #8A6A12');
+    V.labStarStyle = 'display: ' + (s.labDone ? 'inline-flex' : 'none');
+
+    // final quiz (one question at a time, fire feedback)
+    const cur = QZ[s.qi], pick = s.picks[s.qi];
+    const qz = { playing: !s.qdone, finished: s.qdone, num: s.qi + 1, q: cur.q };
+    for (let i = 0; i < 4; i++) {
+      const ch = pick === i, ok = i === cur.a, shown = pick !== null;
+      qz['o' + i] = cur.o[i];
+      qz['b' + i] = () => { if (s.picks[s.qi] !== null) return; const p = s.picks.slice(); p[s.qi] = i; this.setState({ picks: p }); };
+      qz['s' + i] = OPTBASE + (shown && ok ? 'border: 3px solid #14532D; background: #E6F4EC; color: #14532D' : ch ? 'border: 3px solid #9F1239; background: #FBEAE8; color: #7F1D1D' : 'border: 2px solid #C9D6EA; background: #FFFFFF; color: #0B2559');
+      qz['k' + i] = 'flex: none; width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; font-weight: 700; ' + (shown && ok ? 'background: #14532D; color: #FFFFFF' : ch ? 'background: #9F1239; color: #FFFFFF' : 'background: #EAF1FB; color: #0B2559');
+    }
+    for (let i = 0; i < 5; i++) {
+      const p = s.picks[i];
+      qz['p' + i] = 'width: 56px; height: 8px; border-radius: 999px; background: ' + (i === s.qi ? '#0B2559' : p === null ? '#DCE2EE' : p === QZ[i].a ? '#5CC8A0' : '#F0386B');
+    }
+    const score = s.picks.filter((p, i) => p === QZ[i].a).length;
+    const fire = s.qdone ? (score >= 3 ? 'ok' : 'bad') : pick === null ? '' : pick === cur.a ? 'ok' : 'bad';
+    const tilt = fire === 'bad' ? 9 : 0, dyp = 176 * Math.sin(tilt * Math.PI / 180);
+    const EASE = ' transition: transform .7s cubic-bezier(.3,1.5,.5,1)';
+    qz.fireOk = 'display: ' + (fire === 'ok' ? 'inline' : 'none');
+    qz.fireBad = 'display: ' + (fire === 'bad' ? 'inline' : 'none');
+    qz.rockCls = fire ? '' : 'rock';
+    qz.beamStyle = 'transform: rotate(' + tilt + 'deg); transform-box: view-box; transform-origin: 260px 182px;' + EASE;
+    qz.panL = 'transform: translateY(' + (-dyp).toFixed(1) + 'px);' + EASE;
+    qz.panR = 'transform: translateY(' + dyp.toFixed(1) + 'px);' + EASE;
+    qz.fb = pick === null ? 'Elige una respuesta.' : (pick === cur.a ? '¡Correcto! ' : 'No es correcto. ') + cur.e;
+    qz.fbStyle = FB(pick === null ? '' : pick === cur.a ? 'ok' : 'bad');
+    qz.nextWrap = 'margin-top: 18px; visibility: ' + (pick === null ? 'hidden' : 'visible');
+    qz.nextTxt = s.qi === 4 ? 'Ver resultado' : 'Siguiente pregunta';
+    qz.next = () => { if (s.qi === 4) this.setState({ qdone: true }); else this.setState({ qi: s.qi + 1 }); };
+    qz.score = score;
+    qz.resTitle = score >= 3 ? '¡Aprobaste Estática!' : 'Casi lo logras';
+    qz.resMsg = score === 5 ? 'Respondiste todo bien. Dominas el equilibrio de fuerzas y de momentos.' : score >= 3 ? 'Buen trabajo. Repasa los contenidos de las preguntas que fallaste.' : 'Vuelve a los contenidos, repasa los retos y repite la evaluación.';
+    qz.restart = () => this.setState({ qi: 0, picks: [null, null, null, null, null], qdone: false });
+    V.qz = qz;
+    V.phetOpen = s.phetOpen;
+    V.openPhet = () => this.setState({ phetOpen: true });
+    V.closePhet = () => this.setState({ phetOpen: false });
+    return V;
   }
 }
 dcMount(Component, 'tpl', 'app');
