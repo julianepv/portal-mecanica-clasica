@@ -41,3 +41,62 @@
 
 .cin-media-afiche{background:#0B1533}
 .cin-media-afiche img{object-fit:cover;object-position:top}
+
+/* Dinámica · evaluación (mismo diseño que Cinemática) */
+.cin-kick{margin:0 0 4px;font-size:15px;font-weight:700;letter-spacing:.12em;color:#E0A526}
+.cin-h3{margin:0 0 12px;font-size:36px;line-height:1.15;color:#0B2559}
+.cin-meter{flex:1 1 140px;height:14px;border:2px solid #C9D1E4;border-radius:999px;background:#fff;overflow:hidden}
+.cin-meter i{display:block;height:100%;background:#F6C453}
+.cin-btn-line{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;border:2px solid #0B2559;background:#FFFFFF;color:#0B2559;font:700 17px 'Source Sans 3',sans-serif;cursor:pointer}
+.cin-btn-line:hover{background:#EEF1F8}
+.cin-fb{margin:12px 0 0;padding:12px 14px;border-radius:10px;font-size:17px}
+.cin-fb-ok{background:#E6F4EC;color:#14532D}.cin-fb-no{background:#FDECEF;color:#A3123A}
+.cin-tagp{padding:4px 18px;border-radius:999px;border:2px solid;font-weight:700;font-size:17px;color:#0B2559}
+.t-g{background:#DDF5EA;border-color:#3CC48E}.t-p{background:#EEE8FB;border-color:#8F7AE0}.t-r{background:#FDE3EA;border-color:#E0436B}
+/* Evaluación llamativa */
+.cin-eval{padding:0;overflow:hidden;border:0;border-radius:22px;background:#fff;box-shadow:0 12px 34px rgba(11,37,89,.12)}
+.cin-ev-hero{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:26px 30px;background:linear-gradient(120deg,#0B2559,#1E1943 70%);color:#fff;position:relative}
+.cin-ev-hero::after{content:"";position:absolute;right:-40px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(#E0A52655,transparent 70%)}
+.cin-ev-hero-t{flex:1 1 420px;position:relative;z-index:1}
+.cin-ev-hero .cin-kick{color:#F6C453}
+.cin-ev-hero .cin-h3{color:#fff;font-size:42px;margin:0 0 8px}
+.cin-ev-hero p{margin:0;font-size:18px;line-height:1.5;color:#D5DCEC}
+.cin-ev-hero strong{color:#F6C453}
+.cin-ev-hero-s{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;width:130px;height:130px;border-radius:50%;background:#F6C453;color:#0B2559;box-shadow:0 0 0 8px #ffffff22}
+.cin-score-n{font:700 44px/1 'Josefin Sans',sans-serif}
+.cin-score-n small{font-size:20px;margin-left:2px}
+.cin-score-l{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.cin-ev-prog{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 30px;background:#FBF1DB;font-size:17px;color:#0B2559}
+.cin-ev-prog .cin-meter{flex:1 1 200px;border-color:#E0A526;background:#fff}
+.cin-ev-prog .cin-meter i{background:linear-gradient(90deg,#E0A526,#F6C453)}
+.cin-ev-qs{display:flex;flex-direction:column;gap:18px;padding:24px 30px 8px}
+.cin-qc{padding:18px 22px 20px;background:#FAFBFE;border:2px solid #E3E9F4;border-radius:18px;transition:border-color .2s,background .2s}
+.cin-qc.good{border-color:#7FD1A5;background:#F3FBF6}
+.cin-qc.bad{border-color:#F2B8C4;background:#FFF7F9}
+.cin-qh{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.cin-qn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#0B2559;color:#F6C453;font:700 20px 'Josefin Sans',sans-serif}
+.cin-qc .cin-tagp{font-size:15px;padding:3px 14px}
+.cin-ev-q{margin:0 0 14px!important;font-size:21px!important;line-height:1.35;font-weight:700;color:#0B2559}
+.cin-eopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.cin-eo{display:flex;align-items:center;gap:12px;min-height:54px;padding:8px 14px;text-align:left;border:2px solid #C9D1E4;border-radius:14px;background:#fff;color:#0B2559;font:600 18px/1.25 'Source Sans 3',sans-serif;cursor:pointer;transition:transform .12s,border-color .12s,background .12s}
+.cin-eo:hover{border-color:#0B2559;background:#EEF4FD;transform:translateY(-1px)}
+.cin-el{flex:none;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#EEF1F8;font:700 17px 'Source Sans 3',sans-serif;color:#0B2559}
+.cin-eo.ok{border-color:#14532D;background:#E6F4EC;color:#14532D;cursor:default}.cin-eo.ok .cin-el{background:#14532D;color:#fff}
+.cin-eo.no{border-color:#A3123A;background:#FDECEF;color:#7F1D1D;cursor:default}.cin-eo.no .cin-el{background:#A3123A;color:#fff}
+.cin-eo[aria-disabled="true"]{pointer-events:none}
+.cin-eo[aria-disabled="true"]:not(.ok):not(.no){opacity:.55}
+.cin-res-win{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin:18px 30px 0;padding:20px 24px;border-radius:18px;background:linear-gradient(120deg,#0B2559,#1E1943);color:#fff}
+.cin-res-win strong{display:block;font:700 28px 'Josefin Sans',sans-serif;color:#F6C453}
+.cin-res-win span{color:#D5DCEC;font-size:17px}
+.cin-res-win>div:nth-child(2){flex:1 1 260px}
+.cin-stars{display:flex;gap:4px}
+.cin-star{font-size:44px;line-height:1;color:#ffffff33}
+.cin-star.on{color:#F6C453;text-shadow:0 0 14px #F6C45899;animation:cinpop .5s ease both}
+.cin-res-go{min-height:50px;padding:0 24px;background:#F6C453;color:#0B2559;font:700 18px 'Source Sans 3',sans-serif}
+.cin-res-lose{margin:18px 30px 0;padding:18px 22px;border-radius:16px;background:#FDECEF;border:2px solid #F2B8C4}
+.cin-res-lose strong{display:block;font:700 24px 'Josefin Sans',sans-serif;color:#A3123A}
+.cin-res-lose span{font-size:18px;color:#1F2E4D}
+.cin-ev-actions{display:flex;justify-content:flex-end;padding:18px 30px 26px}
+@keyframes cinpop{0%{transform:scale(.3) rotate(-30deg);opacity:0}70%{transform:scale(1.25) rotate(8deg)}100%{transform:scale(1) rotate(0);opacity:1}}
+@media (prefers-reduced-motion:reduce){.cin-star.on{animation:none}.cin-eo{transition:none}}
+@media (max-width:700px){.cin-ev-hero,.cin-ev-qs,.cin-ev-prog{padding-left:16px;padding-right:16px}.cin-ev-hero .cin-h3{font-size:32px}.cin-res-win,.cin-res-lose{margin-left:16px;margin-right:16px}}

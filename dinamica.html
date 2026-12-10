@@ -333,42 +333,28 @@ h1,h2,h3{font-family:'Josefin Sans',sans-serif;font-weight:700;margin:0}
   </div>
 
   <div style="{{pv.s4}}">
-  <section id="evaluacion" aria-labelledby="h4s" style="padding: 28px; background: #FFFFFF; border: 2px solid #0B2559; border-top: 4px solid #E0A526; border-radius: 10px">
-    <div style="display: flex; align-items: end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 20px">
-      <div><p style="margin: 0 0 4px; font-size: 15px; font-weight: 700; letter-spacing: 0.1em; color: #8A6A12">PASO 4</p><h2 id="h4s" style="font-size: 34px">Evaluación</h2></div>
-      <span style="padding: 8px 14px; border-radius: 6px; background: #EEF1F8; font-weight: 700; font-size: 16px">Puntaje: {{score}} de 3</span>
+  <section id="evaluacion" aria-labelledby="h4s" class="cin-eval">
+    <div class="cin-ev-hero"><div class="cin-ev-hero-t"><p class="cin-kick">PASO 4 · ¡A DEMOSTRAR LO QUE SABES!</p><h2 id="h4s" class="cin-h3">Evaluación</h2><p>Responde las {{total}} preguntas. Con <strong>{{pass}} correctas</strong> apruebas y ganas tus estrellas. Cada respuesta te muestra la explicación.</p></div>
+      <div class="cin-ev-hero-s"><span class="cin-score-n">{{score}}<small>/ {{total}}</small></span><span class="cin-score-l">correctas</span></div></div>
+    <div class="cin-ev-prog"><span>Respondidas: <strong>{{answeredN}}</strong> de {{total}}</span><div class="cin-meter" aria-hidden="true"><i style="{{evw}}"></i></div></div>
+    <div class="cin-ev-qs">
+      <sc-for list="{{qs}}" as="q" hint-placeholder-count="8">
+      <article class="{{q.card}}"><div class="cin-qh"><span class="cin-qn">{{q.n}}</span><span class="{{q.tc}}">{{q.tag}}</span></div>
+        <p class="cin-ev-q">{{q.text}}</p>
+        <div class="cin-eopts"><sc-for list="{{q.opts}}" as="op" hint-placeholder-count="4"><button type="button" onClick="{{op.pick}}" class="{{op.cls}}" aria-disabled="{{op.dis}}"><span class="cin-el">{{op.letter}}</span><span>{{op.label}}</span></button></sc-for></div>
+        <sc-if value="{{q.show}}" hint-placeholder-val="{{ false }}"><p class="{{q.fbcls}}"><strong>{{q.fbhead}}</strong> {{q.fbtext}}</p></sc-if>
+      </article>
+      </sc-for>
     </div>
-
-    <div style="display: flex; flex-direction: column; gap: 22px">
-      <div>
-        <p style="margin: 0 0 10px; font-size: 18px; font-weight: 700">1. Sobre una caja actúan 30 N hacia la derecha y 10 N hacia la izquierda. ¿Cuánto vale la fuerza neta?</p>
-        <div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{q0}}" as="op" hint-placeholder-count="4"><button type="button" onClick="{{op.pick}}" style="{{op.style}}">{{op.label}}</button></sc-for></div>
-        <sc-if value="{{f0.show}}" hint-placeholder-val="{{ false }}"><p style="{{f0.style}}">{{f0.text}}</p></sc-if>
-      </div>
-      <div>
-        <p style="margin: 0 0 10px; font-size: 18px; font-weight: 700">2. Empujas una caja de 10 kg con una fuerza neta de 20 N. ¿Cuál es su aceleración?</p>
-        <div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{q1}}" as="op" hint-placeholder-count="4"><button type="button" onClick="{{op.pick}}" style="{{op.style}}">{{op.label}}</button></sc-for></div>
-        <sc-if value="{{f1.show}}" hint-placeholder-val="{{ false }}"><p style="{{f1.style}}">{{f1.text}}</p></sc-if>
-      </div>
-      <div>
-        <p style="margin: 0 0 10px; font-size: 18px; font-weight: 700">3. Un auto toma la misma curva al doble de velocidad. ¿Cuánto mayor debe ser la fuerza centrípeta?</p>
-        <div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{q2}}" as="op" hint-placeholder-count="4"><button type="button" onClick="{{op.pick}}" style="{{op.style}}">{{op.label}}</button></sc-for></div>
-        <sc-if value="{{f2.show}}" hint-placeholder-val="{{ false }}"><p style="{{f2.style}}">{{f2.text}}</p></sc-if>
-      </div>
-    </div>
-
     <sc-if value="{{won}}" hint-placeholder-val="{{ false }}">
-      <div style="display: flex; align-items: center; gap: 16px; margin-top: 22px; padding: 18px; border-radius: 10px; background: #0B2559; color: #FFFFFF">
-        <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#E0A526" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"></circle><path d="M8.5 14l-1.5 8 5-3 5 3-1.5-8"></path></svg>
-        <div><strong style="display: block; font-family: 'Josefin Sans', sans-serif; font-size: 22px">¡Aprobaste Dinámica!</strong><span style="color: #D5DCEC; font-size: 16px">Ya puedes continuar con el tema 3: Estática.</span></div>
-      </div>
+      <div class="cin-res-win"><div class="cin-stars" aria-hidden="true"><sc-for list="{{stars}}" as="st" hint-placeholder-count="3"><span class="{{st.cls}}">★</span></sc-for></div>
+        <div><strong>{{resTitle}}</strong><span>Sacaste {{score}} de {{total}}. Ya puedes continuar con el tema 3: Estática.</span></div>
+        <a href="estatica.html" class="sb"><span class="cin-res-go">Ir a Estática →</span></a></div>
     </sc-if>
     <sc-if value="{{retry}}" hint-placeholder-val="{{ false }}">
-      <p style="margin: 22px 0 0; padding: 12px 14px; border-radius: 8px; background: #FBF1DB; color: #6B4E00; font-size: 16px">Necesitas 2 de 3 para aprobar. Repasa las ideas clave e inténtalo otra vez.</p>
+      <div class="cin-res-lose"><strong>{{resTitle}}</strong><span>Sacaste {{score}} de {{total}} y necesitas {{pass}} para aprobar. Repasa los temas del Contenido y vuelve a intentarlo: ¡tú puedes!</span></div>
     </sc-if>
-    <div style="display: flex; justify-content: flex-end; margin-top: 18px">
-      <button type="button" onClick="{{reset}}" class="sb sb-l" style="background: #CFC7B4"><span style="min-height: 48px; padding: 0 22px; background: #FFFFFF; color: #0B2559; font: 600 16px 'Source Sans 3', sans-serif">Intentar de nuevo</span></button>
-    </div>
+    <div class="cin-ev-actions"><button type="button" onClick="{{reset}}" class="cin-btn-line">↻ Intentar de nuevo</button></div>
   </section>
   </div>
 
@@ -398,10 +384,16 @@ h1,h2,h3{font-family:'Josefin Sans',sans-serif;font-weight:700;margin:0}
 <script src="js/dc-lite.js"></script>
 <script>
 const QUIZ = [
-  { opts: ['40 N a la izquierda', '20 N a la derecha', '20 N a la izquierda', '0 N'], ok: 1, exp: 'ΣF = 30 − 10 = 20 N hacia la derecha, así que la caja acelera hacia la derecha.' },
-  { opts: ['0,5 m/s²', '2 m/s²', '10 m/s²', '200 m/s²'], ok: 1, exp: 'a = ΣF ÷ m = 20 ÷ 10 = 2 m/s². Con 20 kg sería la mitad: 1 m/s².' },
-  { opts: ['El doble', 'Cuatro veces mayor', 'La misma', 'La mitad'], ok: 1, exp: 'La fuerza centrípeta depende de v²: (2v)² = 4v², así que necesita cuatro veces más fuerza.' }
+  { tag: 'Fuerza neta', tc: 't-g', q: 'Sobre una caja actúan 30 N hacia la derecha y 10 N hacia la izquierda. ¿Cuánto vale la fuerza neta?', opts: ['40 N a la izquierda', '20 N a la derecha', '20 N a la izquierda', '0 N'], ok: 1, exp: 'ΣF = 30 − 10 = 20 N hacia la derecha, así que la caja acelera hacia la derecha.' },
+  { tag: 'Masa y peso', tc: 't-p', q: 'Una persona tiene una masa de 60 kg. ¿Cuánto pesa en la Tierra (g ≈ 9,8 m/s²)?', opts: ['60 N', '588 N', '96 N', '6 N'], ok: 1, exp: 'P = m·g = 60 × 9,8 = 588 N. Su masa sigue siendo 60 kg en cualquier lugar; lo que cambia es el peso.' },
+  { tag: '1.ª Ley', tc: 't-r', q: 'Cuando un bus frena de golpe, los pasajeros se van hacia adelante. ¿Qué lo explica?', opts: ['La inercia', 'La fuerza centrífuga', 'La acción y la reacción', 'La fricción del piso'], ok: 0, exp: 'El bus se detiene, pero el cuerpo tiende a seguir moviéndose: es la inercia (1.ª ley de Newton).' },
+  { tag: '2.ª Ley', tc: 't-g', q: 'Empujas una caja de 10 kg con una fuerza neta de 20 N. ¿Cuál es su aceleración?', opts: ['0,5 m/s²', '2 m/s²', '10 m/s²', '200 m/s²'], ok: 1, exp: 'a = ΣF ÷ m = 20 ÷ 10 = 2 m/s². Con 20 kg sería la mitad: 1 m/s².' },
+  { tag: '3.ª Ley', tc: 't-p', q: 'La acción y la reacción de la tercera ley de Newton no se anulan entre sí porque…', opts: ['Tienen distinta magnitud', 'Actúan sobre cuerpos distintos', 'Ocurren en momentos distintos', 'Una de las dos es siempre más débil'], ok: 1, exp: 'Forman un par de igual magnitud y sentido contrario, pero cada una actúa sobre un cuerpo diferente, así que nunca se anulan.' },
+  { tag: 'Diagrama de cuerpo libre', tc: 't-r', q: '¿Qué se dibuja en un diagrama de cuerpo libre?', opts: ['Solo la fuerza más grande', 'Solo el peso del objeto', 'Todas las fuerzas que actúan sobre el cuerpo aislado, como flechas', 'Las fuerzas que el cuerpo ejerce sobre otros objetos'], ok: 2, exp: 'Se aísla el cuerpo y se dibujan, como flechas, todas las fuerzas que actúan sobre él.' },
+  { tag: 'Fricción', tc: 't-g', q: 'Una caja se desliza sobre una superficie con μ = 0,5 y la fuerza normal vale 100 N. ¿Cuánto vale la fricción (f = μ·N)?', opts: ['5 N', '200 N', '50 N', '100 N'], ok: 2, exp: 'f = μ·N = 0,5 × 100 = 50 N, y se opone al deslizamiento.' },
+  { tag: 'Movimiento circular', tc: 't-p', q: 'Un auto toma la misma curva al doble de velocidad. ¿Cuánto mayor debe ser la fuerza centrípeta?', opts: ['El doble', 'Cuatro veces mayor', 'La misma', 'La mitad'], ok: 1, exp: 'La fuerza centrípeta depende de v²: (2v)² = 4v², así que necesita cuatro veces más fuerza.' }
 ];
+const PASS = 5;
 const BTN = 'min-height: 44px; padding: 0 18px; border-radius: 6px; font: 600 16px "Source Sans 3", sans-serif; cursor: pointer; ';
 const TOGGLES = ["c1", "c2", "c3", "e4", "c5", "e6", "e7", "c8"];
 const ZOOM = {"eq": ["assets/din_equilibradas.png", "Dos fuerzas de 20 N en sentidos opuestos: la caja no acelera"], "deseq": ["assets/din_desequilibradas.png", "10 N a la izquierda y 30 N a la derecha: fuerza neta de 20 N a la derecha"], "info": ["assets/din_infografia.png", "Infografía Las fuerzas en acción: tipos de fuerzas, diagrama de cuerpo libre, cinco pasos y coeficientes de fricción"], "plano": ["assets/din_plano.png", "Diagrama de cuerpo libre de un bloque sobre un plano inclinado"], "gif": ["assets/din_circular.gif", "Animación: una pelota gira atada a una cuerda y, al romperse la cuerda, sale en línea recta"], "afiche": ["assets/din_afiche.png", "Afiche Las 3 leyes de Newton con ejemplos cotidianos"]};
@@ -463,7 +455,7 @@ class Component extends DCLogic {
     super(props);
     let st = 1;
     try { if (window.location.hash === '#evaluacion') st = 4; } catch (e) {}
-    this.state = { menuOpen: false, picks: [null, null, null], step: st, idea: 0, open: {}, zoom: null,
+    this.state = { menuOpen: false, picks: [null, null, null, null, null, null, null, null], step: st, idea: 0, open: {}, zoom: null,
       visited: { [st]: true }, seen: { 0: true }, fz: 0, lab: Object.assign({}, LAB_INIT), playing: false };
   }
   componentWillUnmount() { if (this.timer) clearInterval(this.timer); }
@@ -497,18 +489,31 @@ class Component extends DCLogic {
     const picks = s.picks;
     const score = picks.filter((p, q) => p === QUIZ[q].ok).length;
     const done = picks.every((p) => p !== null);
-    const opts = (q) => QUIZ[q].opts.map((label, i) => {
+    const LET = ['A', 'B', 'C', 'D'];
+    const qs = QUIZ.map((Q, q) => {
       const answered = picks[q] !== null;
-      let st = 'border: 2px solid #0B2559; background: #FFFFFF; color: #0B2559';
-      if (answered && i === QUIZ[q].ok) st = 'border: 2px solid #1E7A4F; background: #E6F4EC; color: #14532D';
-      else if (answered && i === picks[q]) st = 'border: 2px solid #B3261E; background: #FBEAE8; color: #7F1D1D';
-      return { label, pick: () => this.pick(q, i), style: BTN + st };
+      const right = picks[q] === Q.ok;
+      return {
+        n: q + 1, tag: Q.tag, tc: 'cin-tagp ' + Q.tc, text: Q.q,
+        card: 'cin-qc' + (answered ? (right ? ' good' : ' bad') : ''),
+        opts: Q.opts.map((label, i) => {
+          let cls = 'cin-eo';
+          let mark = '';
+          if (answered && i === Q.ok) { cls += ' ok'; mark = '✓'; }
+          else if (answered && i === picks[q]) { cls += ' no'; mark = '✗'; }
+          return { label, letter: mark || LET[i], pick: () => this.pick(q, i), cls, dis: answered ? 'true' : 'false' };
+        }),
+        show: answered,
+        fbcls: 'cin-fb ' + (right ? 'cin-fb-ok' : 'cin-fb-no'),
+        fbhead: right ? '¡Correcto!' : 'Respuesta correcta: ' + Q.opts[Q.ok] + '.',
+        fbtext: Q.exp
+      };
     });
-    const fb = (q) => {
-      const right = picks[q] === QUIZ[q].ok;
-      return { show: picks[q] !== null, text: (right ? '¡Correcto! ' : 'Casi. ') + QUIZ[q].exp,
-        style: 'margin: 10px 0 0; padding: 10px 14px; border-radius: 8px; font-size: 16px; ' + (right ? 'background: #E6F4EC; color: #14532D' : 'background: #FBEAE8; color: #7F1D1D') };
-    };
+    const answeredN = picks.filter((p) => p !== null).length;
+    const ratio = score / QUIZ.length;
+    const nStars = !done || score < PASS ? 0 : score === QUIZ.length ? 3 : score >= 7 ? 2 : 1;
+    const stars = [1, 2, 3].map((n) => ({ cls: 'cin-star' + (n <= nStars ? ' on' : '') }));
+    const resTitle = !done ? '' : score === QUIZ.length ? '¡Perfecto! Dominas la dinámica' : score >= 7 ? '¡Muy bien! Casi perfecto' : score >= PASS ? '¡Aprobaste Dinámica!' : 'Casi lo logras';
     const tabBase = 'display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; border-radius: 999px; border: 2px solid #0B2559; font: 700 17px "Source Sans 3", sans-serif; cursor: pointer; ';
     const subBase = 'min-height: 44px; padding: 0 16px; border-radius: 10px; border: 2px solid #0B2559; font: 700 16px "Source Sans 3", sans-serif; cursor: pointer; ';
     const V = { pv: {}, rv: {}, tg: {}, rt: {}, rs: {}, zm: {} };
@@ -551,12 +556,12 @@ class Component extends DCLogic {
       labPlayTxt: s.playing ? '❚❚ Pausar' : '▶ Reproducir',
       menuOpen: s.menuOpen,
       toggleMenu: () => this.setState({ menuOpen: !s.menuOpen }),
-      q0: opts(0), q1: opts(1), q2: opts(2),
-      f0: fb(0), f1: fb(1), f2: fb(2),
+      qs, stars, resTitle, total: QUIZ.length, pass: PASS, answeredN,
+      evw: 'width: ' + Math.round(100 * answeredN / QUIZ.length) + '%',
       score,
-      won: done && score >= 2,
-      retry: done && score < 2,
-      reset: () => this.setState({ picks: [null, null, null] }),
+      won: done && score >= PASS,
+      retry: done && score < PASS,
+      reset: () => this.setState({ picks: QUIZ.map(() => null) }, () => this.scrollTo('evaluacion')),
       zoomOn: !!z, zoomSrc: z ? z[0] : '', zoomAlt: z ? z[1] : '',
       closeZoom: () => this.setState({ zoom: null })
     });
