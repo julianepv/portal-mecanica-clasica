@@ -194,3 +194,32 @@
 .cin-extra{font-size:17px;line-height:1.5;color:#1F2E4D}
 .cin-quiz2 .cin-btn-line{margin-top:6px}
 .cin-cmp{margin:12px 0 22px}
+
+/* Cinemática · tema 5 · Gráficas */
+.cin-gr2{margin-bottom:8px}
+.cin-gcard{display:flex;gap:16px;align-items:flex-start}
+.cin-gcard img{flex:none;width:44%;max-width:260px;height:230px;object-fit:cover;object-position:top;border-radius:12px;background:#1E1943}
+.cin-gcard>div{display:flex;flex-direction:column;gap:10px;align-items:flex-start;min-width:0}
+.cin-gcard p{font-size:16px!important}
+.cin-gtag{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:10px;background:#FBF1DB;font:700 19px 'Source Sans 3',sans-serif;color:#0B2559}
+.cin-tic{width:26px;height:26px}
+.cin-reglas{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.cin-regla{display:flex;gap:14px;align-items:center;padding:14px 16px;border:2px solid;border-radius:14px}
+.cin-regla h5{margin:0 0 4px;font:700 19px 'Source Sans 3',sans-serif;color:#0B2559}
+.cin-regla p{margin:0;font-size:16px;line-height:1.4;color:#1F2E4D}
+.cin-ax{flex:none;width:68px;height:68px}
+.r-p{background:#F1EAFD;border-color:#D8C8F7}.r-y{background:#FEF3D6;border-color:#F1D488}.r-g{background:#E3F6EE;border-color:#A9E3CB}
+.cin-scroll{overflow-x:auto}
+.cin-pat{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border:2px solid #0B2559;border-radius:12px;background:#fff}
+.cin-pat th{padding:10px 16px;text-align:left;font-size:18px;color:#0B2559}
+.cin-pat thead th{background:#0B2559;color:#fff}
+.cin-pat td{padding:10px 16px;font-size:17px;color:#1F2E4D}
+.cin-pat tbody tr+tr>*{border-top:1px solid #DCE2EE}
+.cin-cuid{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:20px 0;padding:14px 22px;border:2px solid #F1D488;border-radius:14px;background:#FEF3D6}
+.cin-warn{flex:none;width:46px;height:46px}
+.cin-cuid strong{font-size:26px;color:#0B2559}
+.cin-cuid-sep{align-self:stretch;width:2px;background:#E0A526;opacity:.6}
+.cin-cuid p{flex:1 1 260px;margin:0;font-size:18px;line-height:1.45;color:#1F2E4D}
+@media (max-width:700px){.cin-gcard{flex-direction:column}.cin-gcard img{width:100%;max-width:none}}
+.cin-sec{margin-top:26px}
+.cin-gcard img[src$=".gif"]{object-fit:contain;object-position:center}
