@@ -24,6 +24,7 @@ h1,h2,h3{font-family:'Josefin Sans',sans-serif;font-weight:700;margin:0}
 .t{border-collapse:separate;border-spacing:0;overflow:clip;border:2px solid #0B2559;border-radius:12px;background:#FFFFFF}
 </style>
 <style>img,video,iframe{max-width:100%}@media (max-width:700px){[role=tablist]{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}[role=tablist] button{flex:none}}</style>
+<link rel="stylesheet" href="css/cinematica.css">
 </head>
 <body>
 <div id="app"></div>
@@ -97,24 +98,49 @@ h1,h2,h3{font-family:'Josefin Sans',sans-serif;font-weight:700;margin:0}
 <main style="max-width: 1760px; margin: 0 auto; padding: 36px 24px 56px; display: flex; flex-direction: column; gap: 32px; zoom: {{zoomMain}}">
 
   <div style="{{pv.s1}}">
-  <section aria-labelledby="h1s">
-    <p style="margin: 0 0 4px; font-size: 15px; font-weight: 700; letter-spacing: 0.1em; color: #8A6A12">PASO 1</p>
-    <h2 id="h1s" style="font-size: 34px; margin-bottom: 16px">Presentación</h2>
-<p style="margin: 0 0 14px; font-size: 18px; line-height: 1.6; color: #1F2E4D">La <strong>cinemática</strong> es la primera rama de la mecánica clásica. Se encarga de describir cómo se mueve un cuerpo: dónde está, qué tan rápido va y cómo cambia su velocidad, sin preguntarse todavía qué causa ese movimiento. Por eso empezamos con ella: antes de explicar por qué algo se mueve, primero hay que aprender a describirlo.</p><div style="display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start"><div style="flex: 2 1 560px; min-width: 0"><div style="display: flex; flex-direction: column; gap: 12px">
-        <div style="position: relative; border-radius: 14px; overflow: hidden; border: 3px solid #E0A526; background: #0B2559">
-          <video id="vid1" controls="" playsinline="" preload="metadata" poster="assets/cin_video_portada.jpg" aria-label="Cinemática: del MRU al tiro parabólico" style="width: 100%; aspect-ratio: 16 / 9; display: block; background: #0B2559"><source src="assets/video_cinematica.mp4" type="video/mp4"></video>
-          <span style="position: absolute; left: 14px; top: 14px; padding: 4px 12px; border-radius: 999px; background: #E0A526; color: #0B2559; font-size: 14px; font-weight: 700; pointer-events: none">VIDEO · 1:13</span>
+  <section class="cin-pres" aria-labelledby="h1s">
+    <svg class="cin-deco cin-deco-top" viewBox="0 0 320 220" aria-hidden="true" focusable="false"><path d="M320 0 L320 60 Q250 40 190 0Z" fill="#0B2559"/><path d="M130 0 Q250 50 320 190" fill="none" stroke="#F6C453" stroke-width="14" stroke-linecap="round"/><path d="M185 0 Q285 40 320 120" fill="none" stroke="#0B2559" stroke-width="10" stroke-linecap="round" opacity=".12"/></svg><svg class="cin-deco cin-deco-bot" viewBox="0 0 220 260" aria-hidden="true" focusable="false"><path d="M220 260 L220 90 Q190 200 90 260Z" fill="#0B2559"/><path d="M220 40 Q215 180 60 260" fill="none" stroke="#F6C453" stroke-width="14" stroke-linecap="round"/></svg>
+    <header class="cin-head">
+      <div class="cin-head-text">
+        <p class="cin-kicker">MECÁNICA CLÁSICA · MÓDULO 01</p>
+        <h2 id="h1s" class="cin-titulo">Introducción a la <mark class="cin-mark">cinemática</mark></h2>
+        <p class="cin-intro">La <strong>cinemática</strong> es la rama de la mecánica clásica que estudia el movimiento de los cuerpos sin considerar las causas que lo producen. En este módulo exploraremos sus conceptos fundamentales y su aplicación en situaciones cotidianas.</p>
+      </div>
+      <svg class="cin-pelotas" viewBox="0 0 520 240" aria-hidden="true" focusable="false"><defs><radialGradient id="cin-sh"><stop offset="0" stop-color="#0B2559" stop-opacity=".35"/><stop offset="1" stop-color="#0B2559" stop-opacity="0"/></radialGradient></defs><ellipse cx="270" cy="228" rx="250" ry="10" fill="url(#cin-sh)"/><path d="M30 205 Q250 -60 470 205" fill="none" stroke="#E0A526" stroke-width="5" stroke-dasharray="3 14" stroke-linecap="round"/><g opacity="0.55"><circle cx="30" cy="201" r="22" fill="#FFFFFF" stroke="#0B2559" stroke-width="2.0"/><polygon points="30.0,193.5 37.1,198.7 34.4,207.1 25.6,207.1 22.9,198.7" fill="#0B2559"/><line x1="30.0" y1="193.1" x2="30.0" y2="180.8" stroke="#0B2559" stroke-width="1.5"/><line x1="37.5" y1="198.6" x2="49.2" y2="194.7" stroke="#0B2559" stroke-width="1.5"/><line x1="34.7" y1="207.4" x2="41.9" y2="217.4" stroke="#0B2559" stroke-width="1.5"/><line x1="25.3" y1="207.4" x2="18.1" y2="217.4" stroke="#0B2559" stroke-width="1.5"/><line x1="22.5" y1="198.6" x2="10.8" y2="194.7" stroke="#0B2559" stroke-width="1.5"/></g><g opacity="0.7"><circle cx="118" cy="116" r="26" fill="#FFFFFF" stroke="#0B2559" stroke-width="2.3"/><polygon points="118.0,107.2 126.4,113.3 123.2,123.2 112.8,123.2 109.6,113.3" fill="#0B2559"/><line x1="118.0" y1="106.6" x2="118.0" y2="92.1" stroke="#0B2559" stroke-width="1.8"/><line x1="126.9" y1="113.1" x2="140.7" y2="108.6" stroke="#0B2559" stroke-width="1.8"/><line x1="123.5" y1="123.6" x2="132.1" y2="135.4" stroke="#0B2559" stroke-width="1.8"/><line x1="112.5" y1="123.6" x2="103.9" y2="135.4" stroke="#0B2559" stroke-width="1.8"/><line x1="109.1" y1="113.1" x2="95.3" y2="108.6" stroke="#0B2559" stroke-width="1.8"/></g><g opacity="0.85"><circle cx="206" cy="74" r="29" fill="#FFFFFF" stroke="#0B2559" stroke-width="2.6"/><polygon points="206.0,64.1 215.4,71.0 211.8,82.0 200.2,82.0 196.6,71.0" fill="#0B2559"/><line x1="206.0" y1="63.6" x2="206.0" y2="47.3" stroke="#0B2559" stroke-width="2.0"/><line x1="215.9" y1="70.8" x2="231.4" y2="65.8" stroke="#0B2559" stroke-width="2.0"/><line x1="212.1" y1="82.4" x2="221.7" y2="95.6" stroke="#0B2559" stroke-width="2.0"/><line x1="199.9" y1="82.4" x2="190.3" y2="95.6" stroke="#0B2559" stroke-width="2.0"/><line x1="196.1" y1="70.8" x2="180.6" y2="65.8" stroke="#0B2559" stroke-width="2.0"/></g><g opacity="0.95"><circle cx="303" cy="76" r="32" fill="#FFFFFF" stroke="#0B2559" stroke-width="2.9"/><polygon points="303.0,65.1 313.3,72.6 309.4,84.8 296.6,84.8 292.7,72.6" fill="#0B2559"/><line x1="303.0" y1="64.5" x2="303.0" y2="46.6" stroke="#0B2559" stroke-width="2.2"/><line x1="314.0" y1="72.4" x2="331.0" y2="66.9" stroke="#0B2559" stroke-width="2.2"/><line x1="309.8" y1="85.3" x2="320.3" y2="99.8" stroke="#0B2559" stroke-width="2.2"/><line x1="296.2" y1="85.3" x2="285.7" y2="99.8" stroke="#0B2559" stroke-width="2.2"/><line x1="292.0" y1="72.4" x2="275.0" y2="66.9" stroke="#0B2559" stroke-width="2.2"/></g><g opacity="1"><circle cx="382" cy="116" r="36" fill="#FFFFFF" stroke="#0B2559" stroke-width="3.2"/><polygon points="382.0,103.8 393.6,112.2 389.2,125.9 374.8,125.9 370.4,112.2" fill="#0B2559"/><line x1="382.0" y1="103.0" x2="382.0" y2="82.9" stroke="#0B2559" stroke-width="2.5"/><line x1="394.3" y1="112.0" x2="413.5" y2="105.8" stroke="#0B2559" stroke-width="2.5"/><line x1="389.6" y1="126.5" x2="401.5" y2="142.8" stroke="#0B2559" stroke-width="2.5"/><line x1="374.4" y1="126.5" x2="362.5" y2="142.8" stroke="#0B2559" stroke-width="2.5"/><line x1="369.7" y1="112.0" x2="350.5" y2="105.8" stroke="#0B2559" stroke-width="2.5"/></g><g opacity="1"><circle cx="470" cy="187" r="44" fill="#FFFFFF" stroke="#0B2559" stroke-width="4.0"/><polygon points="470.0,172.0 484.2,182.4 478.8,199.1 461.2,199.1 455.8,182.4" fill="#0B2559"/><line x1="470.0" y1="171.2" x2="470.0" y2="146.5" stroke="#0B2559" stroke-width="3.1"/><line x1="485.1" y1="182.1" x2="508.5" y2="174.5" stroke="#0B2559" stroke-width="3.1"/><line x1="479.3" y1="199.8" x2="493.8" y2="219.7" stroke="#0B2559" stroke-width="3.1"/><line x1="460.7" y1="199.8" x2="446.2" y2="219.7" stroke="#0B2559" stroke-width="3.1"/><line x1="454.9" y1="182.1" x2="431.5" y2="174.5" stroke="#0B2559" stroke-width="3.1"/></g></svg>
+    </header>
+    <div class="cin-grid">
+      <article class="cin-card" aria-labelledby="cin-t-video">
+        <h3 class="cin-card-h" id="cin-t-video"><svg class="cin-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#0B2559"/><path d="M10 7.5v9l7-4.5z" fill="#FFFFFF"/></svg>Introducción audiovisual</h3>
+        <div class="cin-media cin-media-video">
+          <video id="vid1" controls playsinline preload="metadata" poster="assets/cin_video_portada.jpg" aria-label="Cinemática: del MRU al tiro parabólico"><source src="assets/video_cinematica.mp4" type="video/mp4"></video>
         </div>
-        <div style="padding: 16px 18px; background: #FFFFFF; border: 2px solid #0B2559; border-radius: 12px">
-          <strong style="font-size: 19px">Cinemática: del MRU al tiro parabólico</strong>
-          <p style="margin: 4px 0 0; font-size: 16px; color: #1F2E4D">Animación de 73 segundos con música: qué estudia la cinemática, el MRU, el MRUV con su gráfica velocidad–tiempo, la caída libre y el tiro parabólico.</p>
+        <div class="cin-card-body">
+          <h4 class="cin-card-t">Del MRU al tiro parabólico</h4>
+          <p class="cin-card-p">Conoce los principales tipos de movimiento mediante una explicación animada.</p>
+          <span class="cin-chip"><svg class="cin-ico-sm" viewBox="0 0 24 24" fill="none" stroke="#6B7A99" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>1 min 13 s</span>
         </div>
-      </div></div><div style="flex: 1 1 320px; min-width: 0"><figure style="margin: 0 0 18px; padding: 12px; background: #FFFFFF; border: 2px solid #0B2559; border-radius: 12px">
-          <img src="assets/cin_mapa.png" alt="Mapa conceptual La cinemática de un vistazo" style="width: 100%; height: 330px; object-fit: contain; object-position: top; border-radius: 8px; display: block; background: #F4F6FB">
-          <figcaption style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 10px"><span style="font-size: 16px; color: #1F2E4D">Mapa conceptual: la cinemática de un vistazo</span><button type="button" onClick="{{zm.mapa}}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 2px solid #0B2559; background: #FFFFFF; color: #0B2559; font: 700 15px 'Source Sans 3', sans-serif; cursor: pointer">Ampliar <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg></button></figcaption>
-        </figure></div></div>
+      </article>
+      <article class="cin-card" aria-labelledby="cin-t-mapa">
+        <h3 class="cin-card-h" id="cin-t-mapa"><svg class="cin-ico" viewBox="0 0 24 24" fill="none" stroke="#0B2559" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.6"/><circle cx="5" cy="19" r="2.6"/><circle cx="19" cy="19" r="2.6"/><path d="M12 7.6V13M12 13l-6 3.8M12 13l6 3.8"/></svg>Recurso visual</h3>
+        <div class="cin-media cin-media-mapa">
+          <img src="assets/cin_mapa.png" alt="Mapa conceptual La cinemática de un vistazo" loading="lazy" decoding="async">
+        </div>
+        <div class="cin-card-body cin-card-body-row">
+          <div>
+            <h4 class="cin-card-t">La cinemática de un vistazo</h4>
+            <p class="cin-card-p">Identifica cómo se relacionan los conceptos fundamentales del movimiento.</p>
+          </div>
+          <button type="button" class="cin-btn-line" onClick="{{zm.mapa}}">Ver mapa ampliado <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+        </div>
+      </article>
+    </div>
+    <aside class="cin-start" aria-label="Comienza tu recorrido">
+      <span class="cin-start-ico"><svg class="cin-book" viewBox="0 0 64 64" fill="none" stroke="#0B2559" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 16c-6-5-16-6-24-4v36c8-2 18-1 24 4 6-5 16-6 24-4V12c-8-2-18-1-24 4z"/><path d="M32 16v36"/></svg></span>
+      <span class="cin-start-sep" aria-hidden="true"></span>
+      <div class="cin-start-text"><p class="cin-start-t">¡Comienza tu recorrido!</p><p class="cin-start-p">Continúa con los fundamentos de la cinemática.</p></div>
+      <button type="button" class="sb cin-start-btn" onClick="{{go2}}"><span>Ir al contenido <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+    </aside>
   </section>
-  <div style="display: flex; justify-content: flex-end; margin-top: 26px"><button type="button" onClick="{{go2}}" class="sb" style="background: #2C4682"><span style="min-height: 50px; padding: 0 24px; background: #0B2559; color: #E0A526; font: 700 17px 'Source Sans 3', sans-serif">Siguiente paso: Contenido →</span></button></div>
   </div>
 
   <div style="{{pv.s2}}">
