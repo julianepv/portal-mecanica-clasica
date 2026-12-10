@@ -345,3 +345,11 @@
 .cin-ev-qs{display:flex;flex-direction:column;gap:18px}
 .cin-ev-qs>div{padding:16px 20px;border:2px solid #E3E9F4;border-radius:14px;background:#FAFBFE}
 .cin-ev-q{margin:0 0 12px;font-size:20px;font-weight:700;color:#0B2559}
+.cin-pgrid{align-items:start}
+.cin-mis{position:sticky;top:12px}
+.cin-mis-m{margin-top:14px}
+.cin-guia{margin-top:14px;padding:12px 14px;border-radius:12px;background:#FBF1DB;border-left:5px solid #E0A526}
+.cin-guia strong{display:block;margin-bottom:4px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:#8A6A12}
+.cin-guia p{margin:0;font-size:16px;line-height:1.4;color:#1F2E4D}
+.cin-guia-t{background:#EEF4FD;border-left-color:#2F6FDE}
+.cin-guia-t strong{color:#1E4DB7}
