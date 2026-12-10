@@ -245,3 +245,30 @@
 .cin-conv>div>strong{display:block}
 .cin-conv ul{font-size:18px}
 .cin-conv li{margin:0}
+
+/* Cinemática · temas 8 y 9 */
+.cin-dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:20px}
+.cin-dcard{display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px 16px 18px;text-align:center;border:2px solid;border-radius:16px}
+.cin-dcard p{margin:0;font-size:17px;line-height:1.4;color:#1F2E4D}
+.cin-dia{width:100%;max-width:210px;height:auto}
+.cin-dtag{padding:5px 22px;border-radius:999px;font:700 21px 'Source Sans 3',sans-serif;color:#0B2559}
+.d-b{background:#EAF1FD;border-color:#CBDAF6}.d-b .cin-dtag{background:#D5E2FA}
+.d-r{background:#FDECEF;border-color:#F2C3CD}.d-r .cin-dtag{background:#F9D3DB}
+.d-y{background:#FEF3D6;border-color:#F1D488}.d-y .cin-dtag{background:#FBE29A}
+.d-p{background:#F1EEFC;border-color:#D8D0F5}.d-p .cin-dtag{background:#DDD6F8}
+.cin-sabias{margin:0 0 18px;padding:14px 20px;border:2px dashed #C9A04A;border-radius:14px;background:#FFFDF6}
+.cin-sabias strong{font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:#8A6A12}
+.cin-sabias p{margin:4px 0 0;font-size:18px;line-height:1.5;color:#0B2559}
+.cin-callout-ic{display:flex;align-items:center;gap:18px}
+.cin-callout-ic .cin-ico{width:52px;height:52px}
+.cin-ideas{display:flex;align-items:center;gap:20px;padding:18px 24px;background:#F4F1FD;border:2px solid #E3DEF7;border-radius:18px}
+.cin-clipb{flex:none;width:150px;height:auto}
+.cin-ideas-sep{align-self:stretch;width:2px;background:#C9CDE0}
+.cin-ideas ul{flex:1;margin:0;padding:0;list-style:none}
+.cin-ideas li{display:flex;align-items:flex-start;gap:12px;margin:0 0 8px;font-size:18px;line-height:1.45;color:#1F2E4D}
+.cin-ck{flex:none;width:26px;height:26px;margin-top:1px}
+.cin-mapa-f figure{margin:0!important;padding:12px!important;background:#fff!important;border:2px solid #E3E9F4!important;border-radius:14px!important}
+.cin-glos th[scope=row]{font-size:19px}
+.cin-glos tbody th{width:26%}
+.cin-refs{margin:16px 0 0;font-size:15px;line-height:1.5;color:#4A5878;word-break:break-word}
+@media (max-width:760px){.cin-ideas{flex-direction:column;align-items:flex-start}.cin-ideas-sep,.cin-clipb{display:none}}
