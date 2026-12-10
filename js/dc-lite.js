@@ -117,6 +117,7 @@
         childrenOnly: true,
         onBeforeElUpdated: function (from, to) {
           from.__h = to.__h;
+          if (from.tagName === 'SELECT') return false; // conserva la opción elegida por la persona
           return true;
         }
       });
