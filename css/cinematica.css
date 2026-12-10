@@ -366,3 +366,4 @@
 .cin-mis .cin-mnum{margin-top:2px}
 .cin-mis .cin-chk{margin-top:2px}
 .cin-pgrid{grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr)}
+.cin-pg.right{border-color:#14532D;background:#E6F4EC;box-shadow:0 0 0 3px #7FD1A5}

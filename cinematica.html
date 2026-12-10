@@ -342,7 +342,7 @@ h1,h2,h3{font-family:'Josefin Sans',sans-serif;font-weight:700;margin:0}
       <div class="cin-adic-q"><p>Una bicicleta se mueve con velocidad constante de 5 m/s durante 8 s. ¿Qué distancia recorre?</p><label class="cin-adic-in"><input type="text" inputmode="decimal" autocomplete="off" placeholder="Ingresa tu respuesta" value="{{pa.v}}" onChange="{{pa.set}}" aria-label="Distancia en metros"><span>m</span></label></div>
       <div class="cin-adic-q cin-adic-g"><p>Selecciona la gráfica de posición–tiempo que corresponde al movimiento.</p><div class="cin-pgs" role="radiogroup" aria-label="Gráficas posición–tiempo"><button type="button" role="radio" class="{{pg.c1}}" aria-checked="{{pg.a1}}" aria-label="Recta inclinada" onClick="{{pg.s1}}"><svg viewBox="0 0 80 70" class="cin-pg-svg" aria-hidden="true"><path d="M12 6v54h62" fill="none" stroke="#0B2559" stroke-width="2.5" stroke-linecap="round"/><path d="M14 56L70 14" stroke="#2F6FDE" stroke-width="3.5" stroke-linecap="round" fill="none"/></svg></button><button type="button" role="radio" class="{{pg.c2}}" aria-checked="{{pg.a2}}" aria-label="Curva" onClick="{{pg.s2}}"><svg viewBox="0 0 80 70" class="cin-pg-svg" aria-hidden="true"><path d="M12 6v54h62" fill="none" stroke="#0B2559" stroke-width="2.5" stroke-linecap="round"/><path d="M14 56Q50 54 70 12" stroke="#2F6FDE" stroke-width="3.5" stroke-linecap="round" fill="none"/></svg></button><button type="button" role="radio" class="{{pg.c3}}" aria-checked="{{pg.a3}}" aria-label="Recta horizontal" onClick="{{pg.s3}}"><svg viewBox="0 0 80 70" class="cin-pg-svg" aria-hidden="true"><path d="M12 6v54h62" fill="none" stroke="#0B2559" stroke-width="2.5" stroke-linecap="round"/><path d="M14 34H70" stroke="#2F6FDE" stroke-width="3.5" stroke-linecap="round" fill="none"/></svg></button></div></div>
       <button type="button" class="sb cin-q2btn" onClick="{{pa.check}}"><span>✓ Comprobar respuesta</span></button>
-      <div class="cin-adic-fb" aria-live="polite"><sc-if value="{{pa.good}}" hint-placeholder-val="{{ false }}"><p class="cin-fb cin-fb-ok"><strong>¡Muy bien!</strong> 5 m/s × 8 s = 40 m, y con velocidad constante la gráfica x–t es una recta inclinada.</p></sc-if><sc-if value="{{pa.bad}}" hint-placeholder-val="{{ false }}"><p class="cin-fb cin-fb-no"><strong>Revisa tus respuestas.</strong> Distancia = velocidad × tiempo. Con velocidad constante, la posición cambia de forma uniforme.</p></sc-if></div></section>
+      <div class="cin-adic-fb" aria-live="polite"><sc-if value="{{pa.good}}" hint-placeholder-val="{{ false }}"><p class="cin-fb cin-fb-ok"><strong>¡Muy bien!</strong> 5 m/s × 8 s = 40 m, y con velocidad constante la gráfica x–t es una recta inclinada.</p></sc-if><sc-if value="{{pa.bad}}" hint-placeholder-val="{{ false }}"><p class="cin-fb cin-fb-no"><strong>No es esa. Esta es la respuesta correcta:</strong> distancia = velocidad × tiempo = 5 m/s × 8 s = <strong>40 m</strong>. Como la velocidad es constante, la gráfica de posición–tiempo es una <strong>recta inclinada</strong> (la primera, marcada en verde). Ya puedes continuar.</p></sc-if></div></section>
   </section>
   <div style="display: flex; justify-content: flex-end; margin-top: 26px"><button type="button" onClick="{{go4}}" class="sb" style="background: #2C4682"><span style="min-height: 50px; padding: 0 24px; background: #0B2559; color: #E0A526; font: 700 17px 'Source Sans 3', sans-serif">Siguiente paso: Evaluación →</span></button></div>
   </div>
@@ -562,6 +562,7 @@ class Component extends DCLogic {
         v1: 'En el MRUA la velocidad cambia de manera uniforme: recta inclinada.',
         a0: 'En el MRU la aceleración es cero: la gráfica a–t es una recta horizontal sobre el eje.',
         a1: 'En el MRUA la aceleración es constante y distinta de cero: recta horizontal.' };
+      const LBL = { hz0: 'recta horizontal en cero', hzn: 'recta horizontal (distinta de cero)', inc: 'recta inclinada', cur: 'curva (parábola)' };
       V.rg = {}; let okN = 0;
       Object.keys(ANS).forEach((k) => {
         const v = s.rg[k] || '';
@@ -570,9 +571,9 @@ class Component extends DCLogic {
         V.rg[k] = {
           id: 'sel-' + k + '-' + s.rn,
           set: (e) => this.setState({ rg: Object.assign({}, this.state.rg, { [k]: e.target.value }), rchk: false }),
-          cls: 'cin-rf' + (s.rchk ? (!v ? '' : good ? ' ok' : ' no') : ''),
-          head: !s.rchk ? '' : !v ? 'Elige una opción.' : good ? '✓ Correcto.' : '✗ Revisa tu respuesta.',
-          exp: s.rchk && v ? EXP[k] : '' };
+          cls: 'cin-rf' + (s.rchk ? (good ? ' ok' : ' no') : ''),
+          head: !s.rchk ? '' : !v ? 'Sin responder.' : good ? '✓ Correcto.' : '✗ Revisa tu respuesta.',
+          exp: s.rchk ? (good ? '' : 'La respuesta correcta es: ' + LBL[ANS[k]] + '. ') + EXP[k] : '' };
       });
       V.rs2 = {
         count: s.rchk ? okN + ' de 6 respuestas correctas.' : 'Completa las 6 respuestas y compruébalas.',
@@ -592,7 +593,7 @@ class Component extends DCLogic {
         good: s.pchk && pOk, bad: s.pchk && !pOk };
       V.pg = {};
       [1, 2, 3].forEach((n) => {
-        V.pg['c' + n] = 'cin-pg' + (s.pg === n ? ' on' : '');
+        V.pg['c' + n] = 'cin-pg' + (s.pg === n ? ' on' : '') + (s.pchk && !pOk && n === 1 ? ' right' : '');
         V.pg['a' + n] = s.pg === n ? 'true' : 'false';
         V.pg['s' + n] = () => this.setState({ pg: n, pchk: false });
       });
