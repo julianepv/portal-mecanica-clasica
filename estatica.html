@@ -35,7 +35,7 @@
         </div>
       </sc-if>
     </div><span class="e7" aria-hidden="true">•</span>
-    <button class="e13" type="button" onClick="{{go6}}">ACTIVIDAD</button>
+    <button class="e13" type="button" onClick="{{goAct}}">ACTIVIDAD</button>
   </nav>
 </header>
 <div class="e14">
@@ -283,7 +283,21 @@
   <circle cx="260" cy="182" r="9" fill="#E0A526" stroke="#0B2559" stroke-width="3"></circle></g></g>
 </svg></div>
 </div>
-</div><div class="es-wg"><div class="es-wg-t"><span class="es-wg-tag">ACTIVIDAD · QUIZ INTERACTIVO</span><h3>Juega y repasa la Estática</h3><p>Responde el quiz de <strong>Wayground</strong> aquí mismo, sin salir del portal. <strong>Cómo se juega:</strong> lee cada pregunta, elige una opción y verás enseguida si acertaste. Repasa en el <strong>Contenido</strong> lo que falles y vuelve a intentarlo.</p></div><div class="es-wg-f"><iframe src="https://wayground.com/embed/quiz/6b1ae9b1509706e587c69351" title="Quiz de Estática en Wayground" loading="lazy" allowfullscreen allow="fullscreen; clipboard-write"></iframe></div></div></section>
+</div><section id="actividad" class="cin-prac es-act" aria-labelledby="acth" style="margin:18px 0 32px">
+    <p class="cin-kick">ACTIVIDAD</p>
+    <h2 id="acth" class="cin-h3">Actividad: quiz de Estática</h2>
+    <article class="cin-caso" aria-labelledby="actcaso">
+      <p class="cin-kick">CASO PARA RESOLVER</p>
+      <h3 id="actcaso">¿Dominas el equilibrio de fuerzas y de momentos?</h3>
+      <p>Ahora vas a <strong>poner a prueba</strong> lo que aprendiste en Estática con un <strong>quiz interactivo de Wayground</strong>, aquí mismo en el portal. Las preguntas tratan del equilibrio (<strong>ΣF = 0</strong>), el momento de una fuerza (<strong>τ = F × d</strong>), el centro de gravedad y las palancas.</p>
+      <p class="cin-caso-r"><strong>Tu tarea:</strong> hacer las 3 misiones de la derecha mientras juegas el quiz del cuadro de la izquierda.</p>
+    </article>
+    <div class="cin-pgrid">
+      <section class="cin-simcard" aria-labelledby="wgh"><div class="cin-simhead"><span class="cin-simtag">ACTIVIDAD · WAYGROUND</span><h3 id="wgh">Quiz de Estática</h3></div>
+        <div class="cin-simwrap"><iframe class="cin-sim-if" src="https://wayground.com/embed/quiz/6b1ae9b1509706e587c69351" title="Quiz de Estática en Wayground" loading="lazy" allowfullscreen allow="fullscreen; clipboard-write"></iframe></div><p class="cin-simnote">Gratis · funciona en computadora y tableta. Desplázate dentro del cuadro para ver todas las preguntas.</p></section>
+      <aside class="cin-mis" aria-label="Misiones de la actividad"><h3>Tus 3 misiones</h3><ul><li><span class="cin-mnum">1</span><span class="cin-mtxt"><strong>Responde el quiz</strong><span class="cin-mh"><b>Haz:</b> lee cada pregunta con calma y elige una opción en el cuadro del juego.</span><span class="cin-mo"><b>Observa:</b> al responder, Wayground te muestra al instante si acertaste.</span></span><button type="button" role="checkbox" class="{{wms.c1}}" aria-checked="{{wms.a1}}" aria-label="Misión 1 completada: Responde el quiz" onClick="{{wms.t1}}"></button></li><li><span class="cin-mnum">2</span><span class="cin-mtxt"><strong>Aplica las dos condiciones</strong><span class="cin-mh"><b>Haz:</b> antes de elegir, pregúntate: ¿las fuerzas se compensan (ΣF = 0)? ¿los momentos se compensan (Στ = 0)?</span><span class="cin-mo"><b>Observa:</b> casi todas las preguntas se resuelven con una de estas dos condiciones.</span></span><button type="button" role="checkbox" class="{{wms.c2}}" aria-checked="{{wms.a2}}" aria-label="Misión 2 completada: Aplica las dos condiciones" onClick="{{wms.t2}}"></button></li><li><span class="cin-mnum">3</span><span class="cin-mtxt"><strong>Repasa lo que falles</strong><span class="cin-mh"><b>Haz:</b> si te equivocas, abre el Contenido y repasa ese tema; luego vuelve a jugar.</span><span class="cin-mo"><b>Observa:</b> cada tema del Contenido trae un ejemplo parecido a las preguntas.</span></span><button type="button" role="checkbox" class="{{wms.c3}}" aria-checked="{{wms.a3}}" aria-label="Misión 3 completada: Repasa lo que falles" onClick="{{wms.t3}}"></button></li></ul><div class="cin-meter cin-mis-m" aria-hidden="true"><i style="{{wms.w}}"></i></div><p class="cin-mis-n">{{wms.done}} de 3 misiones completadas</p><div class="cin-guia cin-guia-t"><strong>Consejo</strong><p>Si no recuerdas algo, ve a la pestaña «Contenido» y vuelve cuando quieras. Marca cada misión al terminarla.</p></div></aside>
+    </div>
+  </section>
 
   </div>
 </main>
@@ -311,6 +325,5 @@
 <script src="js/morphdom-umd.min.js"></script>
 <script src="js/dc-lite.js"></script>
 <script src="js/estatica.js"></script>
-<script src="js/actividad.js"></script>
 </body>
 </html>

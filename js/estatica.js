@@ -130,7 +130,7 @@ class Component extends DCLogic {
     const ck = {};
     for (const k of Object.keys(CK)) ck[k] = { lvl: 0, val: GINIT[k], phase: 'play', done: false, revealed: false };
     this.state = { scr: 0, seen: { 0: true }, menuOpen: false, g: ck, labDone: false, labShown: false, labFirst: true,
-      phetOpen: false, qi: 0, picks: [null, null, null, null, null], qdone: false, lab: Object.assign({}, LAB_INIT), playing: false, ms: {}, rg: {}, rn: 0, rchk: false, pa: '', pg: null, pchk: false };
+      phetOpen: false, qi: 0, picks: [null, null, null, null, null], qdone: false, lab: Object.assign({}, LAB_INIT), playing: false, wms: {}, ms: {}, rg: {}, rn: 0, rchk: false, pa: '', pg: null, pchk: false };
     this.onKey = (e) => {
       if (e.key === 'Escape' && this.state.phetOpen) { this.setState({ phetOpen: false }); return; }
       if (this.state.phetOpen) return;
@@ -331,6 +331,13 @@ class Component extends DCLogic {
         V.pg['s' + n] = () => this.setState({ pg: n, pchk: false });
       });
     }
+    V.wms = { done: [1, 2, 3].filter((n) => s.wms[n]).length, w: 'width: ' + Math.round(100 * [1, 2, 3].filter((n) => s.wms[n]).length / 3) + '%' };
+    [1, 2, 3].forEach((n) => {
+      V.wms['c' + n] = 'cin-chk' + (s.wms[n] ? ' on' : '');
+      V.wms['a' + n] = s.wms[n] ? 'true' : 'false';
+      V.wms['t' + n] = () => this.setState({ wms: Object.assign({}, this.state.wms, { [n]: !this.state.wms[n] }) });
+    });
+    V.goAct = () => { this.go(6); setTimeout(() => { try { const el = document.getElementById('actividad'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }, 120); };
     V.phetOpen = s.phetOpen;
     V.openPhet = () => this.setState({ phetOpen: true });
     V.closePhet = () => this.setState({ phetOpen: false });
