@@ -344,4 +344,5 @@ class Component extends DCLogic {
     return V;
   }
 }
+if (window.actExtend) actExtend(Component);
 dcMount(Component, 'tpl', 'app');
