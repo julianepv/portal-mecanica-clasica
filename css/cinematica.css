@@ -326,3 +326,22 @@
 .cin-adic .cin-q2btn{align-self:center}
 .cin-adic-fb{flex:1 1 100%}
 @media (max-width:900px){.cin-pgrid{grid-template-columns:1fr}.cin-adic-q{border-left:0;padding:0}.cin-sim-if{height:460px}}
+
+/* Cinemática · temas 3 y 7, evaluación */
+.cin-eq-main{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px;padding:18px 22px;background:#fff;border:2px solid #E3E9F4;border-radius:16px}
+.cin-eq-big{font-size:32px!important;padding:10px 26px!important}
+.cin-legend{display:flex;gap:12px;flex-wrap:wrap;margin:0}
+.cin-legend div{display:flex;align-items:center;gap:8px;padding:6px 14px;border-radius:10px;background:#EEF1F8}
+.cin-legend dt{font:700 20px Georgia,serif;color:#0B2559}
+.cin-legend dd{margin:0;font-size:17px;color:#1F2E4D}
+.cin-gm{flex:none;width:96px;height:auto}
+.cin-lt{display:inline-block;margin-bottom:8px}
+.cin-tiro-box{margin:16px 0 20px;text-align:center}
+.cin-tiro{width:100%;max-width:640px;height:auto}
+.cin-tiro-box .cin-small{margin-top:8px!important}
+.cin-eval{padding:26px 28px;background:#fff;border:2px solid #E3E9F4;border-top:5px solid #E0A526;border-radius:18px}
+.cin-ev-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.cin-score{padding:8px 16px;border-radius:999px;background:#FBF1DB;font-weight:700;font-size:17px;color:#0B2559}
+.cin-ev-qs{display:flex;flex-direction:column;gap:18px}
+.cin-ev-qs>div{padding:16px 20px;border:2px solid #E3E9F4;border-radius:14px;background:#FAFBFE}
+.cin-ev-q{margin:0 0 12px;font-size:20px;font-weight:700;color:#0B2559}
