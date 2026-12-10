@@ -353,3 +353,16 @@
 .cin-guia p{margin:0;font-size:16px;line-height:1.4;color:#1F2E4D}
 .cin-guia-t{background:#EEF4FD;border-left-color:#2F6FDE}
 .cin-guia-t strong{color:#1E4DB7}
+.cin-caso{margin:0 0 20px;padding:20px 24px;border:2px solid #F1D488;border-left:8px solid #E0A526;border-radius:16px;background:#FEF7E4}
+.cin-caso h3{margin:0 0 10px;font-size:28px;line-height:1.2;color:#0B2559}
+.cin-caso p{margin:0 0 10px;font-size:19px;line-height:1.55;color:#1F2E4D}
+.cin-caso .cin-kick{margin-bottom:4px;font-size:15px;color:#8A6A12}
+.cin-caso-r{margin:0!important;padding:10px 14px;border-radius:10px;background:#fff;border:2px dashed #C9A04A}
+.cin-mtxt small{display:none}
+.cin-mh,.cin-mo{display:block;margin-top:4px;font-size:15px;line-height:1.4;color:#1F2E4D}
+.cin-mh b{color:#1E4DB7}.cin-mo b{color:#14532D}
+.cin-mtxt em{font-style:normal;font-weight:700;color:#0B2559}
+.cin-mis li{align-items:flex-start}
+.cin-mis .cin-mnum{margin-top:2px}
+.cin-mis .cin-chk{margin-top:2px}
+.cin-pgrid{grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr)}
