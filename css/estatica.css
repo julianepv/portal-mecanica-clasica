@@ -165,7 +165,7 @@ img,video,iframe{max-width:100%}
 .e16 {
   position: relative;
   z-index: 1;
-  max-width: 1160px;
+  max-width: 1520px;
   margin: 0 auto;
   padding: 0 24px;
   display: flex;
@@ -304,7 +304,7 @@ img,video,iframe{max-width:100%}
   border-bottom: 2px solid #0B2559;
 }
 .e38 {
-  max-width: 1160px;
+  max-width: 1520px;
   margin: 0 auto;
   padding: 10px 24px;
   display: flex;
@@ -1055,7 +1055,7 @@ img,video,iframe{max-width:100%}
   border-top: 3px solid #E0A526;
 }
 .e181 {
-  max-width: 1160px;
+  max-width: 1520px;
   margin: 0 auto;
   padding: 22px 24px;
   display: flex;
