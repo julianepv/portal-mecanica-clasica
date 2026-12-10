@@ -181,7 +181,7 @@ class Component extends DCLogic {
       V['nav' + n] = { cls: s.scr === n ? 'on' : 'off', sel: s.scr === n ? 'true' : 'false', go: () => this.go(n) };
     }
     for (let i = 0; i < NS; i++) {
-      V['sv' + i] = i === s.scr ? 'display: block; ' + (i === 5 ? '' : 'height: 100%; ') + 'animation: scrin .35s ease' : 'display: none';
+      V['sv' + i] = i === s.scr ? 'display: block; ' + (i === 5 || i === 6 ? '' : 'height: 100%; ') + 'animation: scrin .35s ease' : 'display: none';
       V['go' + i] = () => this.go(i);
       const locked = i > max;
       V['dot' + i] = 'width: ' + (i === s.scr ? 26 : 10) + 'px; height: 10px; padding: 0; border-radius: 999px; border: 0; transition: width .2s; cursor: ' + (locked ? 'not-allowed' : 'pointer') + '; background: ' + (i === s.scr ? '#E0A526' : locked ? '#1B3570' : s.seen[i] ? '#7F93BD' : '#2C4682');
@@ -287,14 +287,14 @@ class Component extends DCLogic {
     qz.restart = () => this.setState({ qi: 0, picks: [null, null, null, null, null], qdone: false });
     V.qz = qz;
     {
-      const ANS = { r1: 'eq', r2: 'izq', r3: 'eq', r4: 'der', r5: 'eq', r6: 'izq' };
+      const ANS = { r1: 'eq', r2: 'izq', r3: 'eq', r4: 'der', r5: 'eq', r6: 'der' };
       const EXP = {
-        r1: 'Izquierda: 20 × 2 = 40; derecha: 20 × 2 = 40. Los momentos son iguales (Στ = 0).',
-        r2: 'Izquierda: 20 × 2 = 40; derecha: 10 × 2 = 20. Gana el lado izquierdo y baja.',
-        r3: 'Izquierda: 20 × 1 = 20; derecha: 10 × 2 = 20. Los momentos son iguales (Στ = 0).',
-        r4: 'Izquierda: 10 × 1 = 10; derecha: 20 × 2 = 40. Gana el lado derecho y baja.',
-        r5: 'Izquierda: 30 × 2 = 60; derecha: 20 × 3 = 60. Los momentos son iguales (Στ = 0).',
-        r6: 'Izquierda: 10 × 4 = 40; derecha: 20 × 1 = 20. Gana el lado izquierdo y baja.' };
+        r1: 'Izquierda: 2 × 3 = 6; derecha: 2 × 3 = 6. Los momentos son iguales (Στ = 0).',
+        r2: 'Izquierda: 3 × 2 = 6; derecha: 1 × 2 = 2. Gana el lado izquierdo y baja.',
+        r3: 'Izquierda: 2 × 4 = 8; derecha: 4 × 2 = 8. Los momentos son iguales (Στ = 0).',
+        r4: 'Izquierda: 1 × 2 = 2; derecha: 2 × 3 = 6. Gana el lado derecho y baja.',
+        r5: 'Izquierda: 3 × 4 = 12; derecha: 4 × 3 = 12. Los momentos son iguales (Στ = 0).',
+        r6: 'Izquierda: 5 × 1 = 5; derecha: 1 × 6 = 6. Gana el lado derecho y baja.' };
       const LBL = { eq: 'se equilibra', izq: 'gira a la izquierda', der: 'gira a la derecha' };
       V.rg = {}; let okN = 0;
       Object.keys(ANS).forEach((k) => {
