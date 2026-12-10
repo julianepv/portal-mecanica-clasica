@@ -168,24 +168,11 @@ h1,h2,h3{font-family:'Josefin Sans',sans-serif;font-weight:700;margin:0}
     </sc-if>
     <sc-if value="{{onAcc}}" hint-placeholder-val="{{ false }}">
       <div role="tabpanel">
-        <figure style="margin: 0 0 20px; padding: 12px; background: #FFFFFF; border: 2px solid #0B2559; border-radius: 14px">
+        <div style="display: flex; gap: 20px; flex-wrap: wrap; align-items: stretch">
+      <figure style="flex: 3 1 560px; min-width: 0; margin: 0; padding: 12px; background: #FFFFFF; border: 2px solid #0B2559; border-radius: 14px">
           <img src="assets/diagrama_conectividad.png" alt="Diagrama de conectividad: el estudiante accede desde un dispositivo (computadora, tableta o celular) a Internet por una red segura HTTPS, llega al portal La Brújula del Saber y este le entrega los recursos educativos." style="display: block; width: 100%; height: auto; border-radius: 8px">
         </figure>
-        <div style="display: flex; gap: 20px; flex-wrap: wrap">
-      <div style="flex: 3 1 560px; min-width: 0; padding: 22px; background: #EEF1F8; border: 2px solid #0B2559; border-radius: 14px">
-        <h3 style="font-size: 28px; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em">Acceso <span style="font-weight: 300">al portal</span></h3>
-        <p style="margin: 0 0 18px; color: #1F2E4D; font-size: 17px">Así llega el portal hasta tu celular o tu computadora.</p>
-        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 6px">
-          <div style="flex: 1; text-align: center"><span style="display: inline-flex; width: 60px; height: 60px; align-items: center; justify-content: center; border-radius: 50%; background: #0B2559; color: #E0A526"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"></path></svg></span><strong style="display: block; margin-top: 6px; font-size: 17px">Usuario</strong><span style="color: #1F2E4D; font-size: 15px">Tú o la docente</span></div>
-          <span style="flex: none; margin-top: 18px; color: #E0A526; font-size: 24px; font-weight: 700" aria-hidden="true">→</span>
-          <div style="flex: 1; text-align: center"><span style="display: inline-flex; width: 60px; height: 60px; align-items: center; justify-content: center; border-radius: 50%; background: #0B2559; color: #E0A526"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="14" height="10" rx="1.5"></rect><path d="M1 17h16"></path><rect x="17" y="8" width="6" height="12" rx="1.5"></rect></svg></span><strong style="display: block; margin-top: 6px; font-size: 17px">Dispositivo</strong><span style="color: #1F2E4D; font-size: 15px">Celular o computadora</span></div>
-          <span style="flex: none; margin-top: 18px; color: #E0A526; font-size: 24px; font-weight: 700" aria-hidden="true">→</span>
-          <div style="flex: 1; text-align: center"><span style="display: inline-flex; width: 60px; height: 60px; align-items: center; justify-content: center; border-radius: 50%; background: #0B2559; color: #E0A526"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"></path><circle cx="12" cy="19.5" r="1"></circle></svg></span><strong style="display: block; margin-top: 6px; font-size: 17px">Red</strong><span style="color: #1F2E4D; font-size: 15px">Wi‑Fi o datos</span></div>
-          <span style="flex: none; margin-top: 18px; color: #E0A526; font-size: 24px; font-weight: 700" aria-hidden="true">→</span>
-          <div style="flex: 1; text-align: center"><span style="display: inline-flex; width: 60px; height: 60px; align-items: center; justify-content: center; border-radius: 50%; background: #E0A526; color: #0B2559"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M15 9l-2 5-5 2 2-5z"></path></svg></span><strong style="display: block; margin-top: 6px; font-size: 17px">Recurso</strong><span style="color: #1F2E4D; font-size: 15px">Este portal</span></div>
-        </div>
-      </div>
-      <div style="flex: 2 1 360px; min-width: 0; padding: 24px; background: #0B2559; color: #FFFFFF; border: 2px solid #0B2559; border-radius: 16px">
+      <div style="flex: 2 1 360px; min-width: 0; display: flex; flex-direction: column; justify-content: center; padding: 24px; background: #0B2559; color: #FFFFFF; border: 2px solid #0B2559; border-radius: 16px">
         <h3 style="font-size: 26px; margin-bottom: 10px; color: #FFFFFF; text-transform: uppercase; letter-spacing: 0.04em">Seguridad <span style="font-weight: 300">y accesibilidad</span></h3>
         <ul style="margin: 0; padding-left: 20px; color: #FFFFFF; font-size: 17px; display: flex; flex-direction: column; gap: 6px">
           <li>No te pedimos datos personales; basta tu nombre.</li>
