@@ -53,7 +53,7 @@ h1,h2,h3{font-family:'Josefin Sans',sans-serif;font-weight:700;margin:0}
           </div>
         </sc-if>
       </div>
-      <button type="button" onClick="{{openAct}}" style="border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; min-height: 44px; padding: 0 8px; color: #0B2559; font-family: 'Josefin Sans', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none">Actividad</button>
+      <a href="actividad.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 8px; color: #0B2559; font-family: 'Josefin Sans', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none">Actividad</a>
     </nav>
   </header>
   <div style="position: relative; z-index: 1; max-width: 1760px; margin: 0 auto; padding: 0 24px; display: flex; align-items: flex-end; gap: 32px; flex-wrap: wrap">
@@ -378,19 +378,6 @@ h1,h2,h3{font-family:'Josefin Sans',sans-serif;font-weight:700;margin:0}
     <a href="index.html" class="sb sb-l" style="background: #CFC7B4"><span style="min-height: 50px; padding: 0 24px; background: #FFFFFF; color: #0B2559; font-weight: 600">← Volver al inicio</span></a>
     <a href="dinamica.html" class="sb" style="background: #2C4682"><span style="min-height: 50px; padding: 0 26px; background: #0B2559; color: #FFFFFF; font-weight: 700">Siguiente tema: Dinámica →</span></a>
   </nav>
-<sc-if value="{{actOpen}}" hint-placeholder-val="{{ false }}">
-<section id="actividad" class="act-sec" aria-labelledby="acth">
-  <div class="act-top"><div><p class="act-kick">ACTIVIDAD</p><h2 id="acth" class="act-h">Quiz interactivo de Mecánica Clásica</h2></div><button type="button" class="act-close" onClick="{{closeAct}}">✕ Ocultar actividad</button></div>
-  <article class="act-caso" aria-labelledby="actcaso"><p class="act-kick">CASO PARA RESOLVER</p><h3 id="actcaso">¿Qué tanto aprendiste de fuerzas y movimiento?</h3>
-    <p>Ahora vas a <strong>poner a prueba</strong> lo que aprendiste en <strong>Cinemática, Dinámica y Estática</strong> con un <strong>quiz interactivo de Wayground</strong>, aquí mismo en el portal, sin cambiar de página.</p>
-    <p class="act-tarea"><strong>Tu tarea:</strong> hacer las 3 misiones de la derecha mientras juegas el quiz del cuadro de la izquierda.</p></article>
-  <div class="act-grid"><section class="act-card" aria-labelledby="actqh"><span class="act-tag">ACTIVIDAD · WAYGROUND</span><h3 id="actqh">Quiz de Mecánica Clásica</h3>
-    <div class="act-wrap"><iframe src="https://wayground.com/embed/quiz/6b1ae9b1509706e587c69351" title="Quiz de Wayground" loading="lazy" allowfullscreen allow="fullscreen; clipboard-write"></iframe></div>
-    <p class="act-note">Gratis · funciona en computadora y tableta. Desplázate dentro del cuadro para ver todas las preguntas.</p></section>
-    <aside class="act-mis" aria-label="Misiones de la actividad"><h3>Tus 3 misiones</h3><ul><li><span class="act-n">1</span><span class="act-t"><strong>Responde el quiz</strong><span><b>Haz:</b> lee cada pregunta con calma y elige una opción en el cuadro del juego.</span><span class="act-o"><b>Observa:</b> al responder, el quiz te muestra al instante si acertaste.</span></span><button type="button" role="checkbox" class="{{wms.c1}}" aria-checked="{{wms.a1}}" aria-label="Misión 1 completada: Responde el quiz" onClick="{{wms.t1}}"></button></li><li><span class="act-n">2</span><span class="act-t"><strong>Aplica lo que aprendiste</strong><span><b>Haz:</b> antes de elegir, piensa qué tema usa la pregunta: movimiento (Cinemática), fuerzas y leyes de Newton (Dinámica) o equilibrio y momentos (Estática).</span><span class="act-o"><b>Observa:</b> casi todas las preguntas se resuelven con una fórmula o idea del Contenido.</span></span><button type="button" role="checkbox" class="{{wms.c2}}" aria-checked="{{wms.a2}}" aria-label="Misión 2 completada: Aplica lo que aprendiste" onClick="{{wms.t2}}"></button></li><li><span class="act-n">3</span><span class="act-t"><strong>Repasa lo que falles</strong><span><b>Haz:</b> si te equivocas, vuelve al Contenido del tema, repásalo y luego juega otra vez.</span><span class="act-o"><b>Observa:</b> cada tema trae ejemplos parecidos a las preguntas del quiz.</span></span><button type="button" role="checkbox" class="{{wms.c3}}" aria-checked="{{wms.a3}}" aria-label="Misión 3 completada: Repasa lo que falles" onClick="{{wms.t3}}"></button></li></ul><div class="act-meter" aria-hidden="true"><i style="{{wms.w}}"></i></div><p class="act-count">{{wms.done}} de 3 misiones completadas</p>
-    <div class="act-guia"><strong>Consejo</strong><p>Si no recuerdas algo, repasa el Contenido del tema y vuelve cuando quieras. Marca cada misión al terminarla.</p></div></aside></div>
-</section>
-</sc-if>
 </main>
 
 <footer style="background: #0B2559; color: #D5DCEC; border-top: 3px solid #E0A526">
