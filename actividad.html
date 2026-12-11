@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Actividad · La Brújula del Saber · Física 12°</title>
+<meta name="description" content="Actividad de Mecánica Clásica: quiz interactivo de Wayground sobre Cinemática, Dinámica y Estática, dividido en tres pasos con misiones y repaso.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;600;700&family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/actividad-pagina.css">
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div class="av">
+
+<header class="av-head">
+  <a class="av-logo" href="index.html">
+    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0B2559" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="#E0A526"></path></svg>
+    <span>La Brújula<br>del Saber</span>
+  </a>
+  <nav class="av-nav" aria-label="Principal">
+    <a class="av-nav-l" href="index.html">Inicio</a>
+    <div class="av-menu">
+      <button type="button" class="av-nav-l" onClick="{{toggleMenu}}" aria-expanded="{{menuOpen}}">Aprende
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+      </button>
+      <sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+        <div class="av-drop">
+          <a href="cinematica.html">Cinemática</a>
+          <a href="dinamica.html">Dinámica</a>
+          <a href="estatica.html">Estática</a>
+        </div>
+      </sc-if>
+    </div>
+    <a class="av-nav-l is-current" href="actividad.html" aria-current="page">Actividad</a>
+  </nav>
+</header>
+
+<main class="av-main">
+
+  <section class="av-hero" aria-labelledby="av-title">
+    <div class="av-hero-txt">
+      <p class="av-kick">ACTIVIDAD · REPASO DE LOS TRES TEMAS</p>
+      <h1 id="av-title">Quiz de Mecánica Clásica</h1>
+      <p class="av-lead">Pon a prueba lo que aprendiste en <strong>Cinemática, Dinámica y Estática</strong> con un quiz interactivo de Wayground, aquí mismo en el portal.</p>
+      <ul class="av-chips" aria-label="Temas del quiz">
+        <li>Cinemática</li><li>Dinámica</li><li>Estática</li>
+      </ul>
+    </div>
+    <div class="av-hero-prog" aria-live="polite">
+      <p class="av-prog-n"><strong>{{wms.done}}</strong> / 3</p>
+      <p class="av-prog-l">misiones completadas</p>
+      <div class="av-meter" aria-hidden="true"><i style="{{wms.w}}"></i></div>
+    </div>
+  </section>
+
+  <div id="av-pasos" class="av-steps" role="tablist" aria-label="Pasos de la actividad">
+    <button type="button" role="tab" id="av-tab0" aria-controls="av-pan0" aria-selected="{{s0.sel}}" class="{{s0.cls}}" onClick="{{s0.go}}"><span class="av-step-n">1</span><span class="av-step-t"><strong>El reto</strong><span>Qué vas a hacer</span></span></button>
+    <button type="button" role="tab" id="av-tab1" aria-controls="av-pan1" aria-selected="{{s1.sel}}" class="{{s1.cls}}" onClick="{{s1.go}}"><span class="av-step-n">2</span><span class="av-step-t"><strong>Juega el quiz</strong><span>Responde y marca tus misiones</span></span></button>
+    <button type="button" role="tab" id="av-tab2" aria-controls="av-pan2" aria-selected="{{s2.sel}}" class="{{s2.cls}}" onClick="{{s2.go}}"><span class="av-step-n">3</span><span class="av-step-t"><strong>Repasa</strong><span>Mira tu avance y refuerza</span></span></button>
+  </div>
+
+  <!-- Paso 1 · El reto -->
+  <section id="av-pan0" class="av-pane" role="tabpanel" aria-labelledby="av-tab0" hidden="{{s0.hid}}">
+    <article class="av-caso">
+      <p class="av-kick">CASO PARA RESOLVER</p>
+      <h2>¿Qué tanto aprendiste de fuerzas y movimiento?</h2>
+      <p>Llegó el momento de juntar todo: el movimiento de los cuerpos, las fuerzas que lo causan y el equilibrio. El quiz mezcla preguntas de los tres temas.</p>
+      <p class="av-tarea"><strong>Tu tarea:</strong> jugar el quiz y completar las 3 misiones mientras respondes.</p>
+    </article>
+    <h3 class="av-sub">Tus 3 misiones</h3>
+    <ol class="av-prev">
+      <li><span class="av-n">1</span><strong>Responde el quiz</strong><span>Lee cada pregunta con calma y elige una opción.</span></li>
+      <li><span class="av-n">2</span><strong>Aplica lo que aprendiste</strong><span>Antes de elegir, piensa qué tema usa la pregunta.</span></li>
+      <li><span class="av-n">3</span><strong>Repasa lo que falles</strong><span>Vuelve al Contenido del tema y juega otra vez.</span></li>
+    </ol>
+    <div class="av-actions"><button type="button" class="av-btn" onClick="{{s1.go}}">Empezar el quiz <span aria-hidden="true">→</span></button></div>
+  </section>
+
+  <!-- Paso 2 · Quiz (el iframe se mantiene montado para no perder el progreso al cambiar de paso) -->
+  <section id="av-pan1" class="av-pane" role="tabpanel" aria-labelledby="av-tab1" hidden="{{s1.hid}}">
+    <div class="av-grid">
+      <section class="av-quiz" aria-labelledby="av-qh">
+        <div class="av-quiz-top"><span class="av-tag">WAYGROUND</span><h2 id="av-qh">Quiz de Mecánica Clásica</h2></div>
+        <div class="av-wrap"><iframe src="https://wayground.com/embed/quiz/6b1ae9b1509706e587c69351" title="Quiz de Wayground: Mecánica Clásica" loading="lazy" allowfullscreen allow="fullscreen; clipboard-write"></iframe></div>
+        <p class="av-note">Gratis · funciona en computadora y tableta. Desplázate dentro del cuadro para ver todas las preguntas.</p>
+      </section>
+      <aside class="av-mis" aria-labelledby="av-mh">
+        <h3 id="av-mh">Misiones</h3>
+        <ul>
+          <li class="{{wms.l1}}"><button type="button" role="checkbox" class="av-chk" aria-checked="{{wms.a1}}" onClick="{{wms.t1}}"><span class="av-box" aria-hidden="true"></span><span class="av-mt"><strong>1 · Responde el quiz</strong><span><b>Haz:</b> elige una opción en cada pregunta.</span><span class="av-o"><b>Observa:</b> el quiz te dice al instante si acertaste.</span></span></button></li>
+          <li class="{{wms.l2}}"><button type="button" role="checkbox" class="av-chk" aria-checked="{{wms.a2}}" onClick="{{wms.t2}}"><span class="av-box" aria-hidden="true"></span><span class="av-mt"><strong>2 · Aplica lo que aprendiste</strong><span><b>Haz:</b> identifica el tema: movimiento (Cinemática), fuerzas y leyes de Newton (Dinámica) o equilibrio y momentos (Estática).</span><span class="av-o"><b>Observa:</b> casi todas se resuelven con una fórmula o idea del Contenido.</span></span></button></li>
+          <li class="{{wms.l3}}"><button type="button" role="checkbox" class="av-chk" aria-checked="{{wms.a3}}" onClick="{{wms.t3}}"><span class="av-box" aria-hidden="true"></span><span class="av-mt"><strong>3 · Repasa lo que falles</strong><span><b>Haz:</b> si te equivocas, repasa el Contenido del tema y juega otra vez.</span><span class="av-o"><b>Observa:</b> cada tema trae ejemplos parecidos a las preguntas.</span></span></button></li>
+        </ul>
+        <div class="av-meter" aria-hidden="true"><i style="{{wms.w}}"></i></div>
+        <p class="av-count">{{wms.done}} de 3 misiones completadas</p>
+        <button type="button" class="av-btn av-btn-full" onClick="{{s2.go}}">Terminé, ir al repaso <span aria-hidden="true">→</span></button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Paso 3 · Repaso -->
+  <section id="av-pan2" class="av-pane" role="tabpanel" aria-labelledby="av-tab2" hidden="{{s2.hid}}">
+    <article class="av-res">
+      <p class="av-kick">TU AVANCE</p>
+      <h2>{{res.title}}</h2>
+      <p>{{res.text}}</p>
+    </article>
+    <h3 class="av-sub">Refuerza el tema que más te costó</h3>
+    <div class="av-temas">
+      <a class="av-tema" href="cinematica.html"><span class="av-tema-tag">Tema 1</span><strong>Cinemática</strong><span>Posición, velocidad, aceleración, MRU y tiro parabólico.</span><span class="av-tema-go">Repasar <span aria-hidden="true">→</span></span></a>
+      <a class="av-tema" href="dinamica.html"><span class="av-tema-tag">Tema 2</span><strong>Dinámica</strong><span>Fuerzas, leyes de Newton y movimiento circular.</span><span class="av-tema-go">Repasar <span aria-hidden="true">→</span></span></a>
+      <a class="av-tema" href="estatica.html"><span class="av-tema-tag">Tema 3</span><strong>Estática</strong><span>Equilibrio, momento de una fuerza, centro de gravedad y palancas.</span><span class="av-tema-go">Repasar <span aria-hidden="true">→</span></span></a>
+    </div>
+    <div class="av-actions">
+      <button type="button" class="av-btn" onClick="{{s1.go}}"><span aria-hidden="true">↻</span> Jugar otra vez</button>
+      <a class="av-btn av-btn-ghost" href="index.html">Volver al inicio</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="av-foot">
+  <div>
+    <span><strong>La Brújula del Saber</strong> · Física 12° · Mecánica Clásica</span>
+    <span>Proyecto integrador · Informática Educativa · [NOMBRES DEL EQUIPO]</span>
+  </div>
+</footer>
+
+</div>
+</template>
+<script src="js/morphdom-umd.min.js"></script>
+<script src="js/dc-lite.js"></script>
+<script src="js/actividad-pagina.js"></script>
+</body>
+</html>

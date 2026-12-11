@@ -1,0 +1,128 @@
+/* Página Actividad: quiz de Wayground dividido en 3 pasos, con la paleta azul marino y dorado del portal */
+body{margin:0;background:#FAF8F3}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:'Josefin Sans','Source Sans 3',sans-serif;font-weight:700;margin:0;color:#0B2559}
+.av{font-family:'Source Sans 3',system-ui,sans-serif;color:#1F2E4D;font-size:17px;line-height:1.55;background:#FAF8F3;min-height:100vh;display:flex;flex-direction:column}
+.av button,.av a{font-family:inherit}
+.av :focus-visible{outline:3px solid #1E4FBF;outline-offset:3px}
+
+/* Encabezado */
+.av-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px max(24px,calc((100% - 1712px) / 2));background:#fff;border-bottom:1px solid #E6E0D2}
+.av-logo{display:flex;align-items:center;gap:10px;min-height:44px;color:#0B2559;text-decoration:none}
+.av-logo span{font:700 17px/1.05 'Josefin Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.av-nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.av-nav-l{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 8px;border:0;border-radius:999px;background:transparent;color:#0B2559;font:700 18px 'Josefin Sans',sans-serif!important;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.av-nav-l.is-current{padding:0 20px;background:#E0A526}
+.av-menu{position:relative}
+.av-drop{position:absolute;z-index:10;top:50px;left:-12px;min-width:200px;padding:6px;background:#fff;border-radius:8px;border-top:3px solid #E0A526;box-shadow:0 12px 28px rgba(11,37,89,.18);display:flex;flex-direction:column}
+.av-drop a{padding:10px 12px;border-radius:6px;color:#0B2559;text-decoration:none;font-weight:600;font-size:16px}
+.av-drop a:hover{background:#FBF1DB}
+
+.av-main{flex:1;width:100%;max-width:1760px;margin:0 auto;padding:32px 24px 48px}
+.av-kick{margin:0 0 6px;font:700 15px 'Source Sans 3',sans-serif;letter-spacing:.12em;color:#8A6A12}
+
+/* Portada de la actividad */
+.av-hero{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;padding:36px 40px;border-radius:24px;background:#0B2559;color:#D5DCEC;box-shadow:0 10px 30px rgba(11,37,89,.18)}
+.av-hero::after{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;background:#E0A526;opacity:.16;pointer-events:none;z-index:0}
+.av-hero-txt,.av-hero-prog{z-index:1}
+.av-hero-txt{position:relative;flex:1 1 520px;min-width:0}
+.av-hero .av-kick{color:#F6C453}
+.av-hero h1{margin:0 0 12px;font-size:52px;line-height:1.05;color:#fff;text-transform:uppercase;letter-spacing:.01em}
+.av-lead{margin:0 0 18px;max-width:720px;font-size:20px;color:#E7ECF6}
+.av-lead strong{color:#fff}
+.av-chips{margin:0;padding:0;list-style:none;display:flex;gap:10px;flex-wrap:wrap}
+.av-chips li{padding:6px 14px;border-radius:999px;border:2px solid #E0A526;color:#F6C453;font-weight:700;font-size:15px}
+.av-hero-prog{position:relative;flex:0 1 280px;min-width:220px;padding:20px 22px;border-radius:18px;background:#fff;color:#0B2559}
+.av-prog-n{margin:0;font:700 44px/1 'Josefin Sans',sans-serif}
+.av-prog-n strong{color:#0B2559}
+.av-prog-l{margin:4px 0 10px;font-weight:700;color:#1F2E4D}
+
+/* Barra de progreso */
+.av-meter{height:14px;border:2px solid #C9D1E4;border-radius:999px;background:#fff;overflow:hidden}
+.av-meter i{display:block;height:100%;background:#E0A526;transition:width .3s ease}
+
+/* Pasos */
+.av-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:28px 0 24px;scroll-margin-top:16px}
+.av-step{display:flex;align-items:center;gap:14px;min-height:76px;padding:12px 18px;border:2px solid #C9D1E4;border-radius:16px;background:#fff;color:#0B2559;text-align:left;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.av-step:hover{border-color:#0B2559}
+.av-step-n{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#EEF1F8;color:#0B2559;font:700 19px 'Josefin Sans',sans-serif}
+.av-step-t{display:flex;flex-direction:column;min-width:0}
+.av-step-t strong{font:700 20px 'Josefin Sans',sans-serif}
+.av-step-t span{font-size:15px;color:#4A5875}
+.av-step.is-done .av-step-n{background:#E0A526}
+.av-step.is-on{border-color:#0B2559;background:#0B2559;box-shadow:0 6px 0 -1px #E0A526}
+.av-step.is-on .av-step-n{background:#E0A526;color:#0B2559}
+.av-step.is-on .av-step-t strong{color:#fff}
+.av-step.is-on .av-step-t span{color:#D5DCEC}
+
+/* Paneles */
+.av-pane{padding:32px 36px;border-radius:24px;background:#fff;box-shadow:0 10px 30px rgba(11,37,89,.08)}
+.av-caso,.av-res{margin:0 0 24px;padding:22px 26px;border:2px solid #F1D488;border-left:8px solid #E0A526;border-radius:16px;background:#FEF7E4}
+.av-caso h2,.av-res h2{margin:0 0 10px;font-size:30px;line-height:1.2}
+.av-caso p,.av-res p{margin:0 0 10px;font-size:19px}
+.av-res p:last-child{margin:0}
+.av-tarea{margin:0!important;padding:10px 14px;border-radius:10px;background:#fff;border:2px dashed #C9A04A}
+.av-sub{margin:0 0 14px;font-size:24px}
+.av-prev{margin:0 0 26px;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.av-prev li{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:14px;border:2px solid #0B2559;background:#fff}
+.av-prev strong{font-size:19px;color:#0B2559}
+.av-n{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#E0A526;color:#0B2559;font-weight:700}
+.av-actions{display:flex;gap:12px;flex-wrap:wrap}
+
+/* Botones */
+.av-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 28px;border:2px solid #0B2559;border-radius:999px;background:#0B2559;color:#E0A526;font:700 18px 'Josefin Sans',sans-serif!important;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:transform .12s}
+.av-btn:hover{color:#fff}
+.av-btn:active{transform:scale(.97)}
+.av-btn-ghost{background:#fff;color:#0B2559}
+.av-btn-ghost:hover{color:#0B2559;background:#EEF1F8}
+.av-btn-full{width:100%;margin-top:4px}
+
+/* Paso 2: quiz + misiones */
+.av-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr);gap:22px;align-items:start}
+.av-quiz{padding:18px;border-radius:18px;background:#0B2559}
+.av-quiz-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.av-quiz h2{font-size:26px;color:#fff}
+.av-tag{display:inline-block;padding:4px 12px;border-radius:999px;background:#E0A526;color:#0B2559;font:700 13px 'Source Sans 3',sans-serif;letter-spacing:.08em}
+.av-wrap{overflow:hidden;border-radius:12px;border:3px solid #E0A526;background:#fff}
+.av-wrap iframe{display:block;width:100%;height:680px;border:0}
+.av-note{margin:10px 0 0;font-size:14px;color:#D5DCEC}
+.av-mis{position:sticky;top:12px;padding:20px;border:2px solid #0B2559;border-radius:18px;background:#fff}
+.av-mis h3{margin:0 0 12px;font-size:26px}
+.av-mis ul{margin:0 0 14px;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.av-chk{display:flex;gap:12px;align-items:flex-start;width:100%;padding:12px 14px;border:2px solid transparent;border-radius:12px;background:#EEF4FD;color:#1F2E4D;text-align:left;cursor:pointer;font-size:15px;line-height:1.4}
+.av-chk:hover{border-color:#9DB6E6}
+.av-box{flex:none;position:relative;width:28px;height:28px;margin-top:2px;border:3px solid #0B2559;border-radius:8px;background:#fff}
+.av-mt{flex:1;min-width:0}
+.av-mt strong{display:block;font-size:18px;color:#0B2559}
+.av-mt span{display:block;margin-top:4px}
+.av-mt b{color:#1E4DB7}.av-o b{color:#14532D}
+.is-done .av-chk{background:#FEF7E4;border-color:#F1D488}
+.is-done .av-box{background:#E0A526}
+.is-done .av-box::after{content:"";position:absolute;left:7px;top:2px;width:7px;height:13px;border:solid #0B2559;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.av-mis .av-meter{margin-bottom:6px}
+.av-count{margin:0 0 12px;font-size:15px;font-weight:700;color:#0B2559}
+
+/* Paso 3: temas para repasar */
+.av-temas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:26px}
+.av-tema{display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:16px;border:2px solid #0B2559;background:#fff;color:#1F2E4D;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.av-tema:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(11,37,89,.14);color:#1F2E4D}
+.av-tema-tag{align-self:flex-start;padding:4px 12px;border-radius:999px;background:#0B2559;color:#E0A526;font-size:13px;font-weight:700}
+.av-tema strong{font:700 26px 'Josefin Sans',sans-serif;color:#0B2559}
+.av-tema-go{margin-top:auto;padding-top:6px;font-weight:700;color:#1E4FBF}
+
+.av-foot{background:#0B2559;color:#D5DCEC;border-top:3px solid #E0A526}
+.av-foot>div{max-width:1760px;margin:0 auto;padding:22px 24px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15px}
+.av-foot strong{color:#fff}
+
+@media (prefers-reduced-motion:reduce){.av-meter i,.av-step,.av-btn,.av-tema{transition:none}}
+@media (max-width:1000px){.av-grid{grid-template-columns:1fr}.av-mis{position:static}.av-wrap iframe{height:560px}}
+@media (max-width:760px){
+  .av-main{padding:20px 14px 36px}
+  .av-hero{padding:26px 22px}.av-hero h1{font-size:36px}.av-lead{font-size:18px}
+  .av-steps{grid-template-columns:1fr;gap:8px}.av-step{min-height:60px}
+  .av-pane{padding:22px 18px}
+  .av-prev,.av-temas{grid-template-columns:1fr}
+  .av-caso h2,.av-res h2{font-size:24px}
+  .av-wrap iframe{height:500px}
+}
